@@ -9,10 +9,10 @@ get_header();
 
 <main id="main-content" class="site-main">
     <!-- Page Header -->
-    <section class="hero" style="padding: 4rem 1.5rem; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);">
-        <div class="container" style="text-align: center;">
-            <h1 style="color: white; font-size: 3rem; margin-bottom: 1rem;">Registered Agent Services</h1>
-            <p style="color: white; font-size: 1.25rem; opacity: 0.95; max-width: 700px; margin: 0 auto;">
+    <section class="page-hero">
+        <div class="container">
+            <h1 class="entry-title">Registered Agent Services</h1>
+            <p>
                 Professional registered agent services for North Carolina LLCs and corporations
             </p>
         </div>
