@@ -56,8 +56,34 @@
             collapsed = !collapsed;
             writeCollapsed(collapsed);
             syncCollapse();
+            syncBottomReserve();
         });
     }
+
+    /* ---- Bottom reserve ---------------------------------------------------
+       On phones a bottom-pinned bar/card is fixed (prompt.css), so the page
+       reserves its height via body padding-bottom. Publish the measured
+       height for that padding; it changes on collapse, wrap, and rotation. */
+    function syncBottomReserve() {
+        var position = activePosition();
+        var pinned = phone.matches && (position === 'bottom' || position === 'bottom-card');
+        if (pinned && bar.offsetHeight > 0) {
+            body.style.setProperty('--aj-prompt-bottom-h', bar.offsetHeight + 'px');
+        } else if (!pinned) {
+            body.style.removeProperty('--aj-prompt-bottom-h');
+        }
+    }
+
+    var reservePending = false;
+    window.addEventListener('resize', function () {
+        if (reservePending) { return; }
+        reservePending = true;
+        window.requestAnimationFrame(function () {
+            reservePending = false;
+            syncBottomReserve();
+        });
+    });
+    window.addEventListener('load', syncBottomReserve);
 
     /* ---- Phone `top` reveal ---------------------------------------------
        Phone-only, and only when the phone position is "top": keep the Rate Us
@@ -98,6 +124,7 @@
 
     function apply(mql) {
         syncCollapse();
+        syncBottomReserve();
         if (revealable) { applyReveal(mql); }
     }
 
