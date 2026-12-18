@@ -31,6 +31,20 @@ get_header(); ?>
             </div>
         </div>
     </section>
+    <?php
+    // Below the message, offer the services grid so a dead end still leads
+    // somewhere useful. Rendered from the theme pattern (single source of
+    // truth for that section's markup); sites that set a 404 template slot
+    // above keep full control and don't get this appended.
+    $ajn_404_services = function_exists('ajnanda_get_pattern_content')
+        ? ajnanda_get_pattern_content('ajnanda/section-services-card-grid')
+        : '';
+    if ('' !== trim($ajn_404_services)) :
+        ?>
+        <div class="entry-content error-404-services"><?php echo do_blocks($ajn_404_services); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+        <?php
+    endif;
+    ?>
     <?php endif; ?>
 </main>
 
