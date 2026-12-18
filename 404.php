@@ -22,9 +22,8 @@ get_header(); ?>
                 <p class="error-404-message"><?php esc_html_e("The page you're looking for doesn't exist or has been moved. Let's get you back on track!", 'ajnanda'); ?></p>
                 <div class="error-404-actions">
                     <a href="<?php echo esc_url(home_url('/')); ?>" class="btn btn-primary"><?php esc_html_e('Go Home', 'ajnanda'); ?></a>
-                    <a href="<?php echo esc_url(apply_filters('ajnanda_404_services_url', home_url('/service/'))); ?>" class="btn btn-outline"><?php esc_html_e('Services', 'ajnanda'); ?></a>
-                    <a href="<?php echo esc_url(apply_filters('ajnanda_404_contact_url', home_url('/email-us/'))); ?>" class="btn btn-outline"><?php esc_html_e('Contact Us', 'ajnanda'); ?></a>
-                    <button type="button" class="btn btn-outline" onclick="history.back()"><?php esc_html_e('Go Back', 'ajnanda'); ?></button>                </div>
+                    <button type="button" class="btn btn-outline" onclick="history.back()"><?php esc_html_e('Go Back', 'ajnanda'); ?></button>
+                </div>
                 <div class="error-404-search">
                     <h3 class="error-404-search-label"><?php esc_html_e('Try searching:', 'ajnanda'); ?></h3>
                     <?php get_search_form(); ?>
