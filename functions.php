@@ -192,7 +192,7 @@ add_filter('excerpt_length', 'ajnanda_excerpt_length', 999);
  * Custom excerpt more
  */
 function ajnanda_excerpt_more($more) {
-    return '...';
+    return '…';
 }
 add_filter('excerpt_more', 'ajnanda_excerpt_more');
 
