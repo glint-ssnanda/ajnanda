@@ -32,16 +32,27 @@ get_header(); ?>
         </div>
     </section>
     <?php
-    // Below the message, offer the services grid so a dead end still leads
-    // somewhere useful. Rendered from the theme pattern (single source of
-    // truth for that section's markup); sites that set a 404 template slot
-    // above keep full control and don't get this appended.
-    $ajn_404_services = function_exists('ajnanda_get_pattern_content')
-        ? ajnanda_get_pattern_content('ajnanda/section-services-card-grid')
-        : '';
-    if ('' !== trim($ajn_404_services)) :
+    // Below the message, render the site-chosen 404 routing page (Theme
+    // Settings → 404 page), if one is set and still published, preceded by
+    // the editable banner text. This is not a redirect: the response keeps
+    // its HTTP 404 status, so search engines and AI bots still get the
+    // correct signal; the routing page content is simply shown in place.
+    // Sites that set a 404 template slot above keep full control, and with
+    // no routing page chosen the message above stands on its own.
+    $ajn_404_page_id = (int) get_theme_mod('ajnanda_404_page', 0);
+    $ajn_404_page    = $ajn_404_page_id ? get_post($ajn_404_page_id) : null;
+    if ($ajn_404_page && 'page' === $ajn_404_page->post_type && 'publish' === $ajn_404_page->post_status) :
+        $ajn_404_banner = trim((string) get_theme_mod(
+            'ajnanda_404_banner_text',
+            __('The page you are looking for is no longer on this website. It may have been a typo, or an old saved/bookmarked page. We have moved you to another page below that may help.', 'ajnanda')
+        ));
         ?>
-        <div class="entry-content error-404-services"><?php echo do_blocks($ajn_404_services); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+        <?php if ('' !== $ajn_404_banner) : ?>
+        <div class="error-404-banner"><p><?php echo esc_html($ajn_404_banner); ?></p></div>
+        <?php endif; ?>
+        <?php setup_postdata($ajn_404_page); ?>
+        <div class="entry-content error-404-routing-page"><?php echo apply_filters('the_content', $ajn_404_page->post_content); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_content output, as in page.php. ?></div>
+        <?php wp_reset_postdata(); ?>
         <?php
     endif;
     ?>
