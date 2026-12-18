@@ -83,7 +83,7 @@ html.ajn-a11y-readable-font body th {
    panel opens inward next to it (upward, for bottom centre). */
 .ajn-a11y {
     position: fixed;
-    z-index: 2147483001;
+    z-index: 1999;
     display: flex;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     line-height: 1.3;
