@@ -192,7 +192,7 @@ add_filter('excerpt_length', 'ajnanda_excerpt_length', 999);
  * Custom excerpt more
  */
 function ajnanda_excerpt_more($more) {
-    return '...';
+    return '…';
 }
 add_filter('excerpt_more', 'ajnanda_excerpt_more');
 
@@ -6654,3 +6654,29 @@ add_action('wp_head', function (): void {
         echo '<style id="ajnanda-menu-toggles-css">' . $css . '</style>' . "\n";
     }
 }, 99);
+
+add_action('login_enqueue_scripts', function () {
+    $logo_id = get_theme_mod('custom_logo');
+    $logo_url = $logo_id ? wp_get_attachment_image_url($logo_id, 'full') : '';
+    ?>
+    <style>
+        body.login { background: #f8fbff; }
+        .login h1 a {
+            <?php if ($logo_url) : ?>
+            background-image: url('<?php echo esc_url($logo_url); ?>');
+            background-size: contain;
+            width: 240px;
+            height: 80px;
+            <?php endif; ?>
+        }
+        .login #nav a, .login #backtoblog a { color: #1e3a8a; }
+        .login #nav a:hover, .login #backtoblog a:hover { color: #2563eb; }
+    </style>
+    <?php
+});
+add_filter('login_headerurl', function () {
+    return home_url('/');
+});
+add_filter('login_headertext', function () {
+    return get_bloginfo('name');
+});
