@@ -28,6 +28,7 @@ class AJNanda_Admin {
         add_action('admin_enqueue_scripts', array(__CLASS__, 'enqueue_assets'));
         add_action('admin_post_ajnanda_import_starter', array(__CLASS__, 'handle_import_starter'));
         add_action('admin_post_ajnanda_insert_page_design', array(__CLASS__, 'handle_insert_page_design'));
+        add_action('admin_post_ajnanda_save_404_settings', array(__CLASS__, 'handle_save_404_settings'));
     }
 
     public static function register_menu() {
@@ -147,6 +148,30 @@ class AJNanda_Admin {
 
     public static function render_settings() {
         self::view('settings', array());
+    }
+
+    /**
+     * Save the 404 routing page + banner text from Theme Settings
+     * (ajnanda-settings). Stored as theme_mods, like the theme's other
+     * admin settings (e.g. SEO settings, template slots); 404.php reads
+     * them and renders the chosen page in place, keeping the HTTP 404
+     * status (no redirect).
+     */
+    public static function handle_save_404_settings() {
+        if (!current_user_can(self::CAPABILITY)) {
+            wp_die(esc_html__('You do not have permission to do that.', 'ajnanda'));
+        }
+        check_admin_referer(self::NONCE_ACTION);
+
+        $page_id = isset($_POST['ajnanda_404_page']) ? absint(wp_unslash($_POST['ajnanda_404_page'])) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked above.
+        if ($page_id && ('page' !== get_post_type($page_id) || 'publish' !== get_post_status($page_id))) {
+            $page_id = 0;
+        }
+        set_theme_mod('ajnanda_404_page', $page_id);
+        set_theme_mod('ajnanda_404_banner_text', isset($_POST['ajnanda_404_banner_text']) ? sanitize_textarea_field(wp_unslash($_POST['ajnanda_404_banner_text'])) : ''); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked above.
+
+        wp_safe_redirect(add_query_arg(array('page' => 'ajnanda-settings', 'ajnanda_404_saved' => '1'), admin_url('admin.php')));
+        exit;
     }
 
     /**
