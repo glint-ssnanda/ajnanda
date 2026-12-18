@@ -92,7 +92,18 @@ $blog_index_has_page_content = $posts_page_id && '' !== trim((string) $page_cont
                                     endif;
                                 endif; ?>
                                 <?php if (get_theme_mod('post_meta_show_date', false)) : ?>
-                                <div class="blog-card-date"><?php echo esc_html(get_the_date()); ?></div>
+                                <div class="blog-card-date">
+                                    <time datetime="<?php echo esc_attr(get_the_date('c')); ?>"><?php echo esc_html(get_the_date()); ?></time>
+                                    <?php if (get_the_modified_date('Y-m-d') !== get_the_date('Y-m-d')) : ?>
+                                    <span class="blog-card-updated"><?php
+                                        printf(
+                                            /* translators: %s: last-updated date */
+                                            esc_html__('Updated %s', 'ajnanda'),
+                                            '<time datetime="' . esc_attr(get_the_modified_date('c')) . '">' . esc_html(get_the_modified_date()) . '</time>'
+                                        );
+                                    ?></span>
+                                    <?php endif; ?>
+                                </div>
                                 <?php endif; ?>
                                 <?php the_title('<h2 class="blog-card-title"><a href="' . esc_url(get_permalink()) . '">', '</a></h2>'); ?>
                                 <p><?php echo esc_html(wp_trim_words(get_the_excerpt(), 24)); ?></p>
