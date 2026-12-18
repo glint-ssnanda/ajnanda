@@ -397,7 +397,7 @@ function ajnanda_seo_document_title_parts($parts) {
         }
         return $parts;
     }
-    unset($parts['tagline']);
+    // WordPress only sets a tagline on the front page; it stays unless the page has its own title (above).
     if (ajnanda_seo_title_has_brand($title, $site_name)) {
         unset($parts['site']);
     } else {
@@ -408,6 +408,9 @@ function ajnanda_seo_document_title_parts($parts) {
 
 /** Whether a title already carries the brand, with or without its suffix. */
 function ajnanda_seo_title_has_brand($title, $site_name) {
+    // The site name is stored escaped ("A &amp; B"); a typed title is not.
+    $title     = html_entity_decode($title, ENT_QUOTES, 'UTF-8');
+    $site_name = html_entity_decode($site_name, ENT_QUOTES, 'UTF-8');
     if (false !== stripos($title, $site_name)) {
         return true;
     }
