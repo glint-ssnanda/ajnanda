@@ -12,6 +12,10 @@
    ============================================================================ */
 
 .aj-review-prompt-bar { position: relative; z-index: 1001; background: var(--primary, #2563eb); color: var(--white, #fff); font-family: var(--font-body, sans-serif); }
+/* The open mobile menu owns the screen (main.js marks it with body.menu-open);
+   the bar sits above the header's stacking context, so hide it outright rather
+   than letting it float over the menu. */
+body.menu-open .aj-review-prompt-bar { display: none; }
 .aj-review-prompt-bar__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem 1.25rem; padding-block: .3rem; }
 .aj-review-prompt-bar__lead,
 .aj-review-prompt-bar__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .9rem; min-width: 0; }
@@ -207,6 +211,15 @@ a.aj-review-prompt-bar__phone:hover, a.aj-review-prompt-bar__phone:focus-visible
     .aj-review-prompt-bar--m-bottom {
         position: fixed; inset-inline: 0; bottom: 0; top: auto; transform: none;
         box-shadow: 0 -6px 16px rgb(0 0 0 / 22%);
+    }
+
+    /* A bottom-pinned bar/card is fixed, so reserve its height at the end of
+       the page or it covers the footer's last rows. prompt.js measures the
+       bar and sets --aj-prompt-bottom-h exactly (it changes when the card
+       collapses or the label wraps); the fallback covers no-JS. */
+    body:has(> .aj-review-prompt-bar--m-bottom),
+    body:has(> .aj-review-prompt-bar--m-bottom-card) {
+        padding-bottom: var(--aj-prompt-bottom-h, 3.25rem);
     }
 
     /* Compact card, left or right edge. */
