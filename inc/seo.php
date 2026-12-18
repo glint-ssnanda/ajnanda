@@ -361,7 +361,7 @@ function ajnanda_seo_site_kit_request($module_slug, $datapoint, $params = array(
  * - `_ajnanda_seo_title` still overrides the page-title part.
  * - The site name is appended unless the title already carries the brand
  *   (full site name, or the name minus a trailing corporate suffix — e.g.
- *   a title ending "| NC LLC Agents" on a site named "NC LLC Agents Inc"
+ *   a title ending "| Acme" on a site named "Acme Inc"
  *   must not gain a second brand suffix).
  * - Homepage: "{site name} | {tagline}" (tagline dropped when empty), or
  *   the front page's override as-is when it already carries the brand.
