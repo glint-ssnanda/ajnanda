@@ -351,15 +351,71 @@ function ajnanda_seo_site_kit_request($module_slug, $datapoint, $params = array(
 
 // ── <head> output ────────────────────────────────────────────────────────────
 
-add_filter('pre_get_document_title', 'ajnanda_seo_document_title');
-function ajnanda_seo_document_title($title) {
-    if (is_singular()) {
-        $custom = get_post_meta(get_queried_object_id(), '_ajnanda_seo_title', true);
-        if ($custom) {
-            return $custom;
-        }
+/**
+ * Document title format: "Page Title | {site name}" on every view.
+ *
+ * Built on WordPress's own title parts (singular, archive, search, 404, and
+ * pagination all arrive already resolved) instead of short-circuiting with
+ * pre_get_document_title, so only the separator, the brand suffix, and the
+ * per-post override need enforcing here:
+ * - `_ajnanda_seo_title` still overrides the page-title part.
+ * - The site name is appended unless the title already carries the brand
+ *   (full site name, or the name minus a trailing corporate suffix — e.g.
+ *   a title ending "| Acme" on a site named "Acme Inc"
+ *   must not gain a second brand suffix).
+ * - Homepage: "{site name} | {tagline}" (tagline dropped when empty), or
+ *   the front page's override as-is when it already carries the brand.
+ */
+add_filter('document_title_separator', 'ajnanda_seo_title_separator');
+function ajnanda_seo_title_separator() {
+    return '|';
+}
+
+add_filter('document_title_parts', 'ajnanda_seo_document_title_parts');
+function ajnanda_seo_document_title_parts($parts) {
+    $site_name = trim((string) get_bloginfo('name'));
+    if ('' === $site_name) {
+        return $parts;
     }
-    return $title;
+    $override_id = 0;
+    if (is_singular()) {
+        $override_id = get_queried_object_id();
+    } elseif (is_home() && ! is_front_page()) {
+        $override_id = (int) get_option('page_for_posts');
+    }
+    $custom = $override_id ? trim((string) get_post_meta($override_id, '_ajnanda_seo_title', true)) : '';
+    if ('' !== $custom) {
+        $parts['title'] = $custom;
+        unset($parts['tagline']);
+    }
+    $title = trim((string) ($parts['title'] ?? ''));
+    if ('' === $title) {
+        $parts['title'] = $site_name;
+        unset($parts['site']);
+        if (empty($parts['tagline'])) {
+            unset($parts['tagline']);
+        }
+        return $parts;
+    }
+    // WordPress only sets a tagline on the front page; it stays unless the page has its own title (above).
+    if (ajnanda_seo_title_has_brand($title, $site_name)) {
+        unset($parts['site']);
+    } else {
+        $parts['site'] = $site_name;
+    }
+    return $parts;
+}
+
+/** Whether a title already carries the brand, with or without its suffix. */
+function ajnanda_seo_title_has_brand($title, $site_name) {
+    // The site name is stored escaped ("A &amp; B"); a typed title is not.
+    $title     = html_entity_decode($title, ENT_QUOTES, 'UTF-8');
+    $site_name = html_entity_decode($site_name, ENT_QUOTES, 'UTF-8');
+    if (false !== stripos($title, $site_name)) {
+        return true;
+    }
+    $core = trim((string) preg_replace('/[\s,]+(inc|llc|ltd|corp|corporation|company|co)\.?$/i', '', $site_name));
+    return '' !== $core && $core !== $site_name && false !== stripos($title, $core);
 }
 
 add_action('wp_head', 'ajnanda_seo_head_tags', 1);

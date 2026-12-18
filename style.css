@@ -1799,6 +1799,16 @@ body.admin-bar .site-header {
     transform: none;
 }
 
+/* Above-the-fold elements are revealed with .is-instant by js/main.js:
+   visible immediately on load, with no fade/slide (and no stagger delay). */
+.js .animate-on-scroll.animated.is-instant,
+.js .animate-fade-in.animated.is-instant,
+.js .animate-slide-left.animated.is-instant,
+.js .animate-slide-right.animated.is-instant,
+.js .animate-scale-in.animated.is-instant {
+    transition: none;
+}
+
 /* Stagger a grid/columns block's direct children one after another instead
  * of all revealing at once — add .animate-stagger to the parent (e.g. a
  * columns/group block) and .animate-on-scroll (or another variant above)
@@ -3293,6 +3303,10 @@ body.page-client-portal .page-content-section,
     color: var(--gray-600);
     font-size: 0.875rem;
     margin-bottom: 0.75rem;
+}
+.blog-card-updated::before {
+    content: '·';
+    margin: 0 0.4rem;
 }
 
 .blog-card-title {
@@ -5049,12 +5063,9 @@ body .site-main .builder-hero-section .wp-block-buttons {
     opacity: 1;
     transform: none;
 }
-
-/* Page load fade-in (was dynamically injected from JS) */
-.js body.loaded { animation: ajn-fade-in 0.4s ease-in; }
-@keyframes ajn-fade-in {
-    from { opacity: 0; }
-    to   { opacity: 1; }
+/* First-viewport sections: shown at once on load, never blank-then-fade. */
+.js section.revealed.is-instant {
+    transition: none;
 }
 
 /* Form validation (replaces alert()) */
@@ -5103,6 +5114,7 @@ textarea.error {
 }
 .entry-meta .entry-author a:hover { text-decoration: underline; }
 .entry-meta .entry-date,
+.entry-meta .entry-updated,
 .entry-meta .entry-read-time { color: var(--gray-600); }
 .entry-meta .entry-read-time::before { content: '·'; margin-right: 1.25rem; }
 

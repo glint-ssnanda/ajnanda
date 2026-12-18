@@ -50,6 +50,11 @@ document.documentElement.classList.add('js');
         var revealSelector = '.animate-on-scroll, .animate-fade-in, .animate-slide-left, .animate-slide-right, .animate-scale-in';
         var revealTargets = document.querySelectorAll(revealSelector);
 
+        function inFirstViewport(el) {
+            var rect = el.getBoundingClientRect();
+            return rect.bottom > 0 && rect.top < window.innerHeight;
+        }
+
         if (revealTargets.length) {
             if ('IntersectionObserver' in window) {
                 var revealObserver = new IntersectionObserver(function (entries, observer) {
@@ -62,7 +67,11 @@ document.documentElement.classList.add('js');
                 }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
 
                 revealTargets.forEach(function (el) {
-                    revealObserver.observe(el);
+                    if (inFirstViewport(el)) {
+                        el.classList.add('animated', 'is-instant');
+                    } else {
+                        revealObserver.observe(el);
+                    }
                 });
             } else {
                 // No IntersectionObserver support: reveal immediately
@@ -199,9 +208,6 @@ document.documentElement.classList.add('js');
             $('.hero-content').css('transform', 'translateY(' + (scrolled * 0.3) + 'px)');
         });
 
-        // Add loading animation
-        $('body').addClass('loaded');
-
         // Button ripple effect
         $('.btn').on('click', function(e) {
             const $button = $(this);
@@ -242,21 +248,30 @@ document.documentElement.classList.add('js');
             });
         }
 
-        // Add smooth reveal animation to sections
+        // Add smooth reveal animation to sections. The first pass is the
+        // above-the-fold one: sections already in the viewport appear
+        // instantly (.is-instant, no transition) instead of fading in from
+        // blank on load; later passes animate as before.
+        let firstSectionPass = true;
         const revealSections = function() {
             const sections = document.querySelectorAll('section');
             const windowHeight = window.innerHeight;
-            
+
             sections.forEach(function(section) {
-                const sectionTop = section.getBoundingClientRect().top;
+                const rect = section.getBoundingClientRect();
                 const revealPoint = 150;
-                
-                if (sectionTop < windowHeight - revealPoint) {
+
+                if (firstSectionPass) {
+                    if (rect.bottom > 0 && rect.top < windowHeight) {
+                        section.classList.add('revealed', 'is-instant');
+                    }
+                } else if (rect.top < windowHeight - revealPoint) {
                     section.classList.add('revealed');
                 }
             });
+            firstSectionPass = false;
         };
-        
+
         window.addEventListener('scroll', revealSections);
         revealSections();
 

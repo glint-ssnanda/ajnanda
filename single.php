@@ -33,6 +33,15 @@ get_header(); ?>
                         <time class="entry-date" datetime="<?php echo esc_attr(get_the_date('c')); ?>">
                             <?php echo esc_html(get_the_date()); ?>
                         </time>
+                        <?php if (get_the_modified_date('Y-m-d') !== get_the_date('Y-m-d')) : ?>
+                        <span class="entry-updated"><?php
+                            printf(
+                                /* translators: %s: last-updated date */
+                                esc_html__('Updated %s', 'ajnanda'),
+                                '<time class="entry-modified-date" datetime="' . esc_attr(get_the_modified_date('c')) . '">' . esc_html(get_the_modified_date()) . '</time>'
+                            );
+                        ?></span>
+                        <?php endif; ?>
                         <?php endif; ?>
                         <?php if (get_theme_mod('post_meta_show_author', false)) : ?>
                         <span class="entry-author">
