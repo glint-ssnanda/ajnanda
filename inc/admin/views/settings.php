@@ -92,7 +92,7 @@ if (!defined('ABSPATH')) {
                 <div class="notice notice-success inline"><p><?php esc_html_e('Dark theme toggle settings saved.', 'ajnanda'); ?></p></div>
             <?php endif; ?>
             <h2><?php esc_html_e('Dark theme toggle', 'ajnanda'); ?></h2>
-            <p><?php esc_html_e('Show an opt-in sun/moon toggle in the header so visitors can switch between light and dark. Off by default; when off, no toggle, script, or dark styles are output. A visitor choice is remembered, and on a first visit the site dark mode or the system preference applies.', 'ajnanda'); ?></p>
+            <p><?php esc_html_e('Show a header light/dark toggle for visitors (off by default).', 'ajnanda'); ?></p>
             <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
                 <input type="hidden" name="action" value="ajnanda_save_dark_toggle_settings">
                 <?php wp_nonce_field(AJNanda_Admin::NONCE_ACTION); ?>
