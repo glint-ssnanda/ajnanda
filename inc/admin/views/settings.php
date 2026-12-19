@@ -86,5 +86,24 @@ if (!defined('ABSPATH')) {
                 <?php submit_button(__('Save 404 settings', 'ajnanda')); ?>
             </form>
         </div>
+
+        <div class="ajnanda-admin-card">
+            <?php if (isset($_GET['ajnanda_dark_toggle_saved'])) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- saved-notice flag only. ?>
+                <div class="notice notice-success inline"><p><?php esc_html_e('Dark theme toggle settings saved.', 'ajnanda'); ?></p></div>
+            <?php endif; ?>
+            <h2><?php esc_html_e('Dark theme toggle', 'ajnanda'); ?></h2>
+            <p><?php esc_html_e('Show an opt-in sun/moon toggle in the header so visitors can switch between light and dark. Off by default; when off, no toggle, script, or dark styles are output. A visitor choice is remembered, and on a first visit the site dark mode or the system preference applies.', 'ajnanda'); ?></p>
+            <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+                <input type="hidden" name="action" value="ajnanda_save_dark_toggle_settings">
+                <?php wp_nonce_field(AJNanda_Admin::NONCE_ACTION); ?>
+                <p>
+                    <label for="ajnanda_dark_toggle">
+                        <input type="checkbox" id="ajnanda_dark_toggle" name="ajnanda_dark_toggle" value="1" <?php checked(get_theme_mod('ajnanda_dark_toggle', false)); ?>>
+                        <strong><?php esc_html_e('Enable visitor dark theme toggle', 'ajnanda'); ?></strong>
+                    </label>
+                </p>
+                <?php submit_button(__('Save dark theme toggle settings', 'ajnanda')); ?>
+            </form>
+        </div>
     </div>
 </div>
