@@ -172,6 +172,15 @@ function ajnanda_dark_toggle_enabled() {
     return (bool) get_theme_mod('ajnanda_dark_toggle', false);
 }
 
+/** Site-dark body class: Plain/White dark token flips (PR #6) key off this and html[data-theme="dark"], excluded for visitor light. */
+function ajnanda_dark_surface_body_class($classes) {
+    if (function_exists('ajnanda_is_dark_surface_mode_active') && ajnanda_is_dark_surface_mode_active() && !in_array('site-dark', (array) $classes, true)) {
+        $classes[] = 'site-dark';
+    }
+    return $classes;
+}
+add_filter('body_class', 'ajnanda_dark_surface_body_class');
+
 function ajnanda_get_dark_toggle_css() {
     if (!ajnanda_dark_toggle_enabled()) {
         return '';
@@ -199,6 +208,15 @@ function ajnanda_get_dark_toggle_css() {
     $css .= 'html[data-theme="dark"] .ajp-product-description,html[data-theme="dark"] .ajp-product__description,html[data-theme="dark"] .product-description{color:var(--gray-700) !important;}';
     $css .= 'html[data-theme="dark"] .ajp-product-description h1,html[data-theme="dark"] .ajp-product-description h2,html[data-theme="dark"] .ajp-product-description h3,html[data-theme="dark"] .ajp-product-description strong{color:var(--gray-900) !important;}';
     $css .= 'html[data-theme="dark"] .ajp-product-description a{color:var(--accent) !important;}';
+        // Explicit visitor-light override, printed only when site-dark is on, so a stored/system light choice beats the site-dark ramp. Plain/White body tokens (PR #6) still win for descendants and their dark flips exclude data-theme=light.
+    if (function_exists('ajnanda_is_dark_surface_mode_active') && ajnanda_is_dark_surface_mode_active()) {
+        $css .= 'html[data-theme="light"]{color-scheme:light;--white:#ffffff;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;--header-bg:#ffffff;--header-text:#1f2937;--header-border:#e5e7eb;--footer-bg:#111827;--footer-text:#f9fafb;--footer-heading:#ffffff;--ajn-header-background:#ffffff;--ajn-header-text-color:#1f2937;--ajn-footer-background:#111827;--ajn-footer-text-color:#f9fafb;--ast-global-color-3:#111827;--ast-global-color-4:#eef6ff;--ast-global-color-5:#ffffff;--ast-global-color-6:#f7fafc;--ast-global-color-8:#0f172a;--ajp-bg:var(--gray-50);--ajp-surface:var(--white);--ajp-card:var(--white);--ajp-text:var(--gray-900);--ajforms-bg:var(--white);--ajforms-surface:var(--white);--ajforms-input-bg:var(--white);--ajc-bg:var(--gray-50);--ajc-surface:var(--white);--ajc-text:var(--gray-900);--ajc-muted:var(--gray-600);--ajmr-bg:var(--gray-50);--ajmr-surface:var(--white);--ajmr-text:var(--gray-900);--ajmr-muted:var(--gray-600);}';
+        $css .= 'html[data-theme="light"] body{background:var(--gray-50);color:var(--gray-800);}';
+        $css .= 'html[data-theme="light"] .site-header,html[data-theme="light"] .header-builder{background:var(--header-bg);color:var(--header-text);}';
+        $css .= 'html[data-theme="light"] .site-footer{background:var(--footer-bg);color:var(--footer-text);}';
+        $css .= 'html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{background:var(--white);color:var(--gray-900);border-color:var(--gray-300);}';
+        $css .= 'html[data-theme="light"] option{background:var(--white);color:var(--gray-900);}';
+    }
     return $css;
 }
 
