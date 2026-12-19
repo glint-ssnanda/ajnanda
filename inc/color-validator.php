@@ -544,8 +544,63 @@ class AJNanda_Color_Validator {
             }
         }
 
-        // Plugin color scanning is deferred to a separate PR; only theme,
-        // saved settings and content are scanned here.
+        // Plugin frontend files are scanned within a bounded budget so
+        // scheme-anchoring gaps in active plugins are reported too.
+        $plugin_budget = 6 * 1024 * 1024;
+        foreach ((array) get_option('active_plugins', array()) as $plugin) {
+            $dir = dirname($plugin);
+            if ('.' === $dir || '' === $dir || !defined('WP_PLUGIN_DIR') || $plugin_budget <= 0) {
+                continue;
+            }
+            $plugin_base = WP_PLUGIN_DIR . '/' . $dir;
+            if (!is_dir($plugin_base) || !is_readable($plugin_base)) {
+                continue;
+            }
+            try {
+                $iterator = new RecursiveIteratorIterator(
+                    new RecursiveCallbackFilterIterator(
+                        new RecursiveDirectoryIterator($plugin_base, FilesystemIterator::SKIP_DOTS),
+                        static function ($current) {
+                            if ($current->isDir()) {
+                                return $current->isReadable() && !in_array($current->getFilename(), array('admin', 'vendor', 'node_modules', 'tests', 'languages', 'docs', 'bin'), true);
+                            }
+                            return true;
+                        }
+                    )
+                );
+                foreach ($iterator as $file) {
+                    if ($plugin_budget <= 0) {
+                        break;
+                    }
+                    try {
+                        if (!$file->isFile() || !$file->isReadable()) {
+                            continue;
+                        }
+                        $path = $file->getPathname();
+                        if (!is_readable($path) || !in_array(strtolower(pathinfo($path, PATHINFO_EXTENSION)), array('css', 'php'), true) || false !== strpos(strtolower($file->getFilename()), '.min.')) {
+                            continue;
+                        }
+                        $size = $file->getSize();
+                        if (false === $size || $size > 2 * 1024 * 1024 || $size > $plugin_budget) {
+                            continue;
+                        }
+                        $content = file_get_contents($path);
+                    } catch (Throwable $e) {
+                        continue;
+                    }
+                    if (false === $content) {
+                        continue;
+                    }
+                    $plugin_budget -= $size;
+                    $rel = $dir . '/' . ltrim(str_replace(DIRECTORY_SEPARATOR, '/', substr($path, strlen($plugin_base))), '/');
+                    self::scan_text($content, 'plugin_file', $rel, $ctx, $items, $counts);
+                }
+            } catch (Throwable $e) {
+                // Inaccessible plugin directory: skip it, keep scanning the rest.
+                continue;
+            }
+        }
+
         usort($items, static function ($a, $b) {
             $rank = array('brand_literal' => 0, 'literal_default' => 1, 'saved_override' => 2, 'brand_tint' => 3, 'fallback' => 4);
             return ($rank[$a['class']] ?? 9) <=> ($rank[$b['class']] ?? 9);
@@ -563,7 +618,7 @@ class AJNanda_Color_Validator {
             'items'   => array_slice($items, 0, 600),
             'total'   => count($items),
             'files'   => count($files),
-            'plugins' => $plugins, // Plugin color scanning deferred to a separate PR.
+            'plugins' => $plugins,
         );
     }
 
@@ -595,7 +650,7 @@ class AJNanda_Color_Validator {
 
     /**
      * @param string $text   Raw source.
-     * @param string $type   theme_file|additional_css|theme_mod|global_styles|content|widget.
+     * @param string $type   theme_file|plugin_file|additional_css|theme_mod|global_styles|content|widget.
      * @param string $ref    Human-readable location.
      */
     private static function scan_text($text, $type, $ref, $ctx, &$items, &$counts, $mod = '', $post_id = 0) {
@@ -603,7 +658,7 @@ class AJNanda_Color_Validator {
         $selector = '';
         $palette_block = false;
         $depth = 0;
-        $is_css = 'theme_file' === $type ? (bool) preg_match('/\.css$/', $ref) : in_array($type, array('additional_css'), true);
+        $is_css = in_array($type, array('theme_file', 'plugin_file'), true) ? (bool) preg_match('/\.css$/', $ref) : in_array($type, array('additional_css'), true);
         foreach ($lines as $n => $line) {
             if ($is_css) {
                 if (preg_match('/^\s*([^{}@][^{}]*)\{/', $line, $m)) {
@@ -625,7 +680,7 @@ class AJNanda_Color_Validator {
                     'class'    => $class,
                     'type'     => $type,
                     'ref'      => $ref,
-                    'line'     => 'theme_file' === $type ? $n + 1 : 0,
+                    'line'     => in_array($type, array('theme_file', 'plugin_file'), true) ? $n + 1 : 0,
                     'selector' => $is_css ? $selector : '',
                     'property' => $property,
                     'literal'  => $literal,
