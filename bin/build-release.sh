@@ -508,6 +508,16 @@ fi
 validate_version "$NEXT_VERSION"
 
 if [[ "$NEXT_VERSION" != "$CURRENT_VERSION" ]]; then
+  # Check before editing files, building ZIPs or creating local tags.
+  require_git
+  git -C "$ROOT_DIR" fetch --no-tags origin refs/heads/main || {
+    echo "Cannot verify origin/main. Version unchanged." >&2
+    exit 1
+  }
+  if ! git -C "$ROOT_DIR" merge-base --is-ancestor FETCH_HEAD HEAD; then
+    echo "This checkout is missing commits from origin/main. Sync your branch before bumping. Version unchanged." >&2
+    exit 1
+  fi
   set_version "$NEXT_VERSION"
 fi
 
