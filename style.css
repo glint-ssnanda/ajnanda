@@ -893,6 +893,184 @@ body.ajnanda-scheme-white,
     background: #e5e5e5;
     color: #111111;
 }
+/* Remaining theme tokens (muted/badge/hero/nav/footer variants). */
+body.ajnanda-scheme-white,
+.wp-block-group.ajnanda-scheme-white {
+    --ajn-muted: #525252;
+    --ajn-header-link-hover-background: #f5f5f5;
+    --ajn-header-submenu-hover-background: #f5f5f5;
+    --ajn-header-shadow-opacity: 0;
+    --ajn-header-accent-bg: #e5e5e5;
+    --ajn-footer-divider-color: #e5e5e5;
+    --ajn-footer-heading-color: #111111;
+    --ajn-footer-link-hover-background: #f5f5f5;
+    --ajn-footer-submenu-hover-background: #f5f5f5;
+    --ajn-badge-bg: #ffffff;
+    --ajn-badge-color: #111111;
+    --ajn-hero-bg-1: #ffffff;
+    --ajn-hero-bg-2: #ffffff;
+    --ajn-hero-badge-bg: #ffffff;
+    --ajn-hero-subtitle-color: #404040;
+    --ajn-nav-container-bg: #ffffff;
+    --ajn-nav-container-border: #e5e5e5;
+    --ajn-active-menu-color: #111111;
+    --ajn-nav-cta-bg: #ffffff;
+    --ajn-nav-cta-color: #111111;
+    --ajn-nav-cta-hover-bg: #f5f5f5;
+    --ajn-nav-cta-hover-color: #111111;
+}
+.ajnanda-scheme-white .hero-title,
+.ajnanda-scheme-white .page-hero .entry-title,
+.ajnanda-scheme-white .builder-hero-title,
+.ajnanda-scheme-white .home-hero-title {
+    color: #111111 !important;
+}
+.ajnanda-scheme-white .hero-subtitle,
+.ajnanda-scheme-white .page-hero-subtitle,
+.ajnanda-scheme-white .builder-hero-subtitle,
+.ajnanda-scheme-white .home-hero-subtitle,
+.ajnanda-scheme-white .home-hero-benefits li,
+.ajnanda-scheme-white .hero-trust-row {
+    color: #404040 !important;
+}
+.ajnanda-scheme-white .builder-hero-badge,
+.ajnanda-scheme-white .home-hero-badge,
+.ajnanda-scheme-white .page-hero-badge,
+.ajnanda-scheme-white .is-style-ajnanda-eyebrow {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+    border: 1px solid #d4d4d4 !important;
+    box-shadow: none !important;
+}
+.ajnanda-scheme-white .stats,
+.ajnanda-scheme-white .cta,
+.ajnanda-scheme-white .home-stats-section,
+.ajnanda-scheme-white .home-cta-section,
+.ajnanda-scheme-white .builder-cta-panel,
+.ajnanda-scheme-white .contact-hero {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #262626 !important;
+    border: 1px solid #e5e5e5;
+    box-shadow: none !important;
+}
+.ajnanda-scheme-white .stats h2,
+.ajnanda-scheme-white .cta h2,
+.ajnanda-scheme-white .home-stats-section h2,
+.ajnanda-scheme-white .home-cta-section h2,
+.ajnanda-scheme-white .ajnanda-stat-value {
+    color: #111111 !important;
+}
+.ajnanda-scheme-white .stats p,
+.ajnanda-scheme-white .cta p,
+.ajnanda-scheme-white .home-cta-section p,
+.ajnanda-scheme-white .stat-label {
+    color: #525252 !important;
+}
+/* Gradient section headings become plain black text. */
+.ajnanda-scheme-white .builder-section h2,
+.ajnanda-scheme-white .builder-section-soft h2,
+.ajnanda-scheme-white .home-services-section h2,
+.ajnanda-scheme-white .home-features-section h2,
+.ajnanda-scheme-white .home-testimonials-section h2,
+.ajnanda-scheme-white .home-reviews-section h2,
+.ajnanda-scheme-white .home-about-section h2,
+.ajnanda-scheme-white .home-faq-section h2,
+.ajnanda-scheme-white .page-content-panel h2 {
+    background: none !important;
+    background-image: none !important;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+    -webkit-text-fill-color: #111111;
+    color: #111111 !important;
+}
+.ajnanda-scheme-white .is-style-ajnanda-card,
+.ajnanda-scheme-white .is-style-ajnanda-card-soft,
+.ajnanda-scheme-white .is-style-ajnanda-card-outline,
+.ajnanda-scheme-white .pricing-card,
+.ajnanda-scheme-white .pricing-card-featured,
+.ajnanda-scheme-white .faq-item,
+.ajnanda-scheme-white .blog-card {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #262626;
+    border: 1px solid #e5e5e5 !important;
+    box-shadow: none !important;
+}
+.ajnanda-scheme-white .is-style-ajnanda-icon-tile,
+.ajnanda-scheme-white .is-style-ajnanda-icon-tile-soft,
+.ajnanda-scheme-white .wp-block-list.is-style-ajnanda-checklist li::before {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+    border: 1px solid #d4d4d4 !important;
+    box-shadow: none !important;
+}
+.ajnanda-scheme-white .wp-block-list.is-style-ajnanda-checklist li {
+    color: #262626;
+}
+.ajnanda-scheme-white .home-action-buttons .wp-block-button:nth-child(n) .wp-block-button__link,
+.ajnanda-scheme-white .builder-hero-actions .wp-block-button__link,
+.ajnanda-scheme-white .home-hero-actions .wp-block-button__link {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+    border: 1px solid #111111 !important;
+    box-shadow: none !important;
+}
+.ajnanda-scheme-white .scroll-to-top,
+.ajnanda-scheme-white .skip-link,
+.ajnanda-scheme-white .search-submit,
+.ajnanda-scheme-white .mobile-menu-toggle,
+.ajnanda-scheme-white .ajn-cart-count {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+    border: 1px solid #111111 !important;
+    box-shadow: none !important;
+}
+.ajnanda-scheme-white .footer-builder-badge,
+.ajnanda-scheme-white .footer-tagline,
+.ajnanda-scheme-white .site-logo a {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #111111 !important;
+}
+/* AJCore product listing variables and controls. */
+.ajnanda-scheme-white .ajcore-products-wrap {
+    --ajp-accent: #737373;
+    --ajp-background: #ffffff;
+    --ajp-surface: #ffffff;
+    --ajp-text: #262626;
+    --ajp-border: #e5e5e5;
+    --ajp-button-background: #ffffff;
+    --ajp-button-text: #111111;
+    --ajp-button-border: #111111;
+    background: #ffffff !important;
+    color: #262626;
+}
+.ajnanda-scheme-white .ajcore-products-cat,
+.ajnanda-scheme-white .ajcore-products-cat.is-active,
+.ajnanda-scheme-white .ajcore-products-pager a,
+.ajnanda-scheme-white .ajcore-products-pager .is-current {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #111111 !important;
+    border: 1px solid #111111 !important;
+    box-shadow: none !important;
+}
+.ajnanda-scheme-white .ajcore-products-search input {
+    background: #ffffff !important;
+    color: #262626 !important;
+    border: 1px solid #d4d4d4 !important;
+}
 
 
 /* Scheme classes re-anchor derived tokens to the scheme variables. */
