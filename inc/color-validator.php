@@ -447,6 +447,7 @@ class AJNanda_Color_Validator {
                 $add('cat-' . $cat->term_id, __('Category archive', 'ajnanda') . ': ' . $cat->name, get_term_link($cat), 'Knowledge Base');
             }
         }
+        $add('login', __('Login / portal sign-in', 'ajnanda'), wp_login_url(), 'Templates');
         $add('search', __('Search results', 'ajnanda'), add_query_arg('s', 'llc', home_url('/')), 'Templates');
         $add('404', __('404 template', 'ajnanda'), home_url('/ajnanda-color-validator-404-check/'), 'Templates', true);
 
@@ -529,10 +530,50 @@ class AJNanda_Color_Validator {
             }
         }
 
-        // Plugin-owned styles are reported, not scanned in depth.
+        // Plugin frontend files are scanned within a bounded budget so
+        // scheme-anchoring gaps in active plugins are reported too.
         $plugins = array();
+        $plugin_budget = 6 * 1024 * 1024;
         foreach ((array) get_option('active_plugins', array()) as $plugin) {
             $plugins[] = dirname($plugin);
+            $dir = dirname($plugin);
+            if ('.' === $dir || '' === $dir || !defined('WP_PLUGIN_DIR') || $plugin_budget <= 0) {
+                continue;
+            }
+            $base = WP_PLUGIN_DIR . '/' . $dir;
+            if (!is_dir($base)) {
+                continue;
+            }
+            $iterator = new RecursiveIteratorIterator(
+                new RecursiveCallbackFilterIterator(
+                    new RecursiveDirectoryIterator($base, FilesystemIterator::SKIP_DOTS),
+                    static function ($current) {
+                        if ($current->isDir()) {
+                            return !in_array($current->getFilename(), array('admin', 'vendor', 'node_modules', 'tests', 'languages', 'docs', 'bin'), true);
+                        }
+                        return true;
+                    }
+                )
+            );
+            foreach ($iterator as $file) {
+                if ($plugin_budget <= 0) {
+                    break;
+                }
+                if (!$file->isFile()) {
+                    continue;
+                }
+                $path = $file->getPathname();
+                if (!in_array(strtolower(pathinfo($path, PATHINFO_EXTENSION)), array('css', 'php'), true) || false !== strpos(strtolower($file->getFilename()), '.min.')) {
+                    continue;
+                }
+                $size = $file->getSize();
+                if (false === $size || $size > 2 * 1024 * 1024 || $size > $plugin_budget) {
+                    continue;
+                }
+                $plugin_budget -= $size;
+                $rel = $dir . '/' . ltrim(str_replace(DIRECTORY_SEPARATOR, '/', substr($path, strlen($base))), '/');
+                self::scan_text(file_get_contents($path), 'plugin_file', $rel, $ctx, $items, $counts);
+            }
         }
 
         usort($items, static function ($a, $b) {
@@ -585,7 +626,7 @@ class AJNanda_Color_Validator {
         $selector = '';
         $palette_block = false;
         $depth = 0;
-        $is_css = 'theme_file' === $type ? (bool) preg_match('/\.css$/', $ref) : in_array($type, array('additional_css'), true);
+        $is_css = in_array($type, array('theme_file', 'plugin_file'), true) ? (bool) preg_match('/\.css$/', $ref) : in_array($type, array('additional_css'), true);
         foreach ($lines as $n => $line) {
             if ($is_css) {
                 if (preg_match('/^\s*([^{}@][^{}]*)\{/', $line, $m)) {
@@ -607,7 +648,7 @@ class AJNanda_Color_Validator {
                     'class'    => $class,
                     'type'     => $type,
                     'ref'      => $ref,
-                    'line'     => 'theme_file' === $type ? $n + 1 : 0,
+                    'line'     => in_array($type, array('theme_file', 'plugin_file'), true) ? $n + 1 : 0,
                     'selector' => $is_css ? $selector : '',
                     'property' => $property,
                     'literal'  => $literal,
