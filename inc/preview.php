@@ -427,5 +427,98 @@ function ajnanda_handle_preview_request() {
 }
 add_action('admin_post_ajnanda_preview', 'ajnanda_handle_preview_request');
 add_action('admin_post_nopriv_ajnanda_preview', function () {
-    wp_die(esc_html__('You must be logged in to preview AJNanda content.', 'ajnanda'), '', array('response' => 401));
+    wp_die(esc_html__('You must be logged in to preview AJNanda content.', 'ajnanda'), '', array('response' => 403));
 });
+
+/**
+ * Color-scheme preview on the real site (home, service, about, contact...).
+ *
+ * The Color Schemes page links here instead of to a pattern preview: the
+ * real homepage opens with the scheme's four brand theme_mods filtered
+ * in for this request only, a banner explains nothing is saved, and
+ * internal links carry the preview params so navigation stays recolored.
+ * This file must therefore load on the frontend too (see site-builder.php).
+ */
+function ajnanda_get_scheme_preview_url($slug) {
+    return add_query_arg(
+        array(
+            'ajnanda_scheme_preview' => $slug,
+            '_wpnonce'               => wp_create_nonce('ajnanda_scheme_preview_' . $slug),
+        ),
+        home_url('/')
+    );
+}
+
+function ajnanda_scheme_preview_slug() {
+    if (is_admin() || empty($_GET['ajnanda_scheme_preview']) || !function_exists('ajnanda_get_color_schemes')) {
+        return '';
+    }
+    $slug = sanitize_key(wp_unslash($_GET['ajnanda_scheme_preview']));
+    if (empty($_GET['_wpnonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'])), 'ajnanda_scheme_preview_' . $slug)) {
+        return '';
+    }
+    $schemes = ajnanda_get_color_schemes();
+    return isset($schemes[$slug]) ? $slug : '';
+}
+
+add_action('after_setup_theme', function () {
+    $slug = ajnanda_scheme_preview_slug();
+    if (!$slug) {
+        return;
+    }
+    $scheme = ajnanda_get_color_schemes()[$slug];
+    $mods   = array(
+        'theme_primary_color'      => $scheme['primary'],
+        'theme_primary_dark_color' => $scheme['primary_dark'],
+        'theme_secondary_color'    => $scheme['secondary'],
+        'theme_accent_color'       => $scheme['accent'],
+    );
+    foreach ($mods as $mod => $value) {
+        add_filter('theme_mod_' . $mod, function () use ($value) {
+            return $value;
+        });
+    }
+    $add_preview_params = function ($url) use ($slug) {
+        if (!is_string($url) || '' === $url || false !== strpos($url, 'ajnanda_scheme_preview=')) {
+            return $url;
+        }
+        $host = wp_parse_url($url, PHP_URL_HOST);
+        if ($host && $host !== wp_parse_url(home_url(), PHP_URL_HOST)) {
+            return $url;
+        }
+        return add_query_arg(
+            array(
+                'ajnanda_scheme_preview' => $slug,
+                '_wpnonce'               => wp_create_nonce('ajnanda_scheme_preview_' . $slug),
+            ),
+            $url
+        );
+    };
+    foreach (array('home_url', 'page_link', 'post_link', 'post_type_link', 'term_link', 'author_link', 'the_permalink') as $link_filter) {
+        add_filter($link_filter, $add_preview_params);
+    }
+    add_filter('wp_nav_menu_objects', function ($items) use ($add_preview_params) {
+        foreach ($items as $item) {
+            if (!empty($item->url)) {
+                $item->url = $add_preview_params($item->url);
+            }
+        }
+        return $items;
+    });
+    add_action('wp_body_open', function () use ($scheme) {
+        $back_url = admin_url('admin.php?page=ajnanda-color-schemes');
+        $exit_url = remove_query_arg(array('ajnanda_scheme_preview', '_wpnonce'));
+        ?>
+        <div style="position:sticky;top:0;z-index:99999;background:#111827;color:#fff;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+            <div style="padding:10px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+                <span><?php esc_html_e('AJNanda Preview', 'ajnanda'); ?> - <?php echo esc_html($scheme['label']); ?> <?php esc_html_e('color scheme on your real site - nothing here is saved', 'ajnanda'); ?></span>
+                <span style="display:flex;gap:16px;">
+                    <a href="<?php echo esc_url($exit_url); ?>" style="color:#fff;"><?php esc_html_e('Exit preview', 'ajnanda'); ?></a>
+                    <a href="<?php echo esc_url($back_url); ?>" style="color:#fff;"><?php esc_html_e('Back to Color Schemes', 'ajnanda'); ?></a>
+                </span>
+            </div>
+        </div>
+        <?php
+    });
+});
+
