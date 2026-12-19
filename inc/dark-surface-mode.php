@@ -74,10 +74,6 @@ function ajnanda_is_dark_surface_mode_active() {
 }
 
 /**
- * @return string A `:root{...}` CSS custom-property override, or '' when
- *                dark surface mode is off (nothing to print).
- */
-/**
  * Expose the site-wide dark surface as a body class. Plain/White dark
  * token flips in style.css key off body.site-dark (excluded when a
  * visitor explicitly chose light, html[data-theme="light"]) as well as
@@ -94,6 +90,10 @@ function ajnanda_dark_surface_body_class($classes) {
 }
 add_filter('body_class', 'ajnanda_dark_surface_body_class');
 
+/**
+ * @return string A `:root{...}` block redefining the neutral ramp, or ''
+ *                when Dark Surface Mode is off.
+ */
 function ajnanda_get_dark_surface_css() {
     if (!ajnanda_is_dark_surface_mode_active()) {
         return '';
