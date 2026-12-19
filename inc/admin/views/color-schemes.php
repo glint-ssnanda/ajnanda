@@ -1,13 +1,13 @@
 <?php
 /**
- * AJNanda admin: Color Schemes screen — visual reference for the presets
+ * AJNanda admin: Color Schemes screen — visual reference for the schemes
  * in ajnanda_get_color_schemes() (inc/color-schemes.php), with a
  * non-destructive live preview link for each (inc/preview.php).
  *
  * Preview opens the real homepage recolored per request; Apply writes
- * the scheme's four brand theme_mods. For the same scheme plus a font
- * pairing, use Quick Kits in Appearance > Customize > Colors (Publish
- * to save).
+ * the scheme's four brand theme_mods. This is the single place for
+ * scheme colors.
+ *
  *
  * @package AJNanda
  * @var array<string,array> $schemes
@@ -25,7 +25,7 @@ if (!defined('ABSPATH')) {
     <?php elseif (!empty($_GET['ajnanda_scheme_error'])) : ?>
         <div class="notice notice-error is-dismissible"><p><?php esc_html_e('That color scheme could not be applied.', 'ajnanda'); ?></p></div>
     <?php endif; ?>
-    <p><?php esc_html_e('Preview or apply colors alone here. For the same scheme plus a font pairing, use', 'ajnanda'); ?> <a href="<?php echo esc_url(admin_url('customize.php?autofocus[section]=colors')); ?>"><?php esc_html_e('Quick Kits in the Customizer', 'ajnanda'); ?></a> <?php esc_html_e('(Publish to save).', 'ajnanda'); ?></p>
+    <p><?php esc_html_e('Preview or apply a color scheme here — this is the single place for scheme colors.', 'ajnanda'); ?></p>
     <?php if (class_exists('AJNanda_Color_Validator')) : ?>
         <section class="ajnanda-admin-card ajnanda-cv" id="ajnanda-cv">
             <h2><?php esc_html_e('Color Scheme Validator', 'ajnanda'); ?></h2>
