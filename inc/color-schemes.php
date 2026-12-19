@@ -142,6 +142,14 @@ function ajnanda_get_color_schemes() {
             'label' => __('Aubergine', 'ajnanda'), 'swatch' => '#e9541d',
             'primary' => '#e9541d', 'primary_dark' => '#c2410c', 'secondary' => '#3b0764', 'accent' => '#f59e0b',
         ),
+        'plain' => array(
+            'label' => __('Plain (Monochrome)', 'ajnanda'), 'swatch' => '#171717',
+            'primary' => '#171717', 'primary_dark' => '#000000', 'secondary' => '#404040', 'accent' => '#737373',
+        ),
+        'white' => array(
+            'label' => __('White', 'ajnanda'), 'swatch' => '#ffffff',
+            'primary' => '#ffffff', 'primary_dark' => '#f3f4f6', 'secondary' => '#ffffff', 'accent' => '#737373',
+        ),
     );
 }
 
@@ -186,6 +194,26 @@ function ajnanda_get_active_color_scheme_slug() {
 
     return 'custom';
 }
+
+/**
+ * Add a body class when the White scheme is active.
+ *
+ * A white primary cannot express this scheme on its own: the shared scheme
+ * tokens derive surfaces, buttons and links from --primary, so white would
+ * produce white text and controls on white backgrounds. The scoped CSS in
+ * style.css therefore needs this body class to re-point those tokens and
+ * component rules to white surfaces with black/grey text and borders.
+ *
+ * @param string[] $classes Body classes.
+ * @return string[]
+ */
+function ajnanda_white_scheme_body_class($classes) {
+    if ('white' === ajnanda_get_active_color_scheme_slug() && !in_array('ajnanda-scheme-white', $classes, true)) {
+        $classes[] = 'ajnanda-scheme-white';
+    }
+    return $classes;
+}
+add_filter('body_class', 'ajnanda_white_scheme_body_class');
 
 /**
  * @param array{primary:string,primary_dark:string,secondary:string,accent:string} $c
