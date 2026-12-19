@@ -117,13 +117,13 @@ needs the Customizer checkbox or `set_theme_mod('ajnanda_dark_surface_mode', tru
 
 ## Site Kits (`inc/site-kits.php`)
 
-A **kit** is a color scheme slug + a font pairing slug, bundled under one
-name — plus, since Dark Surface Mode above was added, an optional third
-`'dark_surface' => true` key. `ajnanda_get_site_kits()` returns 15:
-Corporate Blue, Elegant Gold, Modern Tech, Bold Startup, Minimal Slate,
-Dark Premium, Neon Night, Bubblegum Pop, Little One, Family Warmth,
-Developer Portfolio, Ubuntu Terminal, Deep Space, Kinetic Clinic, Lab
-Fluoro. Three set `dark_surface`: Ubuntu Terminal (Aubergine + Developer
+A **kit** is a color scheme plus a font pairing. Kits have no registry
+of their own: `ajnanda_get_site_kits()` derives them from the single
+source, `ajnanda_get_color_schemes()` (`inc/color-schemes.php`), where
+17 schemes carry `kit_slug`/`font_pairing`/`mood` (plus an optional
+`dark_surface` flag). Kit buttons show the scheme name: Blue, Gold,
+Dark, Amber, Emerald, Orange, Indigo, Sky, Slate, Neon Funk, Bubblegum,
+Nursery, Aubergine, Violet, Fuchsia, Plain and White. Three set `dark_surface`: Ubuntu Terminal (Aubergine + Developer
 Mono — warm terminal-orange on deep charcoal, a Linux/open-source-desktop
 look), Deep Space (Violet + Elegant Serif — a dark, scholarly, observatory
 feel, paired with the `aad-astrophysicist` starter), and Lab Fluoro
@@ -147,8 +147,11 @@ with the `viraj-orthopedic` starter.
 - **AJNanda → Site Kits** admin screen: a visual reference (swatch, font
   preview, mood description, "Active now" pill) with a live preview per
   kit, plus a reference table of the 5 font pairings alone underneath for
-  when only the fonts should change. Read-only, like Color Schemes — kits
-  are applied from the Customizer.
+  when only the fonts should change. Kits are applied from the Customizer (Publish to save). The Color
+Schemes screen cross-links here and can preview/apply colors alone:
+Preview opens the real homepage recolored per request (internal links
+carry the preview params), Apply writes the scheme's four brand
+theme_mods.
 - **Preview**: `ajnanda_get_preview_url($pattern_slug, $color_scheme,
   $font_pairing)` (`inc/preview.php`) takes both overrides together. Color
   uses the existing body-class approach (`.ajnanda-scheme-{slug}`); font
