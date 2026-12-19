@@ -168,8 +168,8 @@ class AJNanda_Color_Validator {
      * Read-only lookup for the report's fix list. Each item carries needles
      * (whitespace-insensitive declaration text such as "--primary:#2563eb")
      * and a scope:
-     *  - theme|mu + rel: one file under that root;
-     *  - code: the active theme and mu-plugins (plugin scanning deferred);
+     *  - theme|mu|plugin + rel: one file under that root;
+     *  - code: the active theme, mu-plugins and active plugins;
      *  - post + post_id: that post's saved content, then reusable blocks /
      *    template parts, then code (a literal not in saved content is markup).
      * Needles without ":" are loose and only count next to the selector hint.
@@ -234,16 +234,23 @@ class AJNanda_Color_Validator {
     }
 
     private static function locate_roots() {
-        // Plugin roots are intentionally omitted: plugin color scanning
-        // is deferred to a separate PR.
+        $plugins = array();
+        foreach ((array) get_option('active_plugins', array()) as $plugin) {
+            $dir = dirname($plugin);
+            if ('.' !== $dir && is_dir(WP_PLUGIN_DIR . '/' . $dir)) {
+                $plugins[] = WP_PLUGIN_DIR . '/' . $dir;
+            }
+        }
         return array(
             'theme' => get_template_directory(),
             'mu'    => defined('WPMU_PLUGIN_DIR') ? WPMU_PLUGIN_DIR : WP_CONTENT_DIR . '/mu-plugins',
+            'plugin' => WP_PLUGIN_DIR,
+            'plugins' => $plugins,
         );
     }
 
     private static function safe_path($scope, $rel, $roots) {
-        if (!in_array($scope, array('theme', 'mu'), true) || '' === $rel) { return ''; }
+        if (!in_array($scope, array('theme', 'mu', 'plugin'), true) || '' === $rel) { return ''; }
         $base = realpath($roots[$scope]);
         $path = realpath($roots[$scope] . '/' . ltrim($rel, '/'));
         if (!$base || !$path || 0 !== strpos($path, $base . '/') || !is_file($path)) { return ''; }
@@ -251,7 +258,7 @@ class AJNanda_Color_Validator {
     }
 
     private static function code_files($roots) {
-        $dirs = array($roots['theme'], $roots['mu']);
+        $dirs = array_merge(array($roots['theme'], $roots['mu']), $roots['plugins']);
         $out = array();
         foreach ($dirs as $dir) {
             if (!is_dir($dir)) { continue; }
@@ -544,12 +551,19 @@ class AJNanda_Color_Validator {
             return ($rank[$a['class']] ?? 9) <=> ($rank[$b['class']] ?? 9);
         });
 
+        $plugins = array();
+        foreach ((array) get_option('active_plugins', array()) as $plugin) {
+            $dir = dirname($plugin);
+            if ('.' !== $dir) {
+                $plugins[] = $dir;
+            }
+        }
         return array(
             'counts'  => $counts,
             'items'   => array_slice($items, 0, 600),
             'total'   => count($items),
             'files'   => count($files),
-            'plugins' => array(), // Plugin color scanning deferred to a separate PR.
+            'plugins' => $plugins, // Plugin color scanning deferred to a separate PR.
         );
     }
 
