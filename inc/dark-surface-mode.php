@@ -177,3 +177,120 @@ function ajnanda_register_dark_surface_control($wp_customize) {
     ));
 }
 add_action('customize_register', 'ajnanda_register_dark_surface_control');
+
+/**
+ * Visitor dark theme toggle (opt-in, default off).
+ *
+ * When the Theme Settings toggle is off, every function below returns or
+ * prints nothing: no header button, no boot script, no CSS, no JS enqueue,
+ * and no login styling. Brand/scheme tokens are never touched.
+ */
+function ajnanda_dark_toggle_enabled() {
+    return (bool) get_theme_mod('ajnanda_dark_toggle', false);
+}
+
+/** Site-dark body class: Plain/White dark token flips (PR #6) key off this and html[data-theme="dark"], excluded for visitor light. */
+function ajnanda_dark_surface_body_class($classes) {
+    if (function_exists('ajnanda_is_dark_surface_mode_active') && ajnanda_is_dark_surface_mode_active() && !in_array('site-dark', (array) $classes, true)) {
+        $classes[] = 'site-dark';
+    }
+    return $classes;
+}
+add_filter('body_class', 'ajnanda_dark_surface_body_class');
+
+function ajnanda_get_dark_toggle_css() {
+    if (!ajnanda_dark_toggle_enabled()) {
+        return '';
+    }
+    $css = 'html[data-theme="dark"]{color-scheme:dark;';
+    foreach (ajnanda_get_dark_surface_ramp() as $token => $value) {
+        $css .= '--' . sanitize_key($token) . ':' . sanitize_hex_color($value) . ';';
+    }
+    $css .= '--header-bg:var(--white);--header-text:var(--gray-900);--header-border:var(--gray-200);--ajn-header-background:var(--white);--ajn-header-text-color:var(--gray-900);--ajn-header-submenu-background:var(--white);--ajn-header-submenu-text-color:var(--gray-900);';
+    $css .= '--footer-bg:var(--gray-50);--footer-text:var(--gray-600);--footer-heading:var(--gray-900);--footer-border:var(--gray-200);--ajn-footer-background:var(--gray-50);--ajn-footer-text-color:var(--gray-600);--ajn-footer-submenu-background:var(--white);--ajn-footer-submenu-text-color:var(--gray-900);--ajn-footer-divider-color:var(--gray-200);';
+    $css .= '--ast-global-color-3:var(--gray-900);--ast-global-color-4:var(--gray-100);--ast-global-color-5:var(--white);--ast-global-color-6:var(--gray-50);--ast-global-color-8:var(--gray-900);--ast-border-color:var(--gray-200);';
+    $css .= '--ajp-bg:var(--gray-50);--ajp-surface:var(--white);--ajp-card:var(--white);--ajp-text:var(--gray-900);--ajp-muted:var(--gray-600);--ajp-border:var(--gray-200);';
+    $css .= '--ajforms-bg:var(--white);--ajforms-surface:var(--white);--ajforms-input-bg:var(--gray-100);--ajforms-text:var(--gray-900);--ajforms-muted:var(--gray-600);--ajforms-border:var(--gray-200);';
+    $css .= '--ajc-bg:var(--gray-50);--ajc-surface:var(--white);--ajc-text:var(--gray-900);--ajc-muted:var(--gray-600);--ajc-border:var(--gray-200);';
+    $css .= '--ajmr-bg:var(--gray-50);--ajmr-surface:var(--white);--ajmr-text:var(--gray-900);--ajmr-muted:var(--gray-600);--ajmr-border:var(--gray-200);';
+    $css .= '}';
+    $css .= 'html[data-theme="dark"] body{background:var(--gray-50);color:var(--gray-900);}';
+    $css .= 'html[data-theme="dark"] .site-header,html[data-theme="dark"] .header-builder{background:var(--header-bg);color:var(--header-text);border-color:var(--header-border);}';
+    $css .= 'html[data-theme="dark"] .site-footer{background:var(--footer-bg);color:var(--footer-text);border-color:var(--footer-border);}';
+    $css .= 'html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:var(--gray-100);color:var(--gray-900);border-color:var(--gray-200);}';
+    $css .= 'html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:var(--gray-400);}';
+    $css .= 'html[data-theme="dark"] option{background:var(--white);color:var(--gray-900);}';
+    $css .= 'html[data-theme="dark"] .ajcore-product,html[data-theme="dark"] .ajcore-products-wrap,html[data-theme="dark"] .ajcore-products-single,html[data-theme="dark"] .ajforms-frontend-form,html[data-theme="dark"] .ajp-product,html[data-theme="dark"] .ajp-product-card,html[data-theme="dark"] .ajp-cart,html[data-theme="dark"] .ajp-cart-item,html[data-theme="dark"] .ajp-dialog,html[data-theme="dark"] dialog,html[data-theme="dark"] .ajp-page,html[data-theme="dark"] .ajforms-form,html[data-theme="dark"] .ajc-card,html[data-theme="dark"] .ajmr-card{background:var(--white) !important;color:var(--gray-900) !important;border-color:var(--gray-200) !important;}';
+    $css .= 'html[data-theme="dark"] dialog::backdrop{background:rgba(0,0,0,.6);}';
+    $css .= 'html[data-theme="dark"] .ajp-product-description,html[data-theme="dark"] .ajp-product__description,html[data-theme="dark"] .product-description{color:var(--gray-700) !important;}';
+    $css .= 'html[data-theme="dark"] .ajp-product-description h1,html[data-theme="dark"] .ajp-product-description h2,html[data-theme="dark"] .ajp-product-description h3,html[data-theme="dark"] .ajp-product-description strong{color:var(--gray-900) !important;}';
+    $css .= 'html[data-theme="dark"] .ajp-product-description a{color:var(--accent) !important;}';
+        // Explicit visitor-light override, printed only when site-dark is on, so a stored/system light choice beats the site-dark ramp. Plain/White body tokens (PR #6) still win for descendants and their dark flips exclude data-theme=light.
+    if (function_exists('ajnanda_is_dark_surface_mode_active') && ajnanda_is_dark_surface_mode_active()) {
+        $css .= 'html[data-theme="light"]{color-scheme:light;--white:#ffffff;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;--header-bg:#ffffff;--header-text:#1f2937;--header-border:#e5e7eb;--footer-bg:#111827;--footer-text:#f9fafb;--footer-heading:#ffffff;--ajn-header-background:#ffffff;--ajn-header-text-color:#1f2937;--ajn-footer-background:#111827;--ajn-footer-text-color:#f9fafb;--ast-global-color-3:#111827;--ast-global-color-4:#eef6ff;--ast-global-color-5:#ffffff;--ast-global-color-6:#f7fafc;--ast-global-color-8:#0f172a;--ajp-bg:var(--gray-50);--ajp-surface:var(--white);--ajp-card:var(--white);--ajp-text:var(--gray-900);--ajforms-bg:var(--white);--ajforms-surface:var(--white);--ajforms-input-bg:var(--white);--ajc-bg:var(--gray-50);--ajc-surface:var(--white);--ajc-text:var(--gray-900);--ajc-muted:var(--gray-600);--ajmr-bg:var(--gray-50);--ajmr-surface:var(--white);--ajmr-text:var(--gray-900);--ajmr-muted:var(--gray-600);}';
+        $css .= 'html[data-theme="light"] body{background:var(--gray-50);color:var(--gray-800);}';
+        $css .= 'html[data-theme="light"] .site-header,html[data-theme="light"] .header-builder{background:var(--header-bg);color:var(--header-text);}';
+        $css .= 'html[data-theme="light"] .site-footer{background:var(--footer-bg);color:var(--footer-text);}';
+        $css .= 'html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{background:var(--white);color:var(--gray-900);border-color:var(--gray-300);}';
+        $css .= 'html[data-theme="light"] option{background:var(--white);color:var(--gray-900);}';
+    }
+    return $css;
+}
+
+function ajnanda_dark_toggle_boot_script() {
+    if (!ajnanda_dark_toggle_enabled()) {
+        return;
+    }
+    $site_dark = function_exists('ajnanda_is_dark_surface_mode_active') && ajnanda_is_dark_surface_mode_active();
+    ?>
+    <script>(function(){try{var stored=window.localStorage.getItem('ajnanda-theme');var theme=(stored==='dark'||stored==='light')?stored:(<?php echo $site_dark ? 'true' : 'false'; ?>?'dark':((window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'));document.documentElement.setAttribute('data-theme',theme);}catch(e){document.documentElement.setAttribute('data-theme','<?php echo $site_dark ? 'dark' : 'light'; ?>');}})();</script>
+    <?php
+}
+add_action('wp_head', 'ajnanda_dark_toggle_boot_script', 1);
+add_action('login_head', 'ajnanda_dark_toggle_boot_script', 1);
+
+function ajnanda_output_dark_toggle_css() {
+    $css = ajnanda_get_dark_toggle_css();
+    if ('' === $css) {
+        return;
+    }
+    echo '<style id="ajnanda-dark-toggle-css">' . $css . '</style>' . "
+"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS built from sanitized ramp values.
+}
+add_action('wp_head', 'ajnanda_output_dark_toggle_css', 12);
+
+function ajnanda_output_dark_toggle_login_css() {
+    $css = ajnanda_get_dark_toggle_css();
+    if ('' === $css) {
+        return;
+    }
+    $css .= 'html[data-theme="dark"] body.login{background:var(--gray-50);color:var(--gray-900);}';
+    $css .= 'html[data-theme="dark"] body.login form,html[data-theme="dark"] #loginform{background:var(--white);color:var(--gray-900);border-color:var(--gray-200);}';
+    $css .= 'html[data-theme="dark"] body.login label{color:var(--gray-700);}';
+    $css .= 'html[data-theme="dark"] body.login input,html[data-theme="dark"] body.login select{background:var(--gray-100);color:var(--gray-900);border-color:var(--gray-200);}';
+    $css .= 'html[data-theme="dark"] body.login #nav a,html[data-theme="dark"] body.login #backtoblog a{color:var(--gray-600);}';
+    $css .= 'html[data-theme="dark"] body.login #nav a:hover,html[data-theme="dark"] body.login #backtoblog a:hover{color:var(--accent);}';
+    $css .= 'html[data-theme="dark"] body.login .message,html[data-theme="dark"] body.login .notice,html[data-theme="dark"] body.login .success{background:var(--white);color:var(--gray-900);border-left-color:var(--accent);}';
+    echo '<style id="ajnanda-dark-toggle-login-css">' . $css . '</style>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS built from sanitized ramp values.
+}
+add_action('login_head', 'ajnanda_output_dark_toggle_login_css', 12);
+
+function ajnanda_enqueue_dark_toggle() {
+    if (!ajnanda_dark_toggle_enabled()) {
+        return;
+    }
+    wp_enqueue_script('ajnanda-dark-toggle', get_template_directory_uri() . '/js/dark-toggle.js', array(), ajnanda_asset_version('js/dark-toggle.js'), true);
+}
+add_action('wp_enqueue_scripts', 'ajnanda_enqueue_dark_toggle');
+
+function ajnanda_render_dark_toggle() {
+    if (!ajnanda_dark_toggle_enabled()) {
+        return;
+    }
+    ?>
+    <button type="button" class="ajn-dark-toggle" aria-pressed="false" aria-label="<?php esc_attr_e('Toggle dark theme', 'ajnanda'); ?>">
+        <svg class="ajn-dark-toggle__sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+        <svg class="ajn-dark-toggle__moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    </button>
+    <?php
+}

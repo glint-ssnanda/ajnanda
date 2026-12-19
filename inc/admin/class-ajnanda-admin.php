@@ -29,6 +29,7 @@ class AJNanda_Admin {
         add_action('admin_post_ajnanda_import_starter', array(__CLASS__, 'handle_import_starter'));
         add_action('admin_post_ajnanda_insert_page_design', array(__CLASS__, 'handle_insert_page_design'));
         add_action('admin_post_ajnanda_save_404_settings', array(__CLASS__, 'handle_save_404_settings'));
+        add_action('admin_post_ajnanda_save_dark_toggle_settings', array(__CLASS__, 'handle_save_dark_toggle_settings'));
     }
 
     public static function register_menu() {
@@ -157,6 +158,16 @@ class AJNanda_Admin {
      * them and renders the chosen page in place, keeping the HTTP 404
      * status (no redirect).
      */
+    public static function handle_save_dark_toggle_settings() {
+        if (!current_user_can(self::CAPABILITY)) {
+            wp_die(esc_html__('You do not have permission to change these settings.', 'ajnanda'));
+        }
+        check_admin_referer(self::NONCE_ACTION);
+        set_theme_mod('ajnanda_dark_toggle', !empty($_POST['ajnanda_dark_toggle']));
+        wp_safe_redirect(add_query_arg(array('page' => 'ajnanda-settings', 'ajnanda_dark_toggle_saved' => '1'), admin_url('admin.php')));
+        exit;
+    }
+
     public static function handle_save_404_settings() {
         if (!current_user_can(self::CAPABILITY)) {
             wp_die(esc_html__('You do not have permission to do that.', 'ajnanda'));

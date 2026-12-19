@@ -32,6 +32,7 @@ if ('overlay' === $mobile_menu_style) {
     <?php if ('builder' === $header_layout) : ?>
         <div class="header-builder-container container">
             <?php ajnanda_render_builder_layout('header'); ?>
+            <?php ajnanda_render_dark_toggle(); ?>
             <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="<?php esc_attr_e('Toggle menu', 'ajnanda'); ?>" aria-controls="primary-menu" aria-expanded="false">
                 <span class="mobile-menu-icon" aria-hidden="true">
                     <span></span>
@@ -59,6 +60,7 @@ if ('overlay' === $mobile_menu_style) {
                 ?>
             </nav>
 
+            <?php ajnanda_render_dark_toggle(); ?>
             <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="<?php esc_attr_e('Toggle menu', 'ajnanda'); ?>" aria-controls="primary-menu" aria-expanded="false">
                 <span class="mobile-menu-icon" aria-hidden="true">
                     <span></span>
