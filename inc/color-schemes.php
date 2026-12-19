@@ -142,6 +142,14 @@ function ajnanda_get_color_schemes() {
             'label' => __('Aubergine', 'ajnanda'), 'swatch' => '#e9541d',
             'primary' => '#e9541d', 'primary_dark' => '#c2410c', 'secondary' => '#3b0764', 'accent' => '#f59e0b',
         ),
+        'plain' => array(
+            'label' => __('Plain (Monochrome)', 'ajnanda'), 'swatch' => '#171717',
+            'primary' => '#171717', 'primary_dark' => '#000000', 'secondary' => '#404040', 'accent' => '#737373',
+        ),
+        'white' => array(
+            'label' => __('White', 'ajnanda'), 'swatch' => '#ffffff',
+            'primary' => '#ffffff', 'primary_dark' => '#f3f4f6', 'secondary' => '#ffffff', 'accent' => '#737373',
+        ),
     );
 }
 
@@ -186,6 +194,38 @@ function ajnanda_get_active_color_scheme_slug() {
 
     return 'custom';
 }
+
+/**
+ * Set the scheme body class, stripping any existing ajnanda-scheme-*
+ * class first so the active, previewed and validated schemes can never
+ * conflict (e.g. body.ajnanda-scheme-white.ajnanda-scheme-plain).
+ * Plain and White need the class: their surfaces, links and buttons are
+ * re-pointed by scoped tokens in style.css, not by the 4 brand variables
+ * alone (white brand colors would be white-on-white; Plain must stay
+ * grayscale with filled buttons in light and dark).
+ *
+ * @param string[] $classes Body classes.
+ * @param string   $scheme_slug Scheme slug, or '' to only strip.
+ * @return string[]
+ */
+function ajnanda_set_scheme_body_class($classes, $scheme_slug) {
+    $classes = array_values(array_filter((array) $classes, function ($class) {
+        return 0 !== strpos($class, 'ajnanda-scheme-');
+    }));
+    if ($scheme_slug) {
+        $classes[] = 'ajnanda-scheme-' . sanitize_html_class($scheme_slug);
+    }
+    return $classes;
+}
+
+function ajnanda_active_scheme_body_class($classes) {
+    $scheme = ajnanda_get_active_color_scheme_slug();
+    if (in_array($scheme, array('plain', 'white'), true)) {
+        return ajnanda_set_scheme_body_class($classes, $scheme);
+    }
+    return $classes;
+}
+add_filter('body_class', 'ajnanda_active_scheme_body_class');
 
 /**
  * @param array{primary:string,primary_dark:string,secondary:string,accent:string} $c

@@ -9,12 +9,14 @@ Text Domain: ajnanda
 */
 
 :root {
+    /* Brand tokens: scheme/customizer colors only. */
     --primary: #2563eb;
     --primary-dark: #1e40af;
     --secondary: #7c3aed;
     --accent: #f59e0b;
     --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-heading: 'Poppins', sans-serif;
+    /* Surface ramp: neutrals, flipped by dark surface mode. */
     --gray-50: #f9fafb;
     --gray-100: #f3f4f6;
     --gray-200: #e5e7eb;
@@ -25,6 +27,28 @@ Text Domain: ajnanda
     --gray-900: #111827;
     --white: #ffffff;
     --success: #059669;
+    /* Semantic surface tokens: what components paint on. */
+    --ajn-background: #ffffff;
+    --ajn-surface: var(--gray-50);
+    --ajn-text: var(--gray-800);
+    --ajn-muted: var(--gray-600);
+    --ajn-border:var(--gray-200);
+    --ajn-surface-alt:var(--gray-100);
+    --ajn-heading:var(--gray-900);
+    --ajn-text-muted:var(--ajn-muted);
+    /* Semantic brand tokens: links/buttons/soft tints. Plain/White
+       re-point these without touching surface tokens. */
+    --ajn-link: var(--primary);
+    --ajn-link-hover: var(--primary-dark);
+    --ajn-button-bg: var(--primary);
+    --ajn-button-bg-hover: var(--primary-dark);
+    --ajn-button-text: #ffffff;
+    --ajn-button-border:transparent; --ajn-hero-background:linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); --ajn-hero-text-color:#ffffff; --ajn-hero-button-background:#ffffff; --ajn-hero-button-text-color:var(--primary); --ajn-hero-button-border:transparent; --ajn-primary-soft:color-mix(in srgb, var(--primary) 8%, var(--ajn-surface));
+    --ajn-secondary-soft: color-mix(in srgb, var(--secondary) 8%, var(--ajn-surface));
+    --ajn-accent-soft: color-mix(in srgb, var(--accent) 12%, var(--ajn-surface));
+    --ajn-gradient-text-from: var(--primary);
+    --ajn-gradient-text-to: var(--secondary);
+    --ajp-accent: var(--primary);
     --ajn-header-background: #ffffff;
     --ajn-header-text-color: #1f2937;
     --ajn-header-link-hover-color: var(--primary);
@@ -68,7 +92,7 @@ Text Domain: ajnanda
     --ast-global-color-4: #eef6ff;
     --ast-global-color-5: #ffffff;
     --ast-global-color-6: #f7fafc;
-    --ast-global-color-7: #f59e0b;
+    --ast-global-color-7: var(--accent);
     --ast-global-color-8: #0f172a;
 }
 
@@ -270,6 +294,268 @@ Text Domain: ajnanda
     --accent: #f59e0b;
 }
 
+/* Plain (Monochrome): grayscale brand, filled buttons. Distinct from
+   White (white surfaces, bordered buttons). Token re-pointing only;
+   dark flips are below. */
+body.ajnanda-scheme-plain, .wp-block-group.ajnanda-scheme-plain {
+    --primary:#171717; --primary-dark:#000000; --secondary:#404040; --accent:#737373;
+    --gray-50:#f9fafb; --gray-100:#f3f4f6; --gray-200:#e5e7eb; --gray-300:#d1d5db; --gray-600:#4b5563; --gray-700:#374151; --gray-800:#1f2937; --gray-900:#111827; --white:#ffffff;
+    --ajn-background:#ffffff; --ajn-surface:#f9fafb; --ajn-surface-alt:#f3f4f6; --ajn-text:#1f2937; --ajn-muted:#4b5563; --ajn-text-muted:#4b5563; --ajn-heading:#111827; --ajn-border:#e5e7eb;
+    --ajn-header-background:#ffffff; --ajn-header-text-color:#1f2937; --ajn-header-link-hover-color:#171717; --ajn-header-submenu-background:#ffffff; --ajn-header-border:#e5e7eb; --ajn-header-link-color:var(--ajn-header-text-color); --ajn-header-link-hover-background:var(--ajn-surface-alt); --ajn-header-submenu-text-color:var(--ajn-header-text-color); --ajn-header-submenu-hover-color:var(--ajn-header-link-hover-color); --ajn-header-submenu-hover-background:var(--ajn-surface-alt);
+    --ajn-footer-background:#171717; --ajn-footer-text-color:#f5f5f5; --ajn-footer-link-hover-color:#ffffff; --ajn-footer-link-color:var(--ajn-footer-text-color); --ajn-footer-heading-color:var(--ajn-footer-text-color); --ajn-footer-divider-color:var(--ajn-border); --ajn-footer-submenu-background:var(--ajn-surface); --ajn-footer-submenu-text-color:var(--ajn-text); --ajn-footer-submenu-hover-color:var(--ajn-link); --ajn-footer-link-hover-background:var(--ajn-surface-alt); --ajn-footer-submenu-hover-background:var(--ajn-surface-alt);
+    --ajn-hero-background:linear-gradient(135deg, #171717 0%, #404040 100%); --ajn-hero-bg-1:#171717; --ajn-hero-bg-2:#404040; --ajn-hero-text-color:#ffffff; --ajn-hero-heading-color:#ffffff; --ajn-hero-subtitle-color:rgba(255,255,255,.88); --ajn-hero-badge-background:rgba(255,255,255,.14); --ajn-hero-badge-text:#ffffff; --ajn-hero-badge-border:rgba(255,255,255,.35); --ajn-hero-button-background:#ffffff; --ajn-hero-button-text-color:#171717; --ajn-hero-button-border:#ffffff;
+    --ajn-link:#171717; --ajn-link-hover:#000000; --ajn-button-bg:#171717; --ajn-button-bg-hover:#000000; --ajn-button-text:#ffffff; --ajn-button-border:transparent;
+    --ajn-primary-soft:color-mix(in srgb, var(--primary) 10%, var(--ajn-surface)); --ajn-accent-soft:color-mix(in srgb, var(--accent) 14%, var(--ajn-surface));
+    --wp--preset--color--primary:#171717; --wp--preset--color--secondary:#404040; --wp--preset--color--accent:#737373; --wp--preset--color--base:#ffffff; --wp--preset--color--contrast:#111827;
+    --ast-global-color-0:#171717; --ast-global-color-1:#404040; --ast-global-color-2:#111827; --ast-global-color-3:#374151; --ast-global-color-4:#f3f4f6; --ast-global-color-5:#ffffff; --ast-global-color-6:#e5e7eb; --ast-global-color-7:#f9fafb; --ast-global-color-8:#171717;
+    --ajp-primary:#171717; --ajp-primary-dark:#000000; --ajp-accent:#737373; --ajp-text:#1f2937; --ajp-muted:#4b5563; --ajp-bg:#ffffff; --ajp-surface:#f9fafb; --ajp-border:#e5e7eb;
+    --ajforms-primary:#171717; --ajforms-primary-hover:#000000; --ajforms-text:#1f2937; --ajforms-muted:#4b5563; --ajforms-border:#e5e7eb; --ajforms-surface:#ffffff;
+    --aj-btn-bg:#171717; --aj-btn-hover:#000000; --aj-btn-text:#ffffff; --ajn-gradient-text-from:#171717; --ajn-gradient-text-to:#404040;
+    background:var(--ajn-background); color:var(--ajn-text);
+}
+
+/* White: a white primary cannot express this scheme alone (shared tokens
+   would derive white text/buttons on white), so ajnanda_active_scheme_body_class()
+   adds .ajnanda-scheme-white to <body> and the rules below re-point every
+   token and component to white surfaces with black/grey text and borders.
+   The body/wrapper selectors outrank the shared [class*=ajnanda-scheme-]
+   block that follows. */
+body.ajnanda-scheme-white, .wp-block-group.ajnanda-scheme-white {
+    --primary: #ffffff;
+    --primary-dark: #f3f4f6;
+    --secondary: #ffffff;
+    --accent: #737373;
+    --white: #ffffff;
+    --gray-50: #ffffff;
+    --gray-100: #f5f5f5;
+    --gray-200: #e5e5e5;
+    --gray-300: #d4d4d4;
+    --gray-600: #525252;
+    --gray-700: #404040;
+    --gray-800: #262626;
+    --gray-900: #111111;
+    --success: #404040;
+    --ajn-background: #ffffff;
+    --ajn-surface: #ffffff;
+    --ajn-surface-alt: #f5f5f5;
+    --ajn-text: #262626;
+    --ajn-text-muted: #525252;
+    --ajn-heading: #111111;
+    --ajn-border: #e5e5e5;
+    --ajn-link: #111111;
+    --ajn-link-hover: #404040;
+    --ajn-button-bg: #ffffff;
+    --ajn-button-bg-hover: #f5f5f5;
+    --ajn-button-text: #111111;
+    --ajn-button-border: #111111;
+    --ajn-primary: #ffffff;
+    --ajn-primary-dark: #f3f4f6;
+    --ajn-secondary: #ffffff;
+    --ajn-accent: #737373;
+    --ajn-surface-alt:#f5f5f5; --ajn-heading:#111111; --ajn-text-muted:#555555; --ajn-hero-background:#ffffff; --ajn-hero-text-color:#111111; --ajn-hero-button-background:#ffffff; --ajn-hero-button-text-color:#111111; --ajn-hero-button-border:#111111; --ajn-primary-soft:color-mix(in srgb, var(--ajn-heading) 6%, var(--ajn-surface));
+    --ajn-secondary-soft:color-mix(in srgb, var(--ajn-heading) 6%, var(--ajn-surface)); --ajn-gradient-text-from:#111111; --ajn-gradient-text-to:#525252;
+    --ajn-accent-soft:color-mix(in srgb, var(--accent) 14%, var(--ajn-surface));
+    --ajn-header-background: #ffffff;
+    --ajn-header-text-color: #262626;
+    --ajn-header-link-color: #111111;
+    --ajn-header-link-hover-color: #404040;
+    --ajn-header-submenu-background: #ffffff;
+    --ajn-header-submenu-text-color: #262626;
+    --ajn-header-submenu-hover-color: #404040;
+    --ajn-header-border: #e5e5e5;
+    --ajn-footer-background: #ffffff;
+    --ajn-footer-text-color: #262626;
+    --ajn-footer-link-color: #111111;
+    --ajn-footer-link-hover-color: #404040;
+    --ajn-footer-submenu-background: #ffffff;
+    --ajn-footer-submenu-text-color: #262626;
+    --ajn-footer-submenu-hover-color: #404040;
+    --ajn-footer-border: #e5e5e5;
+    --ajn-hero-background: #ffffff;
+    --ajn-hero-text-color: #262626;
+    --ajn-hero-heading-color: #111111;
+    --ajn-hero-muted-color: #525252;
+    --ajn-hero-button-background: #ffffff;
+    --ajn-hero-button-text-color: #111111;
+    --ajn-hero-button-border: #111111;
+    --ajn-hero-badge-background: #ffffff;
+    --ajn-hero-badge-text-color: #111111;
+    --ajn-hero-badge-border: #d4d4d4;
+    --ast-global-color-0: #111111;
+    --ast-global-color-1: #404040;
+    --ast-global-color-2: #111111;
+    --ast-global-color-3: #262626;
+    --ast-global-color-4: #f5f5f5;
+    --ast-global-color-5: #ffffff;
+    --ast-global-color-6: #e5e5e5;
+    --ast-global-color-7: #737373;
+    --ast-global-color-8: #111111;
+    --wp--preset--color--primary-blue: #ffffff;
+    --wp--preset--color--deep-blue: #ffffff;
+    --wp--preset--color--purple: #ffffff;
+    --wp--preset--color--gold: #ffffff;
+    --wp--preset--color--ink: #111111;
+    --wp--preset--color--gray-600: #525252;
+    --wp--preset--color--surface: #ffffff;
+    --wp--preset--color--white: #ffffff;
+    --wp--preset--color--black: #111111;
+    --wp--preset--color--primary: #ffffff;
+    --wp--preset--color--secondary: #ffffff;
+    --wp--preset--color--accent: #737373;
+    --wp--preset--color--foreground: #262626;
+    --wp--preset--color--background: #ffffff;
+    --ajp-primary: #ffffff;
+    --ajp-primary-dark: #f3f4f6;
+    --ajp-secondary: #ffffff;
+    --ajp-accent: #737373;
+    --ajp-background: #ffffff;
+    --ajp-surface: #ffffff;
+    --ajp-surface-alt: #f5f5f5;
+    --ajp-card-background: #ffffff;
+    --ajp-text: #262626;
+    --ajp-text-muted: #525252;
+    --ajp-heading: #111111;
+    --ajp-border: #e5e5e5;
+    --ajp-link: #111111;
+    --ajp-link-hover: #404040;
+    --ajp-button-background: #ffffff;
+    --ajp-button-text: #111111;
+    --ajp-button-border: #111111;
+    --ajp-input-background: #ffffff;
+    --ajp-input-text: #262626;
+    --ajp-input-border: #d4d4d4;
+    --ajp-header-background: #ffffff;
+    --ajp-sidebar-background: #ffffff;
+    --ajforms-primary: #ffffff;
+    --ajforms-primary-dark: #f3f4f6;
+    --ajforms-secondary: #ffffff;
+    --ajforms-accent: #737373;
+    --ajforms-background: #ffffff;
+    --ajforms-surface: #ffffff;
+    --ajforms-text: #262626;
+    --ajforms-text-muted: #525252;
+    --ajforms-heading: #111111;
+    --ajforms-border: #e5e5e5;
+    --ajforms-link: #111111;
+    --ajforms-button-background: #ffffff;
+    --ajforms-button-text: #111111;
+    --ajforms-button-border: #111111;
+    --ajforms-input-background: #ffffff;
+    --ajforms-input-text: #262626;
+    --ajforms-input-border: #d4d4d4;
+    --ajforms-error: #404040;
+    --ajforms-success: #404040;
+    --aj-btn-background: #ffffff;
+    --aj-btn-background-hover: #f5f5f5;
+    --aj-btn-text: #111111;
+    --aj-btn-border: #111111;
+    --aj-btn-primary: #ffffff;
+    --aj-btn-primary-text: #111111;
+    background: #ffffff;
+    color: var(--gray-800);
+}
+/* White per-component overrides removed: token re-pointing plus the
+   three shared Plain/White rules below cover components. */
+/* Remaining theme tokens (muted/badge/hero/nav/footer variants). */
+body.ajnanda-scheme-white, .wp-block-group.ajnanda-scheme-white {
+    --ajn-muted: #525252;
+    --ajn-header-link-hover-background: #f5f5f5;
+    --ajn-header-submenu-hover-background: #f5f5f5;
+    --ajn-header-shadow-opacity: 0;
+    --ajn-header-accent-bg: #e5e5e5;
+    --ajn-footer-divider-color: #e5e5e5;
+    --ajn-footer-heading-color: #111111;
+    --ajn-footer-link-hover-background: #f5f5f5;
+    --ajn-footer-submenu-hover-background: #f5f5f5;
+    --ajn-badge-bg: #ffffff;
+    --ajn-badge-color: #111111;
+    --ajn-hero-bg-1: #ffffff;
+    --ajn-hero-bg-2: #ffffff;
+    --ajn-hero-badge-bg: #ffffff;
+    --ajn-hero-subtitle-color: #404040;
+    --ajn-nav-container-bg: #ffffff;
+    --ajn-nav-container-border: #e5e5e5;
+    --ajn-active-menu-color: #111111;
+    --ajn-nav-cta-bg: #ffffff;
+    --ajn-nav-cta-color: #111111;
+    --ajn-nav-cta-hover-bg: #f5f5f5;
+    --ajn-nav-cta-hover-color: #111111;
+}
+/* Scheme classes re-anchor derived tokens to the scheme variables. */
+[class*="ajnanda-scheme-"]:not(.ajnanda-scheme-plain):not(.ajnanda-scheme-white) {
+    --ajn-link: var(--primary);
+    --ajn-link-hover: var(--primary-dark);
+    --ajn-button-bg: var(--primary);
+    --ajn-button-bg-hover: var(--primary-dark);
+    --ajn-button-border:transparent; --ajn-hero-background:linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); --ajn-hero-text-color:#ffffff; --ajn-hero-button-background:#ffffff; --ajn-hero-button-text-color:var(--primary); --ajn-hero-button-border:transparent; --ajn-primary-soft:color-mix(in srgb, var(--primary) 8%, var(--ajn-surface));
+    --ajn-secondary-soft: color-mix(in srgb, var(--secondary) 8%, var(--ajn-surface));
+    --ajn-accent-soft: color-mix(in srgb, var(--accent) 12%, var(--ajn-surface));
+    --ajn-gradient-text-from: var(--primary);
+    --ajn-gradient-text-to: var(--secondary);
+    --ajp-accent: var(--primary);
+    --ajn-header-link-hover-color: var(--primary);
+    --ajn-header-submenu-hover-color: var(--primary);
+    --ajn-footer-link-hover-color: var(--accent);
+    --ajn-footer-submenu-hover-color: var(--primary);
+    --ajn-hero-button-text-color: var(--primary);
+    --ast-global-color-0: var(--primary);
+    --ast-global-color-1: var(--primary-dark);
+    --ast-global-color-2: var(--secondary);
+    --ast-global-color-7: var(--accent);
+    --wp--preset--color--primary-blue: var(--primary);
+    --wp--preset--color--deep-blue: var(--primary-dark);
+    --wp--preset--color--purple: var(--secondary);
+    --wp--preset--color--gold: var(--accent);
+}
+
+/* Dark flips: site-wide dark (body.site-dark, unless the visitor
+   explicitly chose light) or visitor dark (html[data-theme="dark"]). */
+html[data-theme="dark"] body.ajnanda-scheme-plain, html:not([data-theme="light"]) body.site-dark.ajnanda-scheme-plain, html[data-theme="dark"] .wp-block-group.ajnanda-scheme-plain, html:not([data-theme="light"]) body.site-dark .wp-block-group.ajnanda-scheme-plain {
+    --primary:#f5f5f5; --primary-dark:#ffffff; --secondary:#d4d4d4; --accent:#a3a3a3; --ajn-gradient-text-from:#e5e5e5; --ajn-gradient-text-to:#a3a3a3;
+    --gray-50:#171717; --gray-100:#262626; --gray-200:#404040; --gray-300:#525252; --gray-600:#a3a3a3; --gray-700:#d4d4d4; --gray-800:#e5e5e5; --gray-900:#fafafa; --white:#262626;
+    --ajn-background:#171717; --ajn-surface:#262626; --ajn-surface-alt:#333333; --ajn-text:#e5e5e5; --ajn-muted:#a3a3a3; --ajn-text-muted:#a3a3a3; --ajn-heading:#fafafa; --ajn-border:#404040;
+    --ajn-header-background:#171717; --ajn-header-text-color:#e5e5e5; --ajn-header-link-hover-color:#fafafa; --ajn-header-submenu-background:#262626; --ajn-header-border:#404040; --ajn-header-link-color:var(--ajn-header-text-color); --ajn-header-link-hover-background:var(--ajn-surface-alt); --ajn-header-submenu-text-color:var(--ajn-header-text-color); --ajn-header-submenu-hover-color:var(--ajn-header-link-hover-color); --ajn-header-submenu-hover-background:var(--ajn-surface-alt);
+    --ajn-footer-background:#0a0a0a; --ajn-footer-text-color:#e5e5e5; --ajn-footer-link-hover-color:#ffffff; --ajn-footer-link-color:var(--ajn-footer-text-color); --ajn-footer-heading-color:var(--ajn-footer-text-color); --ajn-footer-divider-color:var(--ajn-border); --ajn-footer-submenu-background:var(--ajn-surface); --ajn-footer-submenu-text-color:var(--ajn-text); --ajn-footer-submenu-hover-color:var(--ajn-link); --ajn-footer-link-hover-background:var(--ajn-surface-alt); --ajn-footer-submenu-hover-background:var(--ajn-surface-alt);
+    --ajn-hero-background:linear-gradient(135deg, #262626 0%, #404040 100%); --ajn-hero-bg-1:#262626; --ajn-hero-bg-2:#404040; --ajn-hero-text-color:#fafafa; --ajn-hero-heading-color:#ffffff; --ajn-hero-subtitle-color:#d4d4d4; --ajn-hero-badge-background:rgba(255,255,255,.14); --ajn-hero-badge-text:#ffffff; --ajn-hero-badge-border:rgba(255,255,255,.35); --ajn-hero-button-background:#fafafa; --ajn-hero-button-text-color:#171717; --ajn-hero-button-border:#fafafa;
+    --ajn-link:#fafafa; --ajn-link-hover:#d4d4d4; --ajn-button-bg:#fafafa; --ajn-button-bg-hover:#e5e5e5; --ajn-button-text:#171717; --ajn-button-border:transparent;
+    --ajn-primary-soft:color-mix(in srgb, var(--primary) 12%, var(--ajn-surface)); --ajn-accent-soft:color-mix(in srgb, var(--accent) 14%, var(--ajn-surface));
+    --wp--preset--color--primary:#f5f5f5; --wp--preset--color--secondary:#d4d4d4; --wp--preset--color--accent:#a3a3a3; --wp--preset--color--base:#171717; --wp--preset--color--contrast:#fafafa;
+    --ast-global-color-0:#f5f5f5; --ast-global-color-1:#d4d4d4; --ast-global-color-2:#fafafa; --ast-global-color-3:#e5e5e5; --ast-global-color-4:#262626; --ast-global-color-5:#171717; --ast-global-color-6:#404040; --ast-global-color-7:#262626; --ast-global-color-8:#f5f5f5;
+    --ajp-primary:#f5f5f5; --ajp-primary-dark:#ffffff; --ajp-accent:#a3a3a3; --ajp-text:#e5e5e5; --ajp-muted:#a3a3a3; --ajp-bg:#171717; --ajp-surface:#262626; --ajp-border:#404040;
+    --ajforms-primary:#f5f5f5; --ajforms-primary-hover:#ffffff; --ajforms-text:#e5e5e5; --ajforms-muted:#a3a3a3; --ajforms-border:#404040; --ajforms-surface:#262626;
+    --aj-btn-bg:#fafafa; --aj-btn-hover:#e5e5e5; --aj-btn-text:#171717;
+    background:var(--ajn-background); color:var(--ajn-text);
+}
+html[data-theme="dark"] body.ajnanda-scheme-white, html:not([data-theme="light"]) body.site-dark.ajnanda-scheme-white, html[data-theme="dark"] .wp-block-group.ajnanda-scheme-white, html:not([data-theme="light"]) body.site-dark .wp-block-group.ajnanda-scheme-white {
+    --primary:#fafafa; --primary-dark:#e5e5e5; --secondary:#fafafa; --accent:#a3a3a3; --ajn-gradient-text-from:#f5f5f5; --ajn-gradient-text-to:#a3a3a3;
+    --gray-50:#171717; --gray-100:#262626; --gray-200:#404040; --gray-300:#525252; --gray-600:#a3a3a3; --gray-700:#d4d4d4; --gray-800:#e5e5e5; --gray-900:#fafafa; --white:#262626;
+    --ajn-background:#171717; --ajn-surface:#262626; --ajn-surface-alt:#333333; --ajn-text:#e5e5e5; --ajn-muted:#a3a3a3; --ajn-text-muted:#a3a3a3; --ajn-heading:#fafafa; --ajn-border:#404040;
+    --ajn-header-background:#171717; --ajn-header-text-color:#e5e5e5; --ajn-header-link-hover-color:#fafafa; --ajn-header-submenu-background:#262626; --ajn-header-border:#404040; --ajn-header-link-color:var(--ajn-header-text-color); --ajn-header-link-hover-background:var(--ajn-surface-alt); --ajn-header-submenu-text-color:var(--ajn-header-text-color); --ajn-header-submenu-hover-color:var(--ajn-header-link-hover-color); --ajn-header-submenu-hover-background:var(--ajn-surface-alt);
+    --ajn-footer-background:#171717; --ajn-footer-text-color:#e5e5e5; --ajn-footer-link-hover-color:#ffffff; --ajn-footer-link-color:var(--ajn-footer-text-color); --ajn-footer-heading-color:var(--ajn-footer-text-color); --ajn-footer-divider-color:var(--ajn-border); --ajn-footer-submenu-background:var(--ajn-surface); --ajn-footer-submenu-text-color:var(--ajn-text); --ajn-footer-submenu-hover-color:var(--ajn-link); --ajn-footer-link-hover-background:var(--ajn-surface-alt); --ajn-footer-submenu-hover-background:var(--ajn-surface-alt);
+    --ajn-hero-background:#171717; --ajn-hero-bg-1:#171717; --ajn-hero-bg-2:#171717; --ajn-hero-text-color:#fafafa; --ajn-hero-heading-color:#fafafa; --ajn-hero-subtitle-color:#a3a3a3; --ajn-hero-badge-background:#262626; --ajn-hero-badge-text:#fafafa; --ajn-hero-badge-border:#404040; --ajn-hero-button-background:#171717; --ajn-hero-button-text-color:#fafafa; --ajn-hero-button-border:#fafafa;
+    --ajn-link:#fafafa; --ajn-link-hover:#e5e5e5; --ajn-button-bg:#171717; --ajn-button-bg-hover:#262626; --ajn-button-text:#fafafa; --ajn-button-border:#fafafa;
+    --ajn-primary-soft:color-mix(in srgb, var(--ajn-heading) 8%, var(--ajn-surface)); --ajn-accent-soft:color-mix(in srgb, var(--accent) 14%, var(--ajn-surface));
+    --wp--preset--color--primary:#fafafa; --wp--preset--color--secondary:#fafafa; --wp--preset--color--accent:#a3a3a3; --wp--preset--color--base:#171717; --wp--preset--color--contrast:#fafafa;
+    --ast-global-color-0:#fafafa; --ast-global-color-1:#e5e5e5; --ast-global-color-2:#fafafa; --ast-global-color-3:#e5e5e5; --ast-global-color-4:#262626; --ast-global-color-5:#171717; --ast-global-color-6:#404040; --ast-global-color-7:#262626; --ast-global-color-8:#fafafa;
+    --ajp-primary:#fafafa; --ajp-primary-dark:#e5e5e5; --ajp-accent:#a3a3a3; --ajp-text:#e5e5e5; --ajp-muted:#a3a3a3; --ajp-bg:#171717; --ajp-surface:#262626; --ajp-border:#404040;
+    --ajforms-primary:#fafafa; --ajforms-primary-hover:#e5e5e5; --ajforms-text:#e5e5e5; --ajforms-muted:#a3a3a3; --ajforms-border:#404040; --ajforms-surface:#262626;
+    --aj-btn-bg:#171717; --aj-btn-hover:#262626; --aj-btn-text:#fafafa;
+    background:var(--ajn-background); color:var(--ajn-text);
+}
+/* Plain/White shared rules (3): components otherwise paint from the
+   tokens above, so no per-component scheme overrides are needed.
+   1. Hero surface. */
+:is(body.ajnanda-scheme-plain, body.ajnanda-scheme-white, .wp-block-group.ajnanda-scheme-plain, .wp-block-group.ajnanda-scheme-white) :is(.hero, .page-hero, .builder-hero-section, .home-hero-section, .contact-hero, .cta, .home-cta-section, .stats, .home-stats-section) { background:var(--ajn-hero-background) !important; color:var(--ajn-hero-text-color) !important; }
+:is(body.ajnanda-scheme-plain, body.ajnanda-scheme-white, .wp-block-group.ajnanda-scheme-plain, .wp-block-group.ajnanda-scheme-white) :is(.hero, .page-hero, .builder-hero-section, .home-hero-section, .contact-hero, .cta, .home-cta-section, .stats, .home-stats-section) :is(h1, h2, h3, .hero-title, .page-hero-title, .builder-hero-title, .stat-number) { color:var(--ajn-hero-heading-color, var(--ajn-hero-text-color)) !important; -webkit-text-fill-color:var(--ajn-hero-heading-color, var(--ajn-hero-text-color)); background:none !important; }
+:is(body.ajnanda-scheme-plain, body.ajnanda-scheme-white, .wp-block-group.ajnanda-scheme-plain, .wp-block-group.ajnanda-scheme-white) :is(.hero, .page-hero, .builder-hero-section, .home-hero-section, .contact-hero) :is(p, .hero-subtitle, .page-hero-subtitle, .builder-hero-subtitle) { color:var(--ajn-hero-subtitle-color, var(--ajn-hero-text-color)) !important; }
+/* 2. Hero buttons. */
+:is(body.ajnanda-scheme-plain, body.ajnanda-scheme-white, .wp-block-group.ajnanda-scheme-plain, .wp-block-group.ajnanda-scheme-white) :is(.hero, .page-hero, .builder-hero-section, .home-hero-section, .contact-hero, .cta, .home-cta-section) :is(.btn, .btn-primary, .btn-secondary, .wp-block-button__link, .hero-button) { background:var(--ajn-hero-button-background) !important; color:var(--ajn-hero-button-text-color) !important; border:1px solid var(--ajn-hero-button-border) !important; }
+/* 3. Hardcoded fills: places that paint var(--primary)/white directly
+   with white text, plus gradient text. Plain = filled, White = bordered,
+   via --ajn-button-* tokens in light and dark. */
+:is(body.ajnanda-scheme-plain, body.ajnanda-scheme-white, .wp-block-group.ajnanda-scheme-plain, .wp-block-group.ajnanda-scheme-white) :is(.btn, .btn-primary, .wp-block-button__link, button[type="submit"], input[type="submit"], .button, .skip-link, .search-submit, .scroll-to-top, .ajn-cart-count, .step-number, .feature-icon, .pricing-card.featured, .newsletter-form button, .ajcore-cat.active, .blog-pagination .current, .current-menu-item > a, .nav-cta-solid, .nav-cta-pill, .has-primary-background-color, .has-secondary-background-color, .has-accent-background-color) { background:var(--ajn-button-bg) !important; color:var(--ajn-button-text) !important; border-color:var(--ajn-button-border) !important; }
+:is(body.ajnanda-scheme-plain, body.ajnanda-scheme-white, .wp-block-group.ajnanda-scheme-plain, .wp-block-group.ajnanda-scheme-white) .btn-secondary { background:transparent !important; color:var(--ajn-link) !important; border:1px solid var(--ajn-link) !important; }
+:is(body.ajnanda-scheme-plain, body.ajnanda-scheme-white, .wp-block-group.ajnanda-scheme-plain, .wp-block-group.ajnanda-scheme-white) :is(.builder-section h2, .stat-number, .gradient-text) { background:none !important; color:var(--ajn-heading) !important; -webkit-text-fill-color:var(--ajn-heading); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html { scroll-behavior: smooth; }
@@ -292,8 +578,8 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--gray-900);
 }
 
-a { color: var(--primary); text-decoration: none; transition: var(--transition); }
-a:hover { color: var(--primary-dark); }
+a { color: var(--ajn-link); text-decoration: none; transition: var(--transition); }
+a:hover { color: var(--ajn-link-hover); }
 
 .container { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
 
@@ -984,7 +1270,7 @@ body.admin-bar .site-header {
 .stat-number {
     font-size: clamp(3rem, 5vw, 5rem);
     font-weight: 900;
-    background: linear-gradient(135deg, #60a5fa, #fbbf24);
+    background: linear-gradient(135deg, var(--ajn-gradient-text-from), var(--ajn-gradient-text-to));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     margin-bottom: 0.5rem;
@@ -1414,7 +1700,7 @@ body.admin-bar .site-header {
     overflow: hidden;
     border: 1px solid #d7dde5;
     border-radius: 999px;
-    background: #fff;
+    background: var(--white);
 }
 
 .ajn-customizer-builder-split button {
@@ -1456,7 +1742,7 @@ body.admin-bar .site-header {
     align-items: center;
     border: 1px solid #d0d7de;
     border-radius: 4px;
-    background: #fff;
+    background: var(--white);
     color: #475569;
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     cursor: pointer;
@@ -1508,7 +1794,7 @@ body.admin-bar .site-header {
     height: 34px;
     border: 1px solid #cbd5e1;
     border-radius: 999px;
-    background: #fff;
+    background: var(--white);
     color: #64748b;
     box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
     cursor: pointer;
@@ -1568,7 +1854,7 @@ body.admin-bar .site-header {
     padding: 22px;
     border: 1px solid #e5e7eb;
     border-radius: 8px;
-    background: #fff;
+    background: var(--white);
     color: #2f343b;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     box-shadow: 0 16px 42px rgba(15, 23, 42, 0.18);
@@ -1951,7 +2237,7 @@ body.admin-bar .site-header {
     justify-content: center;
     font-size: 1.5rem;
     font-weight: 800;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--primary) 30%, transparent);
 }
 
 .step-content h3 {
@@ -2154,7 +2440,7 @@ body.page-client-portal .page-content-section,
 
 .page-content-panel .wp-block-uagb-post-grid,
 .page-content-panel .wp-block-uagb-post-carousel {
-    background: white;
+    background: var(--white);
     border: 1px solid var(--gray-100);
     border-radius: 1.25rem;
     padding: 2rem;
@@ -2709,7 +2995,7 @@ body.page-client-portal .page-content-section,
     margin-bottom: 1rem;
     font-size: clamp(2rem, 4vw, 3.25rem);
     font-weight: 850;
-    background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+    background: linear-gradient(135deg, var(--ajn-gradient-text-from), var(--ajn-gradient-text-to));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -2740,7 +3026,7 @@ body.page-client-portal .page-content-section,
 .builder-card {
     height: 100%;
     padding: 2rem;
-    border: 1px solid rgba(37,99,235,0.12);
+    border: 1px solid color-mix(in srgb, var(--primary) 12%, transparent);
     border-top: 4px solid var(--primary);
     border-radius: 1rem;
     background: var(--white, #ffffff);
@@ -2770,9 +3056,9 @@ body.page-client-portal .page-content-section,
 
 .builder-cta-panel {
     padding: 2rem;
-    border: 1px solid rgba(37,99,235,0.12);
+    border: 1px solid color-mix(in srgb, var(--primary) 12%, transparent);
     border-radius: 1rem;
-    background: linear-gradient(135deg, rgba(37,99,235,0.08), rgba(245,158,11,0.12));
+    background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 8%, transparent), color-mix(in srgb, var(--accent) 12%, transparent));
     /* See .builder-card above: set explicitly so a light-on-dark ancestor
        (e.g. .builder-hero-section) can't leave this light-background panel
        with inherited white text. */
@@ -3055,7 +3341,7 @@ body.page-client-portal .page-content-section,
 
 .page-content-panel .uagb-block-c052f59c {
     padding: 4rem 2rem 7rem;
-    background: linear-gradient(180deg, #f7fbfe 0%, #ffffff 100%);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 4%, var(--white)) 0%, var(--white) 100%);
     text-align: center;
 }
 
@@ -3084,7 +3370,7 @@ body.page-client-portal .page-content-section,
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
     padding: 2rem;
-    background: white;
+    background: var(--white);
     border-radius: 1.25rem;
     box-shadow: 0 18px 45px rgba(15,23,42,0.08);
 }
@@ -3103,7 +3389,7 @@ body.page-client-portal .page-content-section,
 
 .page-content-panel .uagb-block-b167b7d5 {
     padding: 4rem 2rem;
-    background: radial-gradient(circle at 20% 20%, #eef6ff 0%, #ffffff 60%);
+    background: radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--primary) 8%, var(--white)) 0%, var(--white) 60%);
 }
 
 .page-content-panel .uagb-block-b167b7d5 > .uagb-container-inner-blocks-wrap {
@@ -3123,7 +3409,7 @@ body.page-client-portal .page-content-section,
 .page-content-panel .uagb-block-2bdc3da2,
 .page-content-panel .uagb-block-3250d8c6 {
     padding: 1.5rem;
-    background: white;
+    background: var(--white);
     border-radius: 1rem;
     box-shadow: 0 12px 30px rgba(15,23,42,0.08);
 }
@@ -3374,7 +3660,7 @@ body.page-client-portal .page-content-section,
 /* Native editable About page sections */
 .page-content-panel .about-intro-section {
     padding: 4rem 2rem 7rem;
-    background: linear-gradient(180deg, #f7fbfe 0%, #ffffff 100%);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 4%, var(--white)) 0%, var(--white) 100%);
     text-align: center;
     border-radius: 1.25rem;
 }
@@ -3397,7 +3683,7 @@ body.page-client-portal .page-content-section,
     max-width: 900px;
     margin: -4rem auto 4rem;
     padding: 2rem;
-    background: white;
+    background: var(--white);
     border-radius: 1.25rem;
     box-shadow: 0 18px 45px rgba(15,23,42,0.08);
 }
@@ -3415,7 +3701,7 @@ body.page-client-portal .page-content-section,
 
 .page-content-panel .about-values-section {
     padding: 4rem 2rem;
-    background: radial-gradient(circle at 20% 20%, #eef6ff 0%, #ffffff 60%);
+    background: radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--primary) 8%, var(--white)) 0%, var(--white) 60%);
     border-radius: 1.25rem;
 }
 
@@ -3431,7 +3717,7 @@ body.page-client-portal .page-content-section,
 .page-content-panel .about-value-card {
     margin-bottom: 1.25rem;
     padding: 1.5rem;
-    background: white;
+    background: var(--white);
     border-left: 4px solid var(--primary);
     border-radius: 1rem;
     box-shadow: 0 12px 30px rgba(15,23,42,0.08);
@@ -3687,10 +3973,10 @@ body.page-client-portal .page-content-section,
     filter: brightness(1.12);
     transform: translateY(-1px);
 }
-.home-action-buttons .wp-block-button:nth-child(1) .wp-block-button__link { background: #2563eb !important; }
+.home-action-buttons .wp-block-button:nth-child(1) .wp-block-button__link { background: var(--primary) !important; }
 .home-action-buttons .wp-block-button:nth-child(2) .wp-block-button__link { background: #16a34a !important; }
 .home-action-buttons .wp-block-button:nth-child(3) .wp-block-button__link { background: #ea580c !important; }
-.home-action-buttons .wp-block-button:nth-child(4) .wp-block-button__link { background: #7c3aed !important; }
+.home-action-buttons .wp-block-button:nth-child(4) .wp-block-button__link { background: var(--secondary) !important; }
 .home-action-buttons .wp-block-button:nth-child(5) .wp-block-button__link { background: #0d9488 !important; }
 
 /* ── Home page: feature strip cards ────────────────────────────── */
@@ -3700,15 +3986,15 @@ body.page-client-portal .page-content-section,
 .home-features-strip .wp-block-column {
     padding: 22px 16px 18px;
     border-radius: 14px;
-    background: #fff;
-    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.07);
+    background: var(--white);
+    box-shadow: 0 2px 10px color-mix(in srgb, var(--primary) 7%, transparent);
     border-top: 3px solid transparent;
     text-align: center;
 }
-.home-features-strip .wp-block-column:nth-child(1) { border-top-color: #2563eb; }
+.home-features-strip .wp-block-column:nth-child(1) { border-top-color: var(--primary); }
 .home-features-strip .wp-block-column:nth-child(2) { border-top-color: #16a34a; }
 .home-features-strip .wp-block-column:nth-child(3) { border-top-color: #ea580c; }
-.home-features-strip .wp-block-column:nth-child(4) { border-top-color: #7c3aed; }
+.home-features-strip .wp-block-column:nth-child(4) { border-top-color: var(--secondary); }
 .home-features-strip .wp-block-column h4 {
     color: #0f2c36;
     font-weight: 700;
@@ -3764,7 +4050,7 @@ body.page-client-portal .page-content-section,
 .home-knowledge-section h2,
 .page-content-panel h2 {
     font-weight: 760;
-    background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+    background: linear-gradient(135deg, var(--ajn-gradient-text-from), var(--ajn-gradient-text-to));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -3781,7 +4067,7 @@ body.page-client-portal .page-content-section,
 }
 
 .home-registered-agent-section {
-    background: white;
+    background: var(--white);
 }
 
 .home-registered-agent-section > .wp-block-group__inner-container,
@@ -3809,8 +4095,8 @@ body.page-client-portal .page-content-section,
 
 .home-info-card,
 .home-feature-card {
-    background: white;
-    border: 1px solid rgba(37, 99, 235, 0.12);
+    background: var(--white);
+    border: 1px solid color-mix(in srgb, var(--primary) 12%, transparent);
     border-radius: 1rem;
     box-shadow: 0 12px 30px rgba(15,23,42,0.07);
 }
@@ -3820,7 +4106,7 @@ body.page-client-portal .page-content-section,
     margin: 2rem auto 0;
     padding: 2rem;
     border-left: 4px solid var(--primary);
-    background: linear-gradient(135deg, rgba(37,99,235,0.08), rgba(16,185,129,0.08));
+    background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 8%, transparent), rgba(16,185,129,0.08));
 }
 
 .home-info-card ul {
@@ -3886,7 +4172,7 @@ body.page-client-portal .page-content-section,
 
 .home-stats-section h3 {
     margin-bottom: 0.5rem;
-    background: linear-gradient(135deg, #60a5fa, #fbbf24);
+    background: linear-gradient(135deg, var(--ajn-gradient-text-from), var(--ajn-gradient-text-to));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     /* 17cqw keeps the longest stat word ("Secure", ~3.55x its font-size wide in this bold
@@ -3931,7 +4217,7 @@ body.page-client-portal .page-content-section,
 .google-review-card,
 .google-review-empty {
     padding: 1.75rem;
-    border: 1px solid rgba(37, 99, 235, 0.12);
+    border: 1px solid color-mix(in srgb, var(--primary) 12%, transparent);
     border-top: 4px solid var(--secondary);
     border-radius: 1rem;
     background: var(--white, #ffffff);
@@ -3996,7 +4282,7 @@ body.page-client-portal .page-content-section,
 }
 
 .home-faq-section {
-    background: white;
+    background: var(--white);
 }
 
 .home-faq-section .wp-block-details {
@@ -4005,7 +4291,7 @@ body.page-client-portal .page-content-section,
     padding: 1.25rem 1.5rem;
     border: 1px solid var(--gray-200);
     border-radius: 0.75rem;
-    background: white;
+    background: var(--white);
     box-shadow: 0 8px 20px rgba(15,23,42,0.05);
 }
 
@@ -4031,7 +4317,7 @@ body.page-client-portal .page-content-section,
 
 .home-latest-posts li {
     padding: 1.5rem;
-    background: white;
+    background: var(--white);
     border: 1px solid var(--gray-100);
     border-radius: 1rem;
     box-shadow: 0 12px 30px rgba(15,23,42,0.08);
@@ -4098,7 +4384,7 @@ body.page-client-portal .page-content-section,
 .contact-editor-content {
     max-width: 820px;
     margin: 0 auto;
-    background: white;
+    background: var(--white);
     padding: 3rem;
     border-radius: 1.5rem;
     box-shadow: 0 10px 30px rgba(0,0,0,0.1);
@@ -4148,7 +4434,7 @@ body.page-client-portal .page-content-section,
 
 .contact-form-panel .wp-formy-submit button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 24px rgba(37,99,235,0.24);
+    box-shadow: 0 12px 24px color-mix(in srgb, var(--primary) 24%, transparent);
 }
 
 @media (max-width: 1199px) {
@@ -4977,7 +5263,7 @@ body .site-main .builder-hero-section .wp-block-buttons {
 .search-field:focus {
     border-color: var(--primary);
     outline: none;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent);
 }
 .search-submit {
     padding: 0.75rem 1.5rem;
@@ -4995,7 +5281,7 @@ body .site-main .builder-hero-section .wp-block-buttons {
 .search-submit:hover {
     background: var(--primary-dark);
     transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
+    box-shadow: 0 4px 10px color-mix(in srgb, var(--primary) 22%, transparent);
 }
 .search-submit:focus-visible {
     outline: 3px solid var(--primary-dark);
@@ -5198,7 +5484,7 @@ textarea.error {
 .error-404-code {
     font-size: clamp(4rem, 10vw, 8rem);
     font-weight: 900;
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    background: linear-gradient(135deg, var(--ajn-gradient-text-from), var(--ajn-gradient-text-to));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -5628,4 +5914,46 @@ body .site-main .builder-hero-section a:not(.wp-block-button__link):hover {
 /* In-page anchors (e.g. #compare) land below the sticky header instead of under it. */
 .entry-content [id] {
     scroll-margin-top: calc(var(--wp-admin--admin-bar--height, 0px) + 110px);
+}
+
+
+/* Visitor dark theme toggle (opt-in; button only rendered when enabled). */
+.ajn-dark-toggle {
+    position: static;
+    flex: 0 0 auto;
+    align-self: center;
+    margin-inline-start: 0.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid var(--gray-200);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--gray-900);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.ajn-dark-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+.ajn-dark-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+.ajn-dark-toggle svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    pointer-events: none;
+}
+.ajn-dark-toggle__sun {
+    display: none;
+}
+html[data-theme="dark"] .ajn-dark-toggle__sun {
+    display: block;
+}
+html[data-theme="dark"] .ajn-dark-toggle__moon {
+    display: none;
 }
