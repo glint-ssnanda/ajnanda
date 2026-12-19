@@ -93,7 +93,7 @@ class AJNanda_Color_Validator {
             }
         } else {
             add_filter('body_class', static function ($classes) use ($slug) {
-                $classes[] = 'ajnanda-scheme-' . $slug;
+                $classes = ajnanda_set_scheme_body_class($classes, $slug);
                 return $classes;
             });
         }
@@ -168,8 +168,8 @@ class AJNanda_Color_Validator {
      * Read-only lookup for the report's fix list. Each item carries needles
      * (whitespace-insensitive declaration text such as "--primary:#2563eb")
      * and a scope:
-     *  - theme|mu|plugin + rel: one file under that root;
-     *  - code: the active theme, mu-plugins and active plugins;
+     *  - theme|mu + rel: one file under that root;
+     *  - code: the active theme and mu-plugins (plugin scanning deferred);
      *  - post + post_id: that post's saved content, then reusable blocks /
      *    template parts, then code (a literal not in saved content is markup).
      * Needles without ":" are loose and only count next to the selector hint.
@@ -234,21 +234,16 @@ class AJNanda_Color_Validator {
     }
 
     private static function locate_roots() {
-        $plugins = array();
-        foreach ((array) get_option('active_plugins', array()) as $plugin) {
-            $dir = dirname($plugin);
-            if ('.' !== $dir && is_dir(WP_PLUGIN_DIR . '/' . $dir)) { $plugins[] = WP_PLUGIN_DIR . '/' . $dir; }
-        }
+        // Plugin roots are intentionally omitted: plugin color scanning
+        // is deferred to a separate PR.
         return array(
-            'theme'   => get_template_directory(),
-            'mu'      => defined('WPMU_PLUGIN_DIR') ? WPMU_PLUGIN_DIR : WP_CONTENT_DIR . '/mu-plugins',
-            'plugin'  => WP_PLUGIN_DIR,
-            'plugins' => $plugins,
+            'theme' => get_template_directory(),
+            'mu'    => defined('WPMU_PLUGIN_DIR') ? WPMU_PLUGIN_DIR : WP_CONTENT_DIR . '/mu-plugins',
         );
     }
 
     private static function safe_path($scope, $rel, $roots) {
-        if (!in_array($scope, array('theme', 'mu', 'plugin'), true) || '' === $rel) { return ''; }
+        if (!in_array($scope, array('theme', 'mu'), true) || '' === $rel) { return ''; }
         $base = realpath($roots[$scope]);
         $path = realpath($roots[$scope] . '/' . ltrim($rel, '/'));
         if (!$base || !$path || 0 !== strpos($path, $base . '/') || !is_file($path)) { return ''; }
@@ -256,7 +251,7 @@ class AJNanda_Color_Validator {
     }
 
     private static function code_files($roots) {
-        $dirs = array_merge(array($roots['theme'], $roots['mu']), $roots['plugins']);
+        $dirs = array($roots['theme'], $roots['mu']);
         $out = array();
         foreach ($dirs as $dir) {
             if (!is_dir($dir)) { continue; }
@@ -284,8 +279,20 @@ class AJNanda_Color_Validator {
     /**
      * @return array<string,array{file:string,line:int,strong:bool}>
      */
+    /** Read a file for scanning; unreadable/vanished files are skipped. */
+    private static function read_file($path) {
+        if (!is_string($path) || !is_readable($path)) {
+            return false;
+        }
+        try {
+            return file_get_contents($path);
+        } catch (Throwable $e) {
+            return false;
+        }
+    }
+
     private static function search_file($path, $queries, &$budget) {
-        $text = @file_get_contents($path);
+        $text = self::read_file($path);
         if (false === $text) { return array(); }
         $budget -= strlen($text);
         $lines = preg_split('/\R/', $text);
@@ -498,7 +505,7 @@ class AJNanda_Color_Validator {
         $theme_dir = get_template_directory();
         $files = self::theme_files($theme_dir);
         foreach ($files as $rel) {
-            self::scan_text(file_get_contents($theme_dir . '/' . $rel), 'theme_file', $rel, $ctx, $items, $counts);
+            $text = self::read_file($theme_dir . '/' . $rel); if (false !== $text) { self::scan_text($text, 'theme_file', $rel, $ctx, $items, $counts); }
         }
 
         // Saved WordPress styles and settings.
@@ -530,52 +537,8 @@ class AJNanda_Color_Validator {
             }
         }
 
-        // Plugin frontend files are scanned within a bounded budget so
-        // scheme-anchoring gaps in active plugins are reported too.
-        $plugins = array();
-        $plugin_budget = 6 * 1024 * 1024;
-        foreach ((array) get_option('active_plugins', array()) as $plugin) {
-            $plugins[] = dirname($plugin);
-            $dir = dirname($plugin);
-            if ('.' === $dir || '' === $dir || !defined('WP_PLUGIN_DIR') || $plugin_budget <= 0) {
-                continue;
-            }
-            $base = WP_PLUGIN_DIR . '/' . $dir;
-            if (!is_dir($base)) {
-                continue;
-            }
-            $iterator = new RecursiveIteratorIterator(
-                new RecursiveCallbackFilterIterator(
-                    new RecursiveDirectoryIterator($base, FilesystemIterator::SKIP_DOTS),
-                    static function ($current) {
-                        if ($current->isDir()) {
-                            return !in_array($current->getFilename(), array('admin', 'vendor', 'node_modules', 'tests', 'languages', 'docs', 'bin'), true);
-                        }
-                        return true;
-                    }
-                )
-            );
-            foreach ($iterator as $file) {
-                if ($plugin_budget <= 0) {
-                    break;
-                }
-                if (!$file->isFile()) {
-                    continue;
-                }
-                $path = $file->getPathname();
-                if (!in_array(strtolower(pathinfo($path, PATHINFO_EXTENSION)), array('css', 'php'), true) || false !== strpos(strtolower($file->getFilename()), '.min.')) {
-                    continue;
-                }
-                $size = $file->getSize();
-                if (false === $size || $size > 2 * 1024 * 1024 || $size > $plugin_budget) {
-                    continue;
-                }
-                $plugin_budget -= $size;
-                $rel = $dir . '/' . ltrim(str_replace(DIRECTORY_SEPARATOR, '/', substr($path, strlen($base))), '/');
-                self::scan_text(file_get_contents($path), 'plugin_file', $rel, $ctx, $items, $counts);
-            }
-        }
-
+        // Plugin color scanning is deferred to a separate PR; only theme,
+        // saved settings and content are scanned here.
         usort($items, static function ($a, $b) {
             $rank = array('brand_literal' => 0, 'literal_default' => 1, 'saved_override' => 2, 'brand_tint' => 3, 'fallback' => 4);
             return ($rank[$a['class']] ?? 9) <=> ($rank[$b['class']] ?? 9);
@@ -586,7 +549,7 @@ class AJNanda_Color_Validator {
             'items'   => array_slice($items, 0, 600),
             'total'   => count($items),
             'files'   => count($files),
-            'plugins' => $plugins,
+            'plugins' => array(), // Plugin color scanning deferred to a separate PR.
         );
     }
 
@@ -626,12 +589,12 @@ class AJNanda_Color_Validator {
         $selector = '';
         $palette_block = false;
         $depth = 0;
-        $is_css = in_array($type, array('theme_file', 'plugin_file'), true) ? (bool) preg_match('/\.css$/', $ref) : in_array($type, array('additional_css'), true);
+        $is_css = 'theme_file' === $type ? (bool) preg_match('/\.css$/', $ref) : in_array($type, array('additional_css'), true);
         foreach ($lines as $n => $line) {
             if ($is_css) {
                 if (preg_match('/^\s*([^{}@][^{}]*)\{/', $line, $m)) {
                     $selector = trim($m[1]);
-                    $palette_block = 0 === $depth && (bool) preg_match('/^(:root|\.ajnanda-scheme-[a-z0-9-]+(\s*,\s*\.ajnanda-scheme-[a-z0-9-]+)*)$/', $selector);
+                    $palette_block = 0 === $depth && (bool) preg_match('/^(:root|(html(\[[^\]]+\]|:not\([^)]+\))*\s+)?(body|\.wp-block-group)?(\.site-dark)?\.ajnanda-scheme-[a-z0-9-]+(\s*,\s*(html(\[[^\]]+\]|:not\([^)]+\))*\s+)?(body|\.wp-block-group)?(\.site-dark)?\.ajnanda-scheme-[a-z0-9-]+)*|\[class\*="ajnanda-scheme-"\](:not\(\.ajnanda-scheme-[a-z0-9-]+\))*)$/', $selector);
                 }
                 $depth += substr_count($line, '{') - substr_count($line, '}');
                 if ($depth <= 0) { $depth = 0; }
@@ -648,7 +611,7 @@ class AJNanda_Color_Validator {
                     'class'    => $class,
                     'type'     => $type,
                     'ref'      => $ref,
-                    'line'     => in_array($type, array('theme_file', 'plugin_file'), true) ? $n + 1 : 0,
+                    'line'     => 'theme_file' === $type ? $n + 1 : 0,
                     'selector' => $is_css ? $selector : '',
                     'property' => $property,
                     'literal'  => $literal,
