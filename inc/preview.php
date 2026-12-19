@@ -450,7 +450,7 @@ function ajnanda_get_scheme_preview_url($slug) {
 }
 
 function ajnanda_scheme_preview_slug() {
-    if (is_admin() || empty($_GET['ajnanda_scheme_preview']) || !function_exists('ajnanda_get_color_schemes')) {
+    if (is_admin() || empty($_GET['ajnanda_scheme_preview']) || !function_exists('ajnanda_get_color_schemes') || !current_user_can('edit_theme_options')) {
         return '';
     }
     $slug = sanitize_key(wp_unslash($_GET['ajnanda_scheme_preview']));
@@ -478,17 +478,50 @@ add_action('after_setup_theme', function () {
             return $value;
         });
     }
-    $add_preview_params = function ($url) use ($slug) {
+    // Resolve the site host and path before registering the link filters
+// below. The callback must never call the home URL helper itself:
+// doing so from the home_url filter would recurse until memory runs out.
+$site_url  = home_url();
+$site_host = wp_parse_url($site_url, PHP_URL_HOST);
+$site_path = wp_parse_url($site_url, PHP_URL_PATH);
+$site_path = $site_path ? '/' . trim($site_path, '/') . '/' : '/';
+$site_path = '//' === $site_path ? '/' : $site_path;
+$add_preview_params = function ($url) use ($slug, $site_host, $site_path) {
         if (!is_string($url) || '' === $url || false !== strpos($url, 'ajnanda_scheme_preview=')) {
             return $url;
         }
         $host = wp_parse_url($url, PHP_URL_HOST);
-        if ($host && $host !== wp_parse_url(home_url(), PHP_URL_HOST)) {
+        if ($host && $site_host && strtolower($host) !== strtolower($site_host)) {
             return $url;
         }
-        return add_query_arg(
-            array(
-                'ajnanda_scheme_preview' => $slug,
+        $url_scheme = wp_parse_url($url, PHP_URL_SCHEME);
+    if (0 === strpos($url, '#') || ($url_scheme && !in_array(strtolower($url_scheme), array('http', 'https'), true))) {
+        return $url;
+    }
+    // Leave _wpnonce/action URLs (logout, handlers, ...) untouched.
+    $query_string = wp_parse_url($url, PHP_URL_QUERY);
+    if ($query_string) {
+        parse_str($query_string, $query_args);
+        if (isset($query_args['_wpnonce']) || isset($query_args['action'])) {
+            return $url;
+        }
+    }
+    // Exclude admin/login endpoints relative to the site path, so
+    // subdirectory installs are handled as well as root installs.
+    $path          = wp_parse_url($url, PHP_URL_PATH);
+    $path          = $path ? '/' . ltrim($path, '/') : '/';
+    $relative_path = $path;
+    if ('/' !== $site_path && 0 === strpos($path, $site_path)) {
+        $relative_path = '/' . substr($path, strlen($site_path));
+    }
+    $segments = array_values(array_filter(explode('/', $relative_path), 'strlen'));
+    $basename = $segments ? end($segments) : '';
+    if ((isset($segments[0]) && 'wp-admin' === $segments[0]) || in_array($basename, array('wp-login.php', 'admin-post.php', 'admin-ajax.php'), true)) {
+        return $url;
+    }
+    return add_query_arg(
+        array(
+            'ajnanda_scheme_preview' => $slug,
                 '_wpnonce'               => wp_create_nonce('ajnanda_scheme_preview_' . $slug),
             ),
             $url
@@ -505,7 +538,44 @@ add_action('after_setup_theme', function () {
         }
         return $items;
     });
-    add_action('wp_body_open', function () use ($scheme) {
+    // Client-side counterpart for links the filters above did not touch,
+// with the same exclusions, relative to the site path.
+add_action('wp_footer', function () use ($slug, $site_host, $site_path) {
+$config = wp_json_encode(array(
+'slug' => $slug,
+'nonce' => wp_create_nonce('ajnanda_scheme_preview_' . $slug),
+'host' => $site_host,
+'basePath' => $site_path,
+));
+?>
+<script>
+(function () {
+var config = <?php echo $config; ?>;
+if (!config || !config.host) { return; }
+document.querySelectorAll('a[href]').forEach(function (link) {
+var raw = link.getAttribute('href');
+if (!raw || raw.charAt(0) === '#') { return; }
+var url;
+try { url = new URL(link.href, window.location.href); } catch (e) { return; }
+if ((url.protocol !== 'http:' && url.protocol !== 'https:') || url.hostname.toLowerCase() !== String(config.host).toLowerCase()) { return; }
+if (url.searchParams.has('ajnanda_scheme_preview') || url.searchParams.has('_wpnonce') || url.searchParams.has('action')) { return; }
+var basePath = config.basePath || '/';
+var relativePath = url.pathname;
+if (basePath !== '/' && relativePath.indexOf(basePath) === 0) {
+relativePath = '/' + relativePath.slice(basePath.length);
+}
+var segments = relativePath.split('/').filter(function (segment) { return segment.length > 0; });
+var basename = segments.length ? segments[segments.length - 1] : '';
+if (segments[0] === 'wp-admin' || basename === 'wp-login.php' || basename === 'admin-post.php' || basename === 'admin-ajax.php') { return; }
+url.searchParams.set('ajnanda_scheme_preview', config.slug);
+url.searchParams.set('_wpnonce', config.nonce);
+link.href = url.toString();
+});
+})();
+</script>
+<?php
+});
+add_action('wp_body_open', function () use ($scheme) {
         $back_url = admin_url('admin.php?page=ajnanda-color-schemes');
         $exit_url = remove_query_arg(array('ajnanda_scheme_preview', '_wpnonce'));
         ?>
