@@ -196,24 +196,36 @@ function ajnanda_get_active_color_scheme_slug() {
 }
 
 /**
- * Add a body class when the White scheme is active.
- *
- * A white primary cannot express this scheme on its own: the shared scheme
- * tokens derive surfaces, buttons and links from --primary, so white would
- * produce white text and controls on white backgrounds. The scoped CSS in
- * style.css therefore needs this body class to re-point those tokens and
- * component rules to white surfaces with black/grey text and borders.
+ * Set the scheme body class, stripping any existing ajnanda-scheme-*
+ * class first so the active, previewed and validated schemes can never
+ * conflict (e.g. body.ajnanda-scheme-white.ajnanda-scheme-plain).
+ * Plain and White need the class: their surfaces, links and buttons are
+ * re-pointed by scoped tokens in style.css, not by the 4 brand variables
+ * alone (white brand colors would be white-on-white; Plain must stay
+ * grayscale with filled buttons in light and dark).
  *
  * @param string[] $classes Body classes.
+ * @param string   $scheme_slug Scheme slug, or '' to only strip.
  * @return string[]
  */
-function ajnanda_white_scheme_body_class($classes) {
-    if ('white' === ajnanda_get_active_color_scheme_slug() && !in_array('ajnanda-scheme-white', $classes, true)) {
-        $classes[] = 'ajnanda-scheme-white';
+function ajnanda_set_scheme_body_class($classes, $scheme_slug) {
+    $classes = array_values(array_filter((array) $classes, function ($class) {
+        return 0 !== strpos($class, 'ajnanda-scheme-');
+    }));
+    if ($scheme_slug) {
+        $classes[] = 'ajnanda-scheme-' . sanitize_html_class($scheme_slug);
     }
     return $classes;
 }
-add_filter('body_class', 'ajnanda_white_scheme_body_class');
+
+function ajnanda_active_scheme_body_class($classes) {
+    $scheme = ajnanda_get_active_color_scheme_slug();
+    if (in_array($scheme, array('plain', 'white'), true)) {
+        return ajnanda_set_scheme_body_class($classes, $scheme);
+    }
+    return $classes;
+}
+add_filter('body_class', 'ajnanda_active_scheme_body_class');
 
 /**
  * @param array{primary:string,primary_dark:string,secondary:string,accent:string} $c
