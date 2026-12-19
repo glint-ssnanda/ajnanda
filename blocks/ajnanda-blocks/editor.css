@@ -1,5 +1,5 @@
 .editor-styles-wrapper .aj-block {
-    outline: 1px dashed rgba(37, 99, 235, 0.2);
+    outline: 1px dashed color-mix(in srgb, var(--primary) 20%, transparent);
     outline-offset: 2px;
 }
 
