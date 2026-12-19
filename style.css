@@ -284,6 +284,617 @@ Text Domain: ajnanda
     --accent: #f59e0b;
 }
 
+/* Plain (Monochrome): black/grey only; the shared scheme block below
+   derives every other token from these four values. */
+.ajnanda-scheme-plain { --primary:#171717; --primary-dark:#000000; --secondary:#404040; --accent:#737373; }
+
+/* White: a white primary cannot express this scheme alone (shared tokens
+   would derive white text/buttons on white), so ajnanda_white_scheme_body_class()
+   adds .ajnanda-scheme-white to <body> and the rules below re-point every
+   token and component to white surfaces with black/grey text and borders.
+   The body/wrapper selectors outrank the shared [class*=ajnanda-scheme-]
+   block that follows. */
+body.ajnanda-scheme-white,
+.wp-block-group.ajnanda-scheme-white {
+    --primary: #ffffff;
+    --primary-dark: #f3f4f6;
+    --secondary: #ffffff;
+    --accent: #737373;
+    --white: #ffffff;
+    --gray-50: #ffffff;
+    --gray-100: #f5f5f5;
+    --gray-200: #e5e5e5;
+    --gray-300: #d4d4d4;
+    --gray-600: #525252;
+    --gray-700: #404040;
+    --gray-800: #262626;
+    --gray-900: #111111;
+    --success: #404040;
+    --ajn-background: #ffffff;
+    --ajn-surface: #ffffff;
+    --ajn-surface-alt: #f5f5f5;
+    --ajn-text: #262626;
+    --ajn-text-muted: #525252;
+    --ajn-heading: #111111;
+    --ajn-border: #e5e5e5;
+    --ajn-link: #111111;
+    --ajn-link-hover: #404040;
+    --ajn-button-bg: #ffffff;
+    --ajn-button-bg-hover: #f5f5f5;
+    --ajn-button-text: #111111;
+    --ajn-button-border: #111111;
+    --ajn-primary: #ffffff;
+    --ajn-primary-dark: #f3f4f6;
+    --ajn-secondary: #ffffff;
+    --ajn-accent: #737373;
+    --ajn-primary-soft: #ffffff;
+    --ajn-secondary-soft: #ffffff;
+    --ajn-accent-soft: #f5f5f5;
+    --ajn-header-background: #ffffff;
+    --ajn-header-text-color: #262626;
+    --ajn-header-link-color: #111111;
+    --ajn-header-link-hover-color: #404040;
+    --ajn-header-submenu-background: #ffffff;
+    --ajn-header-submenu-text-color: #262626;
+    --ajn-header-submenu-hover-color: #404040;
+    --ajn-header-border: #e5e5e5;
+    --ajn-footer-background: #ffffff;
+    --ajn-footer-text-color: #262626;
+    --ajn-footer-link-color: #111111;
+    --ajn-footer-link-hover-color: #404040;
+    --ajn-footer-submenu-background: #ffffff;
+    --ajn-footer-submenu-text-color: #262626;
+    --ajn-footer-submenu-hover-color: #404040;
+    --ajn-footer-border: #e5e5e5;
+    --ajn-hero-background: #ffffff;
+    --ajn-hero-text-color: #262626;
+    --ajn-hero-heading-color: #111111;
+    --ajn-hero-muted-color: #525252;
+    --ajn-hero-button-background: #ffffff;
+    --ajn-hero-button-text-color: #111111;
+    --ajn-hero-button-border: #111111;
+    --ajn-hero-badge-background: #ffffff;
+    --ajn-hero-badge-text-color: #111111;
+    --ajn-hero-badge-border: #d4d4d4;
+    --ast-global-color-0: #111111;
+    --ast-global-color-1: #404040;
+    --ast-global-color-2: #111111;
+    --ast-global-color-3: #262626;
+    --ast-global-color-4: #f5f5f5;
+    --ast-global-color-5: #ffffff;
+    --ast-global-color-6: #e5e5e5;
+    --ast-global-color-7: #737373;
+    --ast-global-color-8: #111111;
+    --wp--preset--color--primary-blue: #ffffff;
+    --wp--preset--color--deep-blue: #ffffff;
+    --wp--preset--color--purple: #ffffff;
+    --wp--preset--color--gold: #ffffff;
+    --wp--preset--color--ink: #111111;
+    --wp--preset--color--gray-600: #525252;
+    --wp--preset--color--surface: #ffffff;
+    --wp--preset--color--white: #ffffff;
+    --wp--preset--color--black: #111111;
+    --wp--preset--color--primary: #ffffff;
+    --wp--preset--color--secondary: #ffffff;
+    --wp--preset--color--accent: #737373;
+    --wp--preset--color--foreground: #262626;
+    --wp--preset--color--background: #ffffff;
+    --ajp-primary: #ffffff;
+    --ajp-primary-dark: #f3f4f6;
+    --ajp-secondary: #ffffff;
+    --ajp-accent: #737373;
+    --ajp-background: #ffffff;
+    --ajp-surface: #ffffff;
+    --ajp-surface-alt: #f5f5f5;
+    --ajp-card-background: #ffffff;
+    --ajp-text: #262626;
+    --ajp-text-muted: #525252;
+    --ajp-heading: #111111;
+    --ajp-border: #e5e5e5;
+    --ajp-link: #111111;
+    --ajp-link-hover: #404040;
+    --ajp-button-background: #ffffff;
+    --ajp-button-text: #111111;
+    --ajp-button-border: #111111;
+    --ajp-input-background: #ffffff;
+    --ajp-input-text: #262626;
+    --ajp-input-border: #d4d4d4;
+    --ajp-header-background: #ffffff;
+    --ajp-sidebar-background: #ffffff;
+    --ajforms-primary: #ffffff;
+    --ajforms-primary-dark: #f3f4f6;
+    --ajforms-secondary: #ffffff;
+    --ajforms-accent: #737373;
+    --ajforms-background: #ffffff;
+    --ajforms-surface: #ffffff;
+    --ajforms-text: #262626;
+    --ajforms-text-muted: #525252;
+    --ajforms-heading: #111111;
+    --ajforms-border: #e5e5e5;
+    --ajforms-link: #111111;
+    --ajforms-button-background: #ffffff;
+    --ajforms-button-text: #111111;
+    --ajforms-button-border: #111111;
+    --ajforms-input-background: #ffffff;
+    --ajforms-input-text: #262626;
+    --ajforms-input-border: #d4d4d4;
+    --ajforms-error: #404040;
+    --ajforms-success: #404040;
+    --aj-btn-background: #ffffff;
+    --aj-btn-background-hover: #f5f5f5;
+    --aj-btn-text: #111111;
+    --aj-btn-border: #111111;
+    --aj-btn-primary: #ffffff;
+    --aj-btn-primary-text: #111111;
+    background: #ffffff;
+    color: var(--gray-800);
+}
+/* White components: black/grey text on white surfaces throughout. */
+.ajnanda-scheme-white a {
+    color: #111111;
+}
+.ajnanda-scheme-white a:hover,
+.ajnanda-scheme-white a:focus {
+    color: #404040;
+}
+.ajnanda-scheme-white h1,
+.ajnanda-scheme-white h2,
+.ajnanda-scheme-white h3,
+.ajnanda-scheme-white h4,
+.ajnanda-scheme-white h5,
+.ajnanda-scheme-white h6,
+.ajnanda-scheme-white .wp-block-heading {
+    color: #111111;
+}
+.ajnanda-scheme-white p,
+.ajnanda-scheme-white li,
+.ajnanda-scheme-white td,
+.ajnanda-scheme-white th,
+.ajnanda-scheme-white label,
+.ajnanda-scheme-white .text-muted,
+.ajnanda-scheme-white .muted {
+    color: #262626;
+}
+.ajnanda-scheme-white .text-muted,
+.ajnanda-scheme-white .muted,
+.ajnanda-scheme-white small {
+    color: #525252;
+}
+.ajnanda-scheme-white .site-header,
+.ajnanda-scheme-white .main-header,
+.ajnanda-scheme-white header.site-header,
+.ajnanda-scheme-white .site-footer,
+.ajnanda-scheme-white footer.site-footer,
+.ajnanda-scheme-white .hero,
+.ajnanda-scheme-white .page-hero,
+.ajnanda-scheme-white .builder-hero-section,
+.ajnanda-scheme-white .home-hero-section {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #262626;
+}
+.ajnanda-scheme-white .builder-section,
+.ajnanda-scheme-white .features,
+.ajnanda-scheme-white .home-features,
+.ajnanda-scheme-white .home-services,
+.ajnanda-scheme-white .home-about,
+.ajnanda-scheme-white .home-testimonials,
+.ajnanda-scheme-white .home-cta,
+.ajnanda-scheme-white .home-stats,
+.ajnanda-scheme-white .home-gallery,
+.ajnanda-scheme-white .home-faq,
+.ajnanda-scheme-white .home-contact,
+.ajnanda-scheme-white section {
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #262626;
+}
+/* Remove the hero radial tint overlay (first child / pseudo-elements). */
+.ajnanda-scheme-white .hero > :first-child,
+.ajnanda-scheme-white .page-hero > :first-child,
+.ajnanda-scheme-white .builder-hero-section > :first-child,
+.ajnanda-scheme-white .home-hero-section > :first-child {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+.ajnanda-scheme-white .hero::before,
+.ajnanda-scheme-white .hero::after,
+.ajnanda-scheme-white .page-hero::before,
+.ajnanda-scheme-white .page-hero::after,
+.ajnanda-scheme-white .builder-hero-section::before,
+.ajnanda-scheme-white .builder-hero-section::after,
+.ajnanda-scheme-white .home-hero-section::before,
+.ajnanda-scheme-white .home-hero-section::after {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+.ajnanda-scheme-white .hero h1,
+.ajnanda-scheme-white .hero h2,
+.ajnanda-scheme-white .page-hero h1,
+.ajnanda-scheme-white .page-hero h2,
+.ajnanda-scheme-white .builder-hero-section h1,
+.ajnanda-scheme-white .builder-hero-section h2,
+.ajnanda-scheme-white .home-hero-section h1,
+.ajnanda-scheme-white .home-hero-section h2 {
+    color: #111111 !important;
+}
+.ajnanda-scheme-white .hero p,
+.ajnanda-scheme-white .hero-subtitle,
+.ajnanda-scheme-white .page-hero p,
+.ajnanda-scheme-white .builder-hero-section p,
+.ajnanda-scheme-white .home-hero-section p {
+    color: #404040 !important;
+}
+.ajnanda-scheme-white .site-header a,
+.ajnanda-scheme-white .site-footer a,
+.ajnanda-scheme-white .main-navigation a {
+    color: #111111;
+}
+.ajnanda-scheme-white .site-header a:hover,
+.ajnanda-scheme-white .site-footer a:hover,
+.ajnanda-scheme-white .main-navigation a:hover {
+    color: #404040;
+}
+.ajnanda-scheme-white .site-footer p,
+.ajnanda-scheme-white .site-footer li {
+    color: #404040;
+}
+.ajnanda-scheme-white .main-navigation .sub-menu,
+.ajnanda-scheme-white .site-header .sub-menu {
+    background: #ffffff !important;
+    border: 1px solid #e5e5e5;
+    box-shadow: none;
+}
+.ajnanda-scheme-white .badge,
+.ajnanda-scheme-white .hero-badge,
+.ajnanda-scheme-white .builder-badge,
+.ajnanda-scheme-white .home-badge,
+.ajnanda-scheme-white .eyebrow,
+.ajnanda-scheme-white .section-eyebrow {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+    border: 1px solid #d4d4d4 !important;
+    box-shadow: none !important;
+}
+/* Gradient headings / stat numbers become plain black text. */
+.ajnanda-scheme-white .gradient-text,
+.ajnanda-scheme-white .text-gradient,
+.ajnanda-scheme-white .hero h1 span,
+.ajnanda-scheme-white .page-hero h1 span,
+.ajnanda-scheme-white .builder-hero-section h1 span,
+.ajnanda-scheme-white .home-hero-section h1 span,
+.ajnanda-scheme-white .stat-number,
+.ajnanda-scheme-white .stat-value,
+.ajnanda-scheme-white .home-stat-number,
+.ajnanda-scheme-white .builder-stat-number {
+    background: none !important;
+    background-image: none !important;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+    -webkit-text-fill-color: #111111;
+    color: #111111 !important;
+}
+/* Buttons: white background, black text, black border (incl. AJCore). */
+.ajnanda-scheme-white .btn,
+.ajnanda-scheme-white .btn-primary,
+.ajnanda-scheme-white .btn-secondary,
+.ajnanda-scheme-white .button,
+.ajnanda-scheme-white button,
+.ajnanda-scheme-white input[type="submit"],
+.ajnanda-scheme-white input[type="button"],
+.ajnanda-scheme-white .wp-block-button__link,
+.ajnanda-scheme-white .ajcore-cart-button,
+.ajnanda-scheme-white .ajcore-add-to-cart,
+.ajnanda-scheme-white .ajcore-product-button,
+.ajnanda-scheme-white .ajcore-buy-button,
+.ajnanda-scheme-white .ajp-button,
+.ajnanda-scheme-white .ajp-btn {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+    border: 1px solid #111111 !important;
+    box-shadow: none !important;
+}
+.ajnanda-scheme-white .btn:hover,
+.ajnanda-scheme-white .btn:focus,
+.ajnanda-scheme-white .button:hover,
+.ajnanda-scheme-white button:hover,
+.ajnanda-scheme-white .wp-block-button__link:hover,
+.ajnanda-scheme-white .ajcore-cart-button:hover,
+.ajnanda-scheme-white .ajcore-add-to-cart:hover,
+.ajnanda-scheme-white .ajcore-product-button:hover,
+.ajnanda-scheme-white .ajcore-buy-button:hover {
+    background: #f5f5f5 !important;
+    background-color: #f5f5f5 !important;
+    color: #111111 !important;
+    border-color: #111111 !important;
+}
+/* Cards: white, grey border, no shadow. */
+.ajnanda-scheme-white .card,
+.ajnanda-scheme-white .builder-card,
+.ajnanda-scheme-white .home-card,
+.ajnanda-scheme-white .home-service-card,
+.ajnanda-scheme-white .home-feature-card,
+.ajnanda-scheme-white .feature-card,
+.ajnanda-scheme-white .service-card,
+.ajnanda-scheme-white .testimonial-card,
+.ajnanda-scheme-white .google-review-card,
+.ajnanda-scheme-white .ajcore-product-card,
+.ajnanda-scheme-white .ajp-card {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #262626;
+    border: 1px solid #e5e5e5 !important;
+    box-shadow: none !important;
+}
+.ajnanda-scheme-white .card h1,
+.ajnanda-scheme-white .card h2,
+.ajnanda-scheme-white .card h3,
+.ajnanda-scheme-white .builder-card h2,
+.ajnanda-scheme-white .builder-card h3,
+.ajnanda-scheme-white .home-card h2,
+.ajnanda-scheme-white .home-card h3,
+.ajnanda-scheme-white .google-review-card h3 {
+    color: #111111;
+}
+/* Icon tiles and checklists: white with a grey border. */
+.ajnanda-scheme-white .icon-tile,
+.ajnanda-scheme-white .feature-icon,
+.ajnanda-scheme-white .builder-icon,
+.ajnanda-scheme-white .home-icon,
+.ajnanda-scheme-white .card-icon,
+.ajnanda-scheme-white .checklist li::before,
+.ajnanda-scheme-white .builder-checklist li::before,
+.ajnanda-scheme-white .home-checklist li::before {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+    border: 1px solid #d4d4d4 !important;
+    box-shadow: none !important;
+}
+.ajnanda-scheme-white .checklist li,
+.ajnanda-scheme-white .builder-checklist li,
+.ajnanda-scheme-white .home-checklist li {
+    color: #262626;
+}
+/* Block-editor palette classes: backgrounds white, text black. */
+.ajnanda-scheme-white .has-primary-blue-background-color,
+.ajnanda-scheme-white .has-deep-blue-background-color,
+.ajnanda-scheme-white .has-purple-background-color,
+.ajnanda-scheme-white .has-gold-background-color,
+.ajnanda-scheme-white .has-ink-background-color,
+.ajnanda-scheme-white .has-gray-600-background-color,
+.ajnanda-scheme-white .has-surface-background-color,
+.ajnanda-scheme-white .has-white-background-color,
+.ajnanda-scheme-white .has-black-background-color,
+.ajnanda-scheme-white .has-primary-background-color,
+.ajnanda-scheme-white .has-secondary-background-color,
+.ajnanda-scheme-white .has-accent-background-color,
+.ajnanda-scheme-white .has-background-background-color,
+.ajnanda-scheme-white .has-foreground-background-color {
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #262626;
+}
+.ajnanda-scheme-white .has-primary-blue-color,
+.ajnanda-scheme-white .has-deep-blue-color,
+.ajnanda-scheme-white .has-purple-color,
+.ajnanda-scheme-white .has-gold-color,
+.ajnanda-scheme-white .has-ink-color,
+.ajnanda-scheme-white .has-gray-600-color,
+.ajnanda-scheme-white .has-surface-color,
+.ajnanda-scheme-white .has-white-color,
+.ajnanda-scheme-white .has-black-color,
+.ajnanda-scheme-white .has-primary-color,
+.ajnanda-scheme-white .has-secondary-color,
+.ajnanda-scheme-white .has-accent-color,
+.ajnanda-scheme-white .has-background-color,
+.ajnanda-scheme-white .has-foreground-color {
+    color: #111111 !important;
+}
+/* Forms: white fields, grey borders, black/grey text. */
+.ajnanda-scheme-white form,
+.ajnanda-scheme-white .ajforms-form {
+    background-color: #ffffff;
+    color: #262626;
+}
+.ajnanda-scheme-white input[type="text"],
+.ajnanda-scheme-white input[type="email"],
+.ajnanda-scheme-white input[type="tel"],
+.ajnanda-scheme-white input[type="url"],
+.ajnanda-scheme-white input[type="search"],
+.ajnanda-scheme-white input[type="password"],
+.ajnanda-scheme-white input[type="number"],
+.ajnanda-scheme-white input[type="date"],
+.ajnanda-scheme-white select,
+.ajnanda-scheme-white textarea {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #262626 !important;
+    border: 1px solid #d4d4d4 !important;
+    box-shadow: none !important;
+}
+.ajnanda-scheme-white input::placeholder,
+.ajnanda-scheme-white textarea::placeholder {
+    color: #737373;
+}
+.ajnanda-scheme-white input:focus,
+.ajnanda-scheme-white select:focus,
+.ajnanda-scheme-white textarea:focus {
+    border-color: #111111 !important;
+    outline-color: #111111;
+}
+/* AJCore portal: re-point its variables to white/black/grey. */
+.ajnanda-scheme-white .ajp-page,
+.ajnanda-scheme-white .ajcore-portal-shell {
+    --ajp-primary: #ffffff;
+    --ajp-primary-dark: #f3f4f6;
+    --ajp-secondary: #ffffff;
+    --ajp-accent: #737373;
+    --ajp-background: #ffffff;
+    --ajp-surface: #ffffff;
+    --ajp-surface-alt: #f5f5f5;
+    --ajp-card-background: #ffffff;
+    --ajp-text: #262626;
+    --ajp-text-muted: #525252;
+    --ajp-heading: #111111;
+    --ajp-border: #e5e5e5;
+    --ajp-link: #111111;
+    --ajp-link-hover: #404040;
+    --ajp-button-background: #ffffff;
+    --ajp-button-text: #111111;
+    --ajp-button-border: #111111;
+    --ajp-input-background: #ffffff;
+    --ajp-input-text: #262626;
+    --ajp-input-border: #d4d4d4;
+    --ajp-header-background: #ffffff;
+    --ajp-sidebar-background: #ffffff;
+    --ajforms-primary: #ffffff;
+    --ajforms-primary-dark: #f3f4f6;
+    --ajforms-accent: #737373;
+    --ajforms-background: #ffffff;
+    --ajforms-surface: #ffffff;
+    --ajforms-text: #262626;
+    --ajforms-border: #e5e5e5;
+    --ajforms-button-background: #ffffff;
+    --ajforms-button-text: #111111;
+    --ajforms-button-border: #111111;
+    --aj-btn-background: #ffffff;
+    --aj-btn-background-hover: #f5f5f5;
+    --aj-btn-text: #111111;
+    --aj-btn-border: #111111;
+    --aj-btn-primary: #ffffff;
+    --aj-btn-primary-text: #111111;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #262626;
+}
+.ajnanda-scheme-white .ajp-page a,
+.ajnanda-scheme-white .ajcore-portal-shell a {
+    color: #111111;
+}
+.ajnanda-scheme-white .ajp-page h1,
+.ajnanda-scheme-white .ajp-page h2,
+.ajnanda-scheme-white .ajp-page h3,
+.ajnanda-scheme-white .ajcore-portal-shell h1,
+.ajnanda-scheme-white .ajcore-portal-shell h2,
+.ajnanda-scheme-white .ajcore-portal-shell h3 {
+    color: #111111;
+}
+.ajnanda-scheme-white .ajp-sidebar,
+.ajnanda-scheme-white .ajp-header,
+.ajnanda-scheme-white .ajcore-portal-shell aside,
+.ajnanda-scheme-white .ajcore-portal-shell header,
+.ajnanda-scheme-white .ajcore-portal-shell nav,
+.ajnanda-scheme-white .ajcore-cart,
+.ajnanda-scheme-white .ajcore-product,
+.ajnanda-scheme-white .ajp-cart,
+.ajnanda-scheme-white .ajp-product {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #262626;
+    border-color: #e5e5e5 !important;
+    box-shadow: none !important;
+}
+.ajnanda-scheme-white .ajcore-price,
+.ajnanda-scheme-white .ajp-price,
+.ajnanda-scheme-white .ajcore-product-price {
+    color: #111111 !important;
+}
+/* Inline custom properties: an !important stylesheet declaration wins
+   over a non-important inline style, so re-point them here. */
+.ajnanda-scheme-white [style*="--ajforms-primary"],
+.ajnanda-scheme-white .ajforms-form {
+    --ajforms-primary: #ffffff !important;
+    --ajforms-primary-dark: #f3f4f6 !important;
+    --ajforms-secondary: #ffffff !important;
+    --ajforms-accent: #737373 !important;
+    --ajforms-background: #ffffff !important;
+    --ajforms-surface: #ffffff !important;
+    --ajforms-text: #262626 !important;
+    --ajforms-border: #e5e5e5 !important;
+    --ajforms-button-background: #ffffff !important;
+    --ajforms-button-text: #111111 !important;
+    --ajforms-button-border: #111111 !important;
+    --ajforms-input-background: #ffffff !important;
+    --ajforms-input-text: #262626 !important;
+    --ajforms-input-border: #d4d4d4 !important;
+}
+.ajnanda-scheme-white [style*="--aj-btn-"] {
+    --aj-btn-background: #ffffff !important;
+    --aj-btn-background-hover: #f5f5f5 !important;
+    --aj-btn-text: #111111 !important;
+    --aj-btn-border: #111111 !important;
+    --aj-btn-primary: #ffffff !important;
+    --aj-btn-primary-text: #111111 !important;
+}
+.ajnanda-scheme-white [style*="--ajp-primary"] {
+    --ajp-primary: #ffffff !important;
+    --ajp-primary-dark: #f3f4f6 !important;
+    --ajp-accent: #737373 !important;
+    --ajp-button-background: #ffffff !important;
+    --ajp-button-text: #111111 !important;
+    --ajp-button-border: #111111 !important;
+}
+/* Panel menu and accessibility toggle: white/black. */
+.ajnanda-scheme-white .ajnanda-panel-menu,
+.ajnanda-scheme-white .panel-menu,
+.ajnanda-scheme-white .ajnanda-left-panel-menu,
+.ajnanda-scheme-white .ajnanda-right-panel-menu {
+    --ajn-panel-primary: #ffffff;
+    --ajn-panel-primary-hover: #f5f5f5;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #262626 !important;
+    border: 1px solid #e5e5e5 !important;
+    box-shadow: none !important;
+}
+.ajnanda-scheme-white .ajnanda-panel-menu a,
+.ajnanda-scheme-white .panel-menu a,
+.ajnanda-scheme-white .ajnanda-left-panel-menu a,
+.ajnanda-scheme-white .ajnanda-right-panel-menu a {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #111111 !important;
+    border-color: #e5e5e5 !important;
+}
+.ajnanda-scheme-white .ajnanda-panel-menu-label,
+.ajnanda-scheme-white .ajnanda-left-panel-menu-label,
+.ajnanda-scheme-white .ajnanda-right-panel-menu-label {
+    color: #111111 !important;
+}
+.ajnanda-scheme-white .ajn-a11y__toggle {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+    border: 1px solid #111111 !important;
+    box-shadow: none !important;
+}
+.ajnanda-scheme-white .ajn-a11y__toggle:hover,
+.ajnanda-scheme-white .ajn-a11y__toggle:focus {
+    background: #f5f5f5 !important;
+    background-color: #f5f5f5 !important;
+    color: #111111 !important;
+}
+.ajnanda-scheme-white hr {
+    border-color: #e5e5e5;
+}
+.ajnanda-scheme-white ::selection {
+    background: #e5e5e5;
+    color: #111111;
+}
+
+
 /* Scheme classes re-anchor derived tokens to the scheme variables. */
 [class*="ajnanda-scheme-"] {
     --ajn-link: var(--primary);
