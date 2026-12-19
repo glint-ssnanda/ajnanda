@@ -51,6 +51,8 @@ Text Domain: ajnanda
     --ajp-accent: var(--primary);
     --ajn-header-background: #ffffff;
     --ajn-header-text-color: #1f2937;
+    --ajn-primary-soft: color-mix(in srgb, var(--primary) 8%, var(--ajn-surface));
+    --ast-global-color-4: var(--ajn-primary-soft);
     --ajn-header-link-hover-color: var(--primary);
     --ajn-header-link-hover-background: var(--gray-50);
     --ajn-header-submenu-background: #ffffff;
