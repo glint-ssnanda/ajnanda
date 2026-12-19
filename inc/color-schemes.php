@@ -18,11 +18,7 @@
  *     "Choose a pattern" modal still previewed default blue, because those
  *     previews render inside the iframed editor, which the frontend-only
  *     hook never reaches.
- *  2. Adds one-click preset swatches (Blue/Purple/Gold/Dark/Amber) inside
- *     that same native Colors panel — clicking one just fills in the 4
- *     existing color pickers via the Customizer JS API, it does not
- *     introduce a new stored setting of its own.
- *  3. Lets a single page in the Page Library use a different preset than
+ *   2. Lets a single page in the Page Library use a different preset than
  *     the site-wide one, by wrapping that page's content in a matching
  *     .ajnanda-scheme-{slug} class (see style.css) — scoped to one page,
  *     with a warning that it won't match the rest of the site.
@@ -319,96 +315,10 @@ function ajnanda_add_color_scheme_to_iframed_editor($settings) {
 }
 add_filter('block_editor_settings_all', 'ajnanda_add_color_scheme_to_iframed_editor');
 
-/* -----------------------------------------------------------------------
- * One-click preset swatches inside the native Colors panel — set the 4
- * real, already-registered color settings via the Customizer JS API.
- * Introduces no new stored setting.
- * ------------------------------------------------------------------- */
-
-function ajnanda_register_color_preset_control($wp_customize) {
-    // WP_Customize_Control only exists on customize.php requests. This hook
-    // only ever fires there too, but the class must still be declared
-    // inside it (not at file scope, which loads on every request including
-    // WP-CLI/frontend/REST) — same pattern the theme's own Customizer code
-    // already uses for its other custom control subclasses.
-    if (!class_exists('WP_Customize_Control')) {
-        return;
-    }
-
-    if (!class_exists('AJNanda_Color_Preset_Control')) {
-        class AJNanda_Color_Preset_Control extends WP_Customize_Control {
-            public $type = 'ajnanda_color_presets';
-
-            public function render_content() {
-                ?>
-                <span class="customize-control-title"><?php esc_html_e('Quick presets', 'ajnanda'); ?></span>
-                <p class="description"><?php esc_html_e('Fills in the 4 color pickers below. You can still fine-tune or pick any custom color afterward.', 'ajnanda'); ?></p>
-                <div class="ajnanda-preset-swatches">
-                    <?php foreach (ajnanda_get_color_schemes() as $slug => $scheme) : ?>
-                        <button
-                            type="button"
-                            class="ajnanda-preset-swatch"
-                            style="background:<?php echo esc_attr($scheme['swatch']); ?>"
-                            data-primary="<?php echo esc_attr($scheme['primary']); ?>"
-                            data-primary-dark="<?php echo esc_attr($scheme['primary_dark']); ?>"
-                            data-secondary="<?php echo esc_attr($scheme['secondary']); ?>"
-                            data-accent="<?php echo esc_attr($scheme['accent']); ?>"
-                            title="<?php echo esc_attr($scheme['label']); ?>"
-                        ><span class="screen-reader-text"><?php echo esc_html($scheme['label']); ?></span></button>
-                    <?php endforeach; ?>
-                </div>
-                <?php
-            }
-        }
-    }
-
-    $wp_customize->add_setting('ajnanda_color_presets_noop', array(
-        'sanitize_callback' => '__return_empty_string',
-    ));
-
-    $wp_customize->add_control(new AJNanda_Color_Preset_Control(
-        $wp_customize,
-        'ajnanda_color_presets_noop',
-        array(
-            'section'  => 'colors',
-            'priority' => 0, // above the 4 real color pickers.
-        )
-    ));
-}
-add_action('customize_register', 'ajnanda_register_color_preset_control');
-
-function ajnanda_color_preset_control_assets() {
-    wp_add_inline_style('customize-controls', '
-        .ajnanda-preset-swatches { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
-        .ajnanda-preset-swatch { width: 32px; height: 32px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #dcdcde; cursor: pointer; padding: 0; }
-        .ajnanda-preset-swatch:hover, .ajnanda-preset-swatch:focus { box-shadow: 0 0 0 2px #2563eb; outline: none; }
-    ');
-
-    $handle = 'ajnanda-color-preset-controls';
-    wp_register_script($handle, false, array('customize-controls', 'jquery'), false, true);
-    wp_enqueue_script($handle);
-    wp_add_inline_script($handle, "
-        (function ($) {
-            $(document).on('click', '.ajnanda-preset-swatch', function () {
-                var btn = this;
-                ['primary', 'primary-dark', 'secondary', 'accent'].forEach(function (role) {
-                    var settingId = 'theme_' + (role === 'primary-dark' ? 'primary_dark' : role) + '_color';
-                    var value = btn.getAttribute('data-' + role);
-                    var setting = wp.customize(settingId);
-                    if (setting && value) {
-                        setting.set(value);
-                    }
-                });
-            });
-        })(jQuery);
-    ");
-}
-add_action('customize_controls_enqueue_scripts', 'ajnanda_color_preset_control_assets');
-
 /**
  * Apply a color scheme: write its four brand colors to theme_mods.
- * Used by the Apply button on the Color Schemes admin page; Quick Kits
- * apply the same scheme plus a font pairing in the Customizer.
+ * Used by the Apply button on the Color Schemes admin page, the single place for scheme colors.
+ *
  */
 function ajnanda_apply_color_scheme($slug) {
     $schemes = ajnanda_get_color_schemes();
