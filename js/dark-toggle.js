@@ -36,7 +36,10 @@
 
   function onSystemChange(event) {
     if (storedTheme()) {
-      return;
+      return; // A saved preference wins over system changes.
+    }
+    if (document.body && document.body.classList.contains('site-dark')) {
+      return; // Unset + site-dark stays dark; only an explicit toggle/store changes it.
     }
     applyTheme(event.matches ? 'dark' : 'light');
   }
