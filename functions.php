@@ -1099,16 +1099,14 @@ function ajnanda_get_theme_palette_color($slug) {
         'white'        => '#ffffff',
     );
 
-    // Brand slugs follow the Customizer brand colors (see inc/template-slots.php).
-    if (function_exists('ajnanda_get_brand_palette_map')) {
-        $brand = ajnanda_get_brand_palette_map();
-        if (isset($brand[$slug])) {
-            $custom = sanitize_hex_color((string) get_theme_mod($brand[$slug][0], ''));
-            if ($custom) {
-                return $custom;
-            }
-        }
-    }
+    // Brand slugs return a CSS variable, not a resolved hex, so scheme previews reach callers.
+    $brand_vars = array(
+        'primary-blue' => 'var(--primary, #2563eb)',
+        'deep-blue'    => 'var(--primary-dark, #1e40af)',
+        'purple'       => 'var(--secondary, #7c3aed)',
+        'gold'         => 'var(--accent, #f59e0b)',
+    );
+    if (isset($brand_vars[$slug])) { return $brand_vars[$slug]; }
 
     return isset($map[$slug]) ? $map[$slug] : '';
 }
@@ -5231,6 +5229,12 @@ function ajnanda_customizer_css() {
     $hero_badge_text_color = get_theme_mod('hero_badge_text_color', '#ffffff');
     $hero_button_bg = get_theme_mod('hero_button_bg', '#ffffff');
     $hero_button_text_color = get_theme_mod('hero_button_text_color', '#2563eb');
+// Brand-following tokens are printed only when explicitly saved, so
+// scheme defaults in style.css can recolor them.
+$ajn_saved_mods = (array) get_theme_mods();
+$ajn_mod_saved  = static function ($mod) use ($ajn_saved_mods) {
+    return array_key_exists($mod, $ajn_saved_mods) && '' !== trim((string) $ajn_saved_mods[$mod]);
+};
 
     $hero_min_height_desktop = ajnanda_theme_mod_with_legacy_default('hero_min_height_desktop', '50px', array('450px'));
     $hero_min_height_tablet = ajnanda_theme_mod_with_legacy_default('hero_min_height_tablet', '50px', array('400px'));
@@ -5295,11 +5299,11 @@ function ajnanda_customizer_css() {
             --accent: <?php echo esc_attr($theme_accent_color); ?>;
             --ajn-header-background: <?php echo esc_attr($header_background_color); ?>;
             --ajn-header-text-color: <?php echo esc_attr($header_text_color); ?>;
-            --ajn-header-link-hover-color: <?php echo esc_attr($header_link_hover_color); ?>;
+            <?php if ($ajn_mod_saved('header_link_hover_color')) : ?>--ajn-header-link-hover-color: <?php echo esc_attr($header_link_hover_color); ?>;<?php endif; ?>
             --ajn-header-link-hover-background: <?php echo esc_attr($header_link_hover_background); ?>;
             --ajn-header-submenu-background: <?php echo esc_attr($header_submenu_background); ?>;
             --ajn-header-submenu-text-color: <?php echo esc_attr($header_submenu_text_color); ?>;
-            --ajn-header-submenu-hover-color: <?php echo esc_attr($header_submenu_hover_color); ?>;
+            <?php if ($ajn_mod_saved('header_submenu_hover_color')) : ?>--ajn-header-submenu-hover-color: <?php echo esc_attr($header_submenu_hover_color); ?>;<?php endif; ?>
             --ajn-header-submenu-hover-background: <?php echo esc_attr($header_submenu_hover_background); ?>;
             --ajn-header-font-family: <?php echo esc_attr($header_font_family); ?>;
             --ajn-header-font-size: <?php echo esc_attr($header_font_size); ?>;
@@ -5312,11 +5316,11 @@ function ajnanda_customizer_css() {
             --ajn-header-position: <?php echo $header_sticky ? 'sticky' : 'relative'; ?>;
             --ajn-footer-background: <?php echo esc_attr($footer_background_color); ?>;
             --ajn-footer-text-color: <?php echo esc_attr($footer_text_color); ?>;
-            --ajn-footer-link-hover-color: <?php echo esc_attr($footer_link_hover_color); ?>;
+            <?php if ($ajn_mod_saved('footer_link_hover_color')) : ?>--ajn-footer-link-hover-color: <?php echo esc_attr($footer_link_hover_color); ?>;<?php endif; ?>
             --ajn-footer-divider-color: <?php echo esc_attr($footer_divider_color); ?>;
             --ajn-footer-submenu-background: <?php echo esc_attr($footer_submenu_background); ?>;
             --ajn-footer-submenu-text-color: <?php echo esc_attr($footer_submenu_text_color); ?>;
-            --ajn-footer-submenu-hover-color: <?php echo esc_attr($footer_submenu_hover_color); ?>;
+            <?php if ($ajn_mod_saved('footer_submenu_hover_color')) : ?>--ajn-footer-submenu-hover-color: <?php echo esc_attr($footer_submenu_hover_color); ?>;<?php endif; ?>
             --ajn-footer-submenu-hover-background: <?php echo esc_attr($footer_submenu_hover_background); ?>;
             --ajn-footer-font-family: <?php echo esc_attr($footer_font_family); ?>;
             --ajn-footer-font-size: <?php echo esc_attr($footer_font_size); ?>;
@@ -5360,7 +5364,7 @@ function ajnanda_customizer_css() {
             --ajn-hero-badge-bg: <?php echo esc_attr($hero_badge_bg); ?>;
             --ajn-hero-badge-text-color: <?php echo esc_attr($hero_badge_text_color); ?>;
             --ajn-hero-button-bg: <?php echo esc_attr($hero_button_bg); ?>;
-            --ajn-hero-button-text-color: <?php echo esc_attr($hero_button_text_color); ?>;
+            <?php if ($ajn_mod_saved('hero_button_text_color')) : ?>--ajn-hero-button-text-color: <?php echo esc_attr($hero_button_text_color); ?>;<?php endif; ?>
             --ajn-hero-min-height-desktop: <?php echo esc_attr($hero_min_height_desktop); ?>;
             --ajn-hero-min-height-tablet: <?php echo esc_attr($hero_min_height_tablet); ?>;
             --ajn-hero-min-height-mobile: <?php echo esc_attr($hero_min_height_mobile); ?>;
@@ -6461,6 +6465,8 @@ add_action('wp_head', function (): void {
     $panel_radius        = max(0, min(48, absint($settings['panel_menu_radius'] ?? 22)));
     $panel_primary       = sanitize_hex_color($settings['panel_menu_primary_color'] ?? '#2563eb') ?: '#2563eb';
     $panel_primary_hover = sanitize_hex_color($settings['panel_menu_primary_hover_color'] ?? '#1d4ed8') ?: '#1d4ed8';
+    if ('#2563eb' === strtolower($panel_primary)) { $panel_primary = 'var(--primary, #2563eb)'; }
+    if ('#1d4ed8' === strtolower($panel_primary_hover)) { $panel_primary_hover = 'var(--primary-dark, #1d4ed8)'; }
     $panel_inner_radius  = max(0, $panel_radius - 6);
     $css  = ".ajnanda-panel-menu { --ajn-panel-width: {$panel_width}px; --ajn-panel-font-size: {$panel_font_size}px; --ajn-panel-radius: {$panel_radius}px; --ajn-panel-inner-radius: {$panel_inner_radius}px; --ajn-panel-primary: {$panel_primary}; --ajn-panel-primary-hover: {$panel_primary_hover}; z-index:145; width:var(--ajn-panel-width); max-width:min(var(--ajn-panel-width), calc(100vw - 32px)); padding:20px; border-radius:var(--ajn-panel-radius); font-family:inherit; backdrop-filter:blur(12px); }\n";
     $css .= ".ajnanda-panel-menu-floating { position:fixed; top:330px; }\n";
@@ -6481,7 +6487,7 @@ add_action('wp_head', function (): void {
     $css .= ".ajnanda-left-panel-menu .ajnanda-panel-menu-list li:not(:first-child) > a, .ajnanda-left-panel-menu .ajnanda-panel-menu-list ul a { background:#2d383b; border:1px solid rgba(220,230,226,0.08); color:#dce6e2; }\n";
     $css .= ".ajnanda-left-panel-menu .ajnanda-panel-menu-list li:not(:first-child) > a:hover, .ajnanda-left-panel-menu .ajnanda-panel-menu-list li:not(:first-child) > a:focus { background:#37464a; border-color:rgba(147,197,253,0.22); color:#ffffff; }\n";
     $css .= ".ajnanda-right-panel-menu .ajnanda-panel-menu-list li:not(:first-child) > a, .ajnanda-right-panel-menu .ajnanda-panel-menu-list ul a { background:#f8fbff; border:1px solid rgba(2,71,81,0.1); color:#0f172a; }\n";
-    $css .= ".ajnanda-right-panel-menu .ajnanda-panel-menu-list li:not(:first-child) > a:hover, .ajnanda-right-panel-menu .ajnanda-panel-menu-list li:not(:first-child) > a:focus { background:#eff6ff; border-color:rgba(37,99,235,0.24); color:var(--ajn-panel-primary-hover); }\n";
+    $css .= ".ajnanda-right-panel-menu .ajnanda-panel-menu-list li:not(:first-child) > a:hover, .ajnanda-right-panel-menu .ajnanda-panel-menu-list li:not(:first-child) > a:focus { background:var(--ajn-primary-soft, #eff6ff); border-color:color-mix(in srgb, var(--primary) 24%, transparent); color:var(--ajn-panel-primary-hover); }\n";
     $css .= "@media (max-width:1200px) and (min-width:922px) { .ajnanda-left-panel-menu.ajnanda-panel-menu-floating { left:16px; } .ajnanda-right-panel-menu.ajnanda-panel-menu-floating { right:16px; } .ajnanda-panel-menu { --ajn-panel-width:min({$panel_width}px, 230px); } }\n";
     $css .= "@media (min-width:768px) and (max-width:921px) { .ajnanda-panel-menu-floating { top:220px; } .ajnanda-left-panel-menu.ajnanda-panel-menu-floating { left:16px; } .ajnanda-right-panel-menu.ajnanda-panel-menu-floating { right:16px; } }\n";
     $css .= "@media (max-width:767px) { .ajnanda-panel-menu-floating, body.admin-bar .ajnanda-panel-menu-floating { position:static; width:auto; max-width:none; margin:24px 16px; } }\n";
@@ -6504,7 +6510,7 @@ add_action('wp_head', function (): void {
         $css .= "$fl $list li:not(:first-child) > $ph, $fl $list ul $ph { background:#2d383b; border:1px solid rgba(220,230,226,0.08); color:#dce6e2; }\n";
         $css .= "$fl $list li:not(:first-child) > {$ph}[role=\"button\"]:hover, $fl $list li:not(:first-child) > {$ph}[role=\"button\"]:focus { background:#37464a; border-color:rgba(147,197,253,0.22); color:#ffffff; }\n";
         $css .= "$fr $list li:not(:first-child) > $ph, $fr $list ul $ph { background:#f8fbff; border:1px solid rgba(2,71,81,0.1); color:#0f172a; }\n";
-        $css .= "$fr $list li:not(:first-child) > {$ph}[role=\"button\"]:hover, $fr $list li:not(:first-child) > {$ph}[role=\"button\"]:focus { background:#eff6ff; border-color:rgba(37,99,235,0.24); color:var(--ajn-panel-primary-hover); }\n";
+        $css .= "$fr $list li:not(:first-child) > {$ph}[role=\"button\"]:hover, $fr $list li:not(:first-child) > {$ph}[role=\"button\"]:focus { background:var(--ajn-primary-soft, #eff6ff); border-color:color-mix(in srgb, var(--primary) 24%, transparent); color:var(--ajn-panel-primary-hover); }\n";
         // Desktop: side flyouts (right panel opens towards the left), opened by hover, keyboard focus, or tap.
         $css .= "@media (min-width:922px) { "
             . "$f $list ul { position:absolute; top:0; left:calc(100% + 12px); z-index:6; min-width:240px; width:max-content; max-width:320px; margin:0; padding:16px; border-radius:var(--ajn-panel-radius); opacity:0; visibility:hidden; transform:translateX(8px); transition:opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease; } "

@@ -131,7 +131,7 @@ html.ajn-a11y-readable-font body th {
     padding: 0;
     border: 0;
     border-radius: 10px 0 0 10px;
-    background: #1d4ed8;
+    background: var(--primary, #1d4ed8);
     color: #fff;
     cursor: pointer;
     box-shadow: 0 6px 20px rgba(15, 23, 42, 0.28);
@@ -140,10 +140,10 @@ html.ajn-a11y-readable-font body th {
 .ajn-a11y--bottom-left .ajn-a11y__toggle,
 .ajn-a11y--left-middle .ajn-a11y__toggle { border-radius: 0 10px 10px 0; }
 .ajn-a11y--bottom-center .ajn-a11y__toggle { border-radius: 10px 10px 0 0; }
-.ajn-a11y__toggle:hover { background: #1e40af; }
+.ajn-a11y__toggle:hover { background: var(--primary-dark, #1e40af); }
 .ajn-a11y__toggle:focus-visible,
 .ajn-a11y__item:focus-visible {
-    outline: 3px solid #f59e0b;
+    outline: 3px solid var(--accent, #f59e0b);
     outline-offset: 2px;
 }
 

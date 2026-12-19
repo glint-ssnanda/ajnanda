@@ -321,7 +321,7 @@ function ajnanda_handle_preview_request() {
         // body class is all that's needed, no new CSS is generated here.
         add_filter('body_class', function ($classes) use ($scheme_slug) {
             $classes[] = 'ajnanda-preview';
-            $classes[] = 'ajnanda-scheme-' . $scheme_slug;
+            $classes = ajnanda_set_scheme_body_class($classes, $scheme_slug);
             return $classes;
         });
     } else {
