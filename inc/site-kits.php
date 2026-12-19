@@ -21,101 +21,23 @@ if (!defined('ABSPATH')) {
  * @return array<string,array{label:string,color_scheme:string,font_pairing:string,mood:string}>
  */
 function ajnanda_get_site_kits() {
-    return array(
-        'corporate-blue' => array(
-            'label'        => __('Corporate Blue', 'ajnanda'),
-            'color_scheme' => 'blue',
-            'font_pairing' => 'classic',
-            'mood'         => __('Balanced and professional — the original AJNanda default.', 'ajnanda'),
-        ),
-        'elegant-gold' => array(
-            'label'        => __('Elegant Gold', 'ajnanda'),
-            'color_scheme' => 'gold',
-            'font_pairing' => 'elegant-serif',
-            'mood'         => __('Premium and editorial — boutique, hospitality, professional services.', 'ajnanda'),
-        ),
-        'modern-tech' => array(
-            'label'        => __('Modern Tech', 'ajnanda'),
-            'color_scheme' => 'indigo',
-            'font_pairing' => 'modern-sans',
-            'mood'         => __('Clean and understated — SaaS, startups, technology.', 'ajnanda'),
-        ),
-        'bold-startup' => array(
-            'label'        => __('Bold Startup', 'ajnanda'),
-            'color_scheme' => 'orange',
-            'font_pairing' => 'bold-display',
-            'mood'         => __('High-energy and confident — product launches, growth-stage brands.', 'ajnanda'),
-        ),
-        'minimal-slate' => array(
-            'label'        => __('Minimal Slate', 'ajnanda'),
-            'color_scheme' => 'slate',
-            'font_pairing' => 'modern-sans',
-            'mood'         => __('Quiet and understated — portfolios, consultancies.', 'ajnanda'),
-        ),
-        'dark-premium' => array(
-            'label'        => __('Dark Premium', 'ajnanda'),
-            'color_scheme' => 'dark',
-            'font_pairing' => 'elegant-serif',
-            'mood'         => __('Moody and high-end — luxury, real estate, finance.', 'ajnanda'),
-        ),
-        'neon-night' => array(
-            'label'        => __('Neon Night', 'ajnanda'),
-            'color_scheme' => 'neon-funk',
-            'font_pairing' => 'bold-display',
-            'mood'         => __('Loud, dark, electric — bands, DJs, nightlife, events.', 'ajnanda'),
-        ),
-        'bubblegum-pop' => array(
-            'label'        => __('Bubblegum Pop', 'ajnanda'),
-            'color_scheme' => 'bubblegum',
-            'font_pairing' => 'playful-rounded',
-            'mood'         => __('Soft, pastel, playful — kids, hobby, community sites.', 'ajnanda'),
-        ),
-        'little-one' => array(
-            'label'        => __('Little One', 'ajnanda'),
-            'color_scheme' => 'nursery',
-            'font_pairing' => 'playful-rounded',
-            'mood'         => __('Soft and sweet, gender-neutral — birth announcements, nurseries, baby milestones.', 'ajnanda'),
-        ),
-        'family-warmth' => array(
-            'label'        => __('Family Warmth', 'ajnanda'),
-            'color_scheme' => 'amber',
-            'font_pairing' => 'elegant-serif',
-            'mood'         => __('Warm and personal, journal-like — family blogs, updates, community pages.', 'ajnanda'),
-        ),
-        'developer-portfolio' => array(
-            'label'        => __('Developer Portfolio', 'ajnanda'),
-            'color_scheme' => 'sky',
-            'font_pairing' => 'developer-mono',
-            'mood'         => __('Clean, spacious, tech-forward — developer portfolios, technical/coding sites.', 'ajnanda'),
-        ),
-        'ubuntu-terminal' => array(
-            'label'        => __('Ubuntu Terminal', 'ajnanda'),
-            'color_scheme' => 'aubergine',
-            'font_pairing' => 'developer-mono',
-            'dark_surface' => true,
-            'mood'         => __('Deep charcoal with a warm terminal-orange glow — Ubuntu/GNOME-desktop-inspired, for developer portfolios that mean it.', 'ajnanda'),
-        ),
-        'deep-space' => array(
-            'label'        => __('Deep Space', 'ajnanda'),
-            'color_scheme' => 'violet',
-            'font_pairing' => 'elegant-serif',
-            'dark_surface' => true,
-            'mood'         => __('Dark, violet-lit and scholarly — observatories, research groups, science communicators.', 'ajnanda'),
-        ),
-        'kinetic-clinic' => array(
-            'label'        => __('Kinetic Clinic', 'ajnanda'),
-            'color_scheme' => 'emerald',
-            'font_pairing' => 'bold-display',
-            'mood'         => __('Fresh green and high-energy — orthopedics, physical therapy, sports medicine, movement.', 'ajnanda'),
-        ),
-        'lab-fluoro' => array(
-            'label'        => __('Lab Fluoro', 'ajnanda'),
-            'color_scheme' => 'fuchsia',
-            'font_pairing' => 'modern-sans',
-            'dark_surface' => true,
-            'mood'         => __('Magenta on near-black, like a fluorescence-microscopy image — virology, cell biology, research labs.', 'ajnanda'),
-        ),
-    );
+    $kits = array();
+    if (!function_exists('ajnanda_get_color_schemes')) {
+        return $kits;
+    }
+    foreach (ajnanda_get_color_schemes() as $scheme_slug => $scheme) {
+        if (empty($scheme['kit_slug']) || empty($scheme['font_pairing'])) {
+            continue;
+        }
+        $kits[$scheme['kit_slug']] = array(
+            'label'        => $scheme['label'],
+            'color_scheme' => $scheme_slug,
+            'font_pairing' => $scheme['font_pairing'],
+            'dark_surface' => !empty($scheme['dark_surface']),
+            'mood'         => isset($scheme['mood']) ? $scheme['mood'] : '',
+        );
+    }
+    return $kits;
 }
 
 /**
@@ -203,7 +125,7 @@ function ajnanda_register_site_kit_control($wp_customize) {
                 $font_pairings = ajnanda_get_font_pairings();
                 ?>
                 <span class="customize-control-title"><?php esc_html_e('Quick Kits', 'ajnanda'); ?></span>
-                <p class="description"><?php esc_html_e('A color scheme and a font pairing together — a complete look in one click. Fine-tune with the presets and pickers below afterward if you like.', 'ajnanda'); ?></p>
+                <p class="description"><?php esc_html_e('Same color schemes as the Color Schemes page, plus a font pairing. Pick a kit, then Publish to save. To preview or apply colors alone, use', 'ajnanda'); ?> <a href="<?php echo esc_url(admin_url('admin.php?page=ajnanda-color-schemes')); ?>" target="_blank" rel="noopener"><?php esc_html_e('Color Schemes', 'ajnanda'); ?></a>.</p>
                 <div class="ajnanda-site-kit-options">
                     <?php foreach (ajnanda_get_site_kits() as $slug => $kit) :
                         $scheme  = isset($color_schemes[$kit['color_scheme']]) ? $color_schemes[$kit['color_scheme']] : null;
