@@ -46,7 +46,7 @@ if (!defined('ABSPATH')) {
  */
 function ajnanda_get_color_schemes() {
     return array(
-        'blue' => array(
+        'blue' => array('kit_slug' => 'corporate-blue', 'font_pairing' => 'classic', 'mood' => __('Balanced and professional, the default look.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('Blue (Default)', 'ajnanda'), 'swatch' => '#2563eb',
             'primary' => '#2563eb', 'primary_dark' => '#1e40af', 'secondary' => '#7c3aed', 'accent' => '#f59e0b',
         ),
@@ -54,15 +54,15 @@ function ajnanda_get_color_schemes() {
             'label' => __('Purple', 'ajnanda'), 'swatch' => '#7c3aed',
             'primary' => '#7c3aed', 'primary_dark' => '#6d28d9', 'secondary' => '#2563eb', 'accent' => '#f59e0b',
         ),
-        'gold' => array(
+        'gold' => array('kit_slug' => 'elegant-gold', 'font_pairing' => 'elegant-serif', 'mood' => __('Premium and warm, with a serif display face.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('Gold', 'ajnanda'), 'swatch' => '#f59e0b',
-            'primary' => '#f59e0b', 'primary_dark' => '#b45309', 'secondary' => '#111827', 'accent' => '#2563eb',
+            'primary' => '#f59e0b', 'primary_dark' => '#b45309', 'secondary' => '#111827', 'accent' => '#92400e',
         ),
-        'dark' => array(
+        'dark' => array('kit_slug' => 'dark-premium', 'font_pairing' => 'elegant-serif', 'mood' => __('Moody and premium, after hours.', 'ajnanda'), 'dark_surface' => true,
             'label' => __('Dark', 'ajnanda'), 'swatch' => '#111827',
             'primary' => '#111827', 'primary_dark' => '#000000', 'secondary' => '#f59e0b', 'accent' => '#f59e0b',
         ),
-        'amber' => array(
+        'amber' => array('kit_slug' => 'family-warmth', 'font_pairing' => 'elegant-serif', 'mood' => __('Warm and homely, with a serif touch.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('Amber', 'ajnanda'), 'swatch' => '#b45309',
             'primary' => '#b45309', 'primary_dark' => '#92400e', 'secondary' => '#111827', 'accent' => '#f59e0b',
         ),
@@ -70,7 +70,7 @@ function ajnanda_get_color_schemes() {
             'label' => __('Teal', 'ajnanda'), 'swatch' => '#0d9488',
             'primary' => '#0d9488', 'primary_dark' => '#0f766e', 'secondary' => '#111827', 'accent' => '#f59e0b',
         ),
-        'emerald' => array(
+        'emerald' => array('kit_slug' => 'kinetic-clinic', 'font_pairing' => 'bold-display', 'mood' => __('Fresh green and clinical, full of energy.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('Emerald', 'ajnanda'), 'swatch' => '#059669',
             'primary' => '#059669', 'primary_dark' => '#047857', 'secondary' => '#111827', 'accent' => '#f59e0b',
         ),
@@ -86,15 +86,15 @@ function ajnanda_get_color_schemes() {
             'label' => __('Pink', 'ajnanda'), 'swatch' => '#db2777',
             'primary' => '#db2777', 'primary_dark' => '#be185d', 'secondary' => '#111827', 'accent' => '#f59e0b',
         ),
-        'orange' => array(
+        'orange' => array('kit_slug' => 'bold-startup', 'font_pairing' => 'bold-display', 'mood' => __('High-energy and direct, for campaigns that shout.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('Orange', 'ajnanda'), 'swatch' => '#ea580c',
             'primary' => '#ea580c', 'primary_dark' => '#c2410c', 'secondary' => '#111827', 'accent' => '#2563eb',
         ),
-        'indigo' => array(
+        'indigo' => array('kit_slug' => 'modern-tech', 'font_pairing' => 'modern-sans', 'mood' => __('Clean and precise, built for product teams.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('Indigo', 'ajnanda'), 'swatch' => '#4f46e5',
             'primary' => '#4f46e5', 'primary_dark' => '#4338ca', 'secondary' => '#7c3aed', 'accent' => '#f59e0b',
         ),
-        'sky' => array(
+        'sky' => array('kit_slug' => 'developer-portfolio', 'font_pairing' => 'developer-mono', 'mood' => __('Clean, spacious and developer-friendly.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('Sky', 'ajnanda'), 'swatch' => '#0284c7',
             'primary' => '#0284c7', 'primary_dark' => '#0369a1', 'secondary' => '#111827', 'accent' => '#f59e0b',
         ),
@@ -102,11 +102,11 @@ function ajnanda_get_color_schemes() {
             'label' => __('Cyan', 'ajnanda'), 'swatch' => '#0891b2',
             'primary' => '#0891b2', 'primary_dark' => '#0e7490', 'secondary' => '#111827', 'accent' => '#f59e0b',
         ),
-        'violet' => array(
+        'violet' => array('kit_slug' => 'deep-space', 'font_pairing' => 'elegant-serif', 'mood' => __('Dark violet and elegant, after dark.', 'ajnanda'), 'dark_surface' => true,
             'label' => __('Violet', 'ajnanda'), 'swatch' => '#6d28d9',
             'primary' => '#6d28d9', 'primary_dark' => '#5b21b6', 'secondary' => '#2563eb', 'accent' => '#f59e0b',
         ),
-        'fuchsia' => array(
+        'fuchsia' => array('kit_slug' => 'lab-fluoro', 'font_pairing' => 'modern-sans', 'mood' => __('Magenta on near-black, lab-fluoro bold.', 'ajnanda'), 'dark_surface' => true,
             'label' => __('Fuchsia', 'ajnanda'), 'swatch' => '#c026d3',
             'primary' => '#c026d3', 'primary_dark' => '#a21caf', 'secondary' => '#111827', 'accent' => '#f59e0b',
         ),
@@ -114,7 +114,7 @@ function ajnanda_get_color_schemes() {
             'label' => __('Lime', 'ajnanda'), 'swatch' => '#65a30d',
             'primary' => '#65a30d', 'primary_dark' => '#4d7c0f', 'secondary' => '#111827', 'accent' => '#f59e0b',
         ),
-        'slate' => array(
+        'slate' => array('kit_slug' => 'minimal-slate', 'font_pairing' => 'modern-sans', 'mood' => __('Quiet, neutral and editorial.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('Slate', 'ajnanda'), 'swatch' => '#334155',
             'primary' => '#334155', 'primary_dark' => '#1e293b', 'secondary' => '#64748b', 'accent' => '#f59e0b',
         ),
@@ -126,27 +126,27 @@ function ajnanda_get_color_schemes() {
             'label' => __('Crimson', 'ajnanda'), 'swatch' => '#991b1b',
             'primary' => '#991b1b', 'primary_dark' => '#7f1d1d', 'secondary' => '#111827', 'accent' => '#f59e0b',
         ),
-        'neon-funk' => array(
+        'neon-funk' => array('kit_slug' => 'neon-night', 'font_pairing' => 'bold-display', 'mood' => __('Loud neon on near-black, nightlife energy.', 'ajnanda'), 'dark_surface' => true,
             'label' => __('Neon Funk', 'ajnanda'), 'swatch' => '#d946ef',
             'primary' => '#d946ef', 'primary_dark' => '#a21caf', 'secondary' => '#22d3ee', 'accent' => '#facc15',
         ),
-        'bubblegum' => array(
+        'bubblegum' => array('kit_slug' => 'bubblegum-pop', 'font_pairing' => 'playful-rounded', 'mood' => __('Soft pastel and playful, for friendly brands.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('Bubblegum', 'ajnanda'), 'swatch' => '#f472b6',
             'primary' => '#f472b6', 'primary_dark' => '#db2777', 'secondary' => '#a78bfa', 'accent' => '#fbbf24',
         ),
-        'nursery' => array(
+        'nursery' => array('kit_slug' => 'little-one', 'font_pairing' => 'playful-rounded', 'mood' => __('Soft, sweet and gentle, for little ones.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('Nursery', 'ajnanda'), 'swatch' => '#a5b4fc',
             'primary' => '#a5b4fc', 'primary_dark' => '#818cf8', 'secondary' => '#86efac', 'accent' => '#fde047',
         ),
-        'aubergine' => array(
+        'aubergine' => array('kit_slug' => 'ubuntu-terminal', 'font_pairing' => 'developer-mono', 'mood' => __('Deep charcoal-purple terminal vibes.', 'ajnanda'), 'dark_surface' => true,
             'label' => __('Aubergine', 'ajnanda'), 'swatch' => '#e9541d',
             'primary' => '#e9541d', 'primary_dark' => '#c2410c', 'secondary' => '#3b0764', 'accent' => '#f59e0b',
         ),
-        'plain' => array(
+        'plain' => array('kit_slug' => 'plain', 'font_pairing' => 'classic', 'mood' => __('Plain black on white, no color at all.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('Plain (Monochrome)', 'ajnanda'), 'swatch' => '#171717',
             'primary' => '#171717', 'primary_dark' => '#000000', 'secondary' => '#404040', 'accent' => '#737373',
         ),
-        'white' => array(
+        'white' => array('kit_slug' => 'white', 'font_pairing' => 'classic', 'mood' => __('White on white, barely-there and minimal.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('White', 'ajnanda'), 'swatch' => '#ffffff',
             'primary' => '#ffffff', 'primary_dark' => '#f3f4f6', 'secondary' => '#ffffff', 'accent' => '#737373',
         ),
@@ -404,3 +404,37 @@ function ajnanda_color_preset_control_assets() {
     ");
 }
 add_action('customize_controls_enqueue_scripts', 'ajnanda_color_preset_control_assets');
+
+/**
+ * Apply a color scheme: write its four brand colors to theme_mods.
+ * Used by the Apply button on the Color Schemes admin page; Quick Kits
+ * apply the same scheme plus a font pairing in the Customizer.
+ */
+function ajnanda_apply_color_scheme($slug) {
+    $schemes = ajnanda_get_color_schemes();
+    if (!isset($schemes[$slug])) {
+        return false;
+    }
+    $scheme = $schemes[$slug];
+    set_theme_mod('theme_primary_color', $scheme['primary']);
+    set_theme_mod('theme_primary_dark_color', $scheme['primary_dark']);
+    set_theme_mod('theme_secondary_color', $scheme['secondary']);
+    set_theme_mod('theme_accent_color', $scheme['accent']);
+    return true;
+}
+
+add_action('admin_post_ajnanda_apply_color_scheme', function () {
+    if (!current_user_can('edit_theme_options')) {
+        wp_die(esc_html__('You do not have permission to apply a color scheme.', 'ajnanda'));
+    }
+    $slug = isset($_POST['scheme']) ? sanitize_key(wp_unslash($_POST['scheme'])) : '';
+    check_admin_referer('ajnanda_apply_color_scheme_' . $slug);
+    $applied = ajnanda_apply_color_scheme($slug);
+    $redirect = add_query_arg(
+        $applied ? array('page' => 'ajnanda-color-schemes', 'ajnanda_scheme_applied' => $slug) : array('page' => 'ajnanda-color-schemes', 'ajnanda_scheme_error' => '1'),
+        admin_url('admin.php')
+    );
+    wp_safe_redirect($redirect);
+    exit;
+});
+
