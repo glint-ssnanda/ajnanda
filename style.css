@@ -5237,6 +5237,13 @@ textarea.error {
     border-radius: 1rem;
 }
 .error-404-banner p { margin: 0; font-size: 1.0625rem; color: var(--gray-700, var(--gray-600)); line-height: 1.6; }
+.error-404.not-found.error-404--compact { min-height: 0; padding: 2.5rem 1.5rem 1.5rem; }
+.error-404--compact .error-404-inner { max-width: 760px; }
+.error-404--compact .error-404-code { font-size: clamp(2.75rem, 6vw, 4rem); margin-bottom: 0.5rem; }
+.error-404--compact .error-404-title { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 0.75rem; }
+.error-404--compact .error-404-message { margin-bottom: 1.25rem; }
+.error-404--compact .error-404-banner { margin-bottom: 1.25rem; padding: 0.875rem 1.25rem; }
+.error-404--compact .error-404-actions { margin-bottom: 0; }
 
 /* Author bio on single posts */
 .author-bio {
