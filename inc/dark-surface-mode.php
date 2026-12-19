@@ -189,15 +189,6 @@ function ajnanda_dark_toggle_enabled() {
     return (bool) get_theme_mod('ajnanda_dark_toggle', false);
 }
 
-/** Site-dark body class: Plain/White dark token flips (PR #6) key off this and html[data-theme="dark"], excluded for visitor light. */
-function ajnanda_dark_surface_body_class($classes) {
-    if (function_exists('ajnanda_is_dark_surface_mode_active') && ajnanda_is_dark_surface_mode_active() && !in_array('site-dark', (array) $classes, true)) {
-        $classes[] = 'site-dark';
-    }
-    return $classes;
-}
-add_filter('body_class', 'ajnanda_dark_surface_body_class');
-
 function ajnanda_get_dark_toggle_css() {
     if (!ajnanda_dark_toggle_enabled()) {
         return '';
