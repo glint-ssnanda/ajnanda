@@ -180,9 +180,9 @@ function ajnanda_get_dark_toggle_css() {
     foreach (ajnanda_get_dark_surface_ramp() as $token => $value) {
         $css .= '--' . sanitize_key($token) . ':' . sanitize_hex_color($value) . ';';
     }
-    $css .= '--header-bg:var(--white);--header-text:var(--gray-900);--header-border:var(--gray-200);';
-    $css .= '--footer-bg:var(--gray-50);--footer-text:var(--gray-600);--footer-heading:var(--gray-900);--footer-border:var(--gray-200);';
-    $css .= '--ast-global-color-4:var(--gray-50);--ast-global-color-5:var(--white);--ast-global-color-6:var(--gray-200);--ast-global-color-7:var(--gray-100);--ast-global-color-8:var(--gray-900);--ast-border-color:var(--gray-200);';
+    $css .= '--header-bg:var(--white);--header-text:var(--gray-900);--header-border:var(--gray-200);--ajn-header-background:var(--white);--ajn-header-text-color:var(--gray-900);--ajn-header-submenu-background:var(--white);--ajn-header-submenu-text-color:var(--gray-900);';
+    $css .= '--footer-bg:var(--gray-50);--footer-text:var(--gray-600);--footer-heading:var(--gray-900);--footer-border:var(--gray-200);--ajn-footer-background:var(--gray-50);--ajn-footer-text-color:var(--gray-600);--ajn-footer-submenu-background:var(--white);--ajn-footer-submenu-text-color:var(--gray-900);--ajn-footer-divider-color:var(--gray-200);';
+    $css .= '--ast-global-color-3:var(--gray-900);--ast-global-color-4:var(--gray-100);--ast-global-color-5:var(--white);--ast-global-color-6:var(--gray-50);--ast-global-color-8:var(--gray-900);--ast-border-color:var(--gray-200);';
     $css .= '--ajp-bg:var(--gray-50);--ajp-surface:var(--white);--ajp-card:var(--white);--ajp-text:var(--gray-900);--ajp-muted:var(--gray-600);--ajp-border:var(--gray-200);';
     $css .= '--ajforms-bg:var(--white);--ajforms-surface:var(--white);--ajforms-input-bg:var(--gray-100);--ajforms-text:var(--gray-900);--ajforms-muted:var(--gray-600);--ajforms-border:var(--gray-200);';
     $css .= '--ajc-bg:var(--gray-50);--ajc-surface:var(--white);--ajc-text:var(--gray-900);--ajc-muted:var(--gray-600);--ajc-border:var(--gray-200);';
@@ -194,7 +194,7 @@ function ajnanda_get_dark_toggle_css() {
     $css .= 'html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:var(--gray-100);color:var(--gray-900);border-color:var(--gray-200);}';
     $css .= 'html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:var(--gray-400);}';
     $css .= 'html[data-theme="dark"] option{background:var(--white);color:var(--gray-900);}';
-    $css .= 'html[data-theme="dark"] .ajp-product,html[data-theme="dark"] .ajp-product-card,html[data-theme="dark"] .ajp-cart,html[data-theme="dark"] .ajp-cart-item,html[data-theme="dark"] .ajp-dialog,html[data-theme="dark"] dialog,html[data-theme="dark"] .ajp-page,html[data-theme="dark"] .ajforms-form,html[data-theme="dark"] .ajc-card,html[data-theme="dark"] .ajmr-card{background:var(--white) !important;color:var(--gray-900) !important;border-color:var(--gray-200) !important;}';
+    $css .= 'html[data-theme="dark"] .ajcore-product,html[data-theme="dark"] .ajcore-products-wrap,html[data-theme="dark"] .ajcore-products-single,html[data-theme="dark"] .ajforms-frontend-form,html[data-theme="dark"] .ajp-product,html[data-theme="dark"] .ajp-product-card,html[data-theme="dark"] .ajp-cart,html[data-theme="dark"] .ajp-cart-item,html[data-theme="dark"] .ajp-dialog,html[data-theme="dark"] dialog,html[data-theme="dark"] .ajp-page,html[data-theme="dark"] .ajforms-form,html[data-theme="dark"] .ajc-card,html[data-theme="dark"] .ajmr-card{background:var(--white) !important;color:var(--gray-900) !important;border-color:var(--gray-200) !important;}';
     $css .= 'html[data-theme="dark"] dialog::backdrop{background:rgba(0,0,0,.6);}';
     $css .= 'html[data-theme="dark"] .ajp-product-description,html[data-theme="dark"] .ajp-product__description,html[data-theme="dark"] .product-description{color:var(--gray-700) !important;}';
     $css .= 'html[data-theme="dark"] .ajp-product-description h1,html[data-theme="dark"] .ajp-product-description h2,html[data-theme="dark"] .ajp-product-description h3,html[data-theme="dark"] .ajp-product-description strong{color:var(--gray-900) !important;}';
