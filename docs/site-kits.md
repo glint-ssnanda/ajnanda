@@ -1,7 +1,7 @@
 # AJNanda Font Pairings & Site Kits
 
 Two small systems, same shape as `inc/color-schemes.php` — a curated list
-of named presets plus a "quick-fill" control in the Customizer. Neither
+of named presets. Scheme colors live in one place: AJNanda → Color Schemes. Neither
 introduces a new design system or a page-builder-style canvas; both just
 set existing things (CSS custom properties, a theme_mod) that the theme
 already reads.
@@ -121,7 +121,7 @@ A **kit** is a color scheme plus a font pairing. Kits have no registry
 of their own: `ajnanda_get_site_kits()` derives them from the single
 source, `ajnanda_get_color_schemes()` (`inc/color-schemes.php`), where
 17 schemes carry `kit_slug`/`font_pairing`/`mood` (plus an optional
-`dark_surface` flag). Kit buttons show the scheme name: Blue, Gold,
+`dark_surface` flag). Kits are named by their scheme: Blue, Gold,
 Dark, Amber, Emerald, Orange, Indigo, Sky, Slate, Neon Funk, Bubblegum,
 Nursery, Aubergine, Violet, Fuchsia, Plain and White. Three set `dark_surface`: Ubuntu Terminal (Aubergine + Developer
 Mono — warm terminal-orange on deep charcoal, a Linux/open-source-desktop
@@ -132,14 +132,7 @@ look, paired with the `raunak-virologist` starter). Kinetic Clinic (Emerald
 + Bold Display, light surfaces) is the fresh-green, high-energy kit paired
 with the `viraj-orthopedic` starter.
 
-- **"Quick Kits"** — a control at the very top of the native Colors panel
-  (above the color-only "Quick presets" swatches), each button setting all
-  5 underlying values at once (`theme_primary_color`,
-  `theme_primary_dark_color`, `theme_secondary_color`,
-  `theme_accent_color`, `theme_font_pairing`) via
-  `wp.customize(id).set()` — still requires Publish, same as every other
-  quick-preset in this theme. No new setting is introduced; a kit is just
-  a shortcut through two registries that already exist.
+- **AJNanda → Color Schemes** — the single place for scheme colors: preview on the real homepage or Apply a scheme (writes its four brand theme_mods). There is no Quick Kits or Quick presets control in the Customizer, and no Colors card in Theme Settings.
 - `ajnanda_get_active_site_kit_slug()` mirrors
   `ajnanda_get_active_color_scheme_slug()` — returns a kit slug only if
   *both* the saved color scheme and the saved font pairing exactly match a
@@ -147,8 +140,8 @@ with the `viraj-orthopedic` starter.
 - **AJNanda → Site Kits** admin screen: a visual reference (swatch, font
   preview, mood description, "Active now" pill) with a live preview per
   kit, plus a reference table of the 5 font pairings alone underneath for
-  when only the fonts should change. Kits are applied from the Customizer (Publish to save). The Color
-Schemes screen cross-links here and can preview/apply colors alone:
+  when only the fonts should change. Kits are applied via WP-CLI or the Starter Sites import. The Color
+Schemes screen is the single place for scheme colors and can preview/apply colors alone:
 Preview opens the real homepage recolored per request (internal links
 carry the preview params), Apply writes the scheme's four brand
 theme_mods.
@@ -197,22 +190,20 @@ When set:
 `ajnanda_apply_site_kit( $kit_slug )` (`inc/site-kits.php`) is the single
 implementation that actually writes the 4 color theme_mods + the font
 pairing theme_mod — used by `wp ajnanda site-kit set`, the Starter Sites
-import checkbox, and nowhere else. The "Quick Kits" Customizer control
-deliberately does not use it — that one only fills in the Customizer's
-own controls client-side, still requiring Publish, like every other
-quick-preset in this theme.
+import checkbox, and nowhere else.
+Scheme colors alone are applied from AJNanda → Color Schemes.
 
 ## Adding a new site kit
 
 1. Pick an existing color scheme slug (`inc/color-schemes.php`) and font
    pairing slug (`inc/font-pairings.php`) — add new ones first if neither
    fits.
-2. Add an entry to `ajnanda_get_site_kits()` in `inc/site-kits.php`. Set
+2. Add `kit_slug`, `font_pairing`, and `mood` to the scheme in `ajnanda_get_color_schemes()` (`inc/color-schemes.php`); `ajnanda_get_site_kits()` derives the kit from it. Set
    `'dark_surface' => true` if the kit should also turn on Dark Surface
    Mode (above); omit the key entirely for a light-surface kit — every
    pre-existing kit relies on that default.
-3. Verify: the kit appears in AJNanda → Site Kits and in the Customizer's
-   "Quick Kits" control, and its Preview link shows both overrides
+3. Verify: the kit appears in AJNanda → Site Kits and in `wp ajnanda site-kit list`,
+   and its Preview link shows both overrides
    (and dark surfaces, if set) applied.
 
 ## WP-CLI
@@ -224,8 +215,8 @@ wp ajnanda site-kit list [--format=table|json]
 wp ajnanda site-kit set <slug>
 ```
 
-`site-kit set` does the same thing the "Quick Kits" Customizer control
-does — sets all 5 or 6 underlying values (4 colors + font pairing, plus
+`site-kit set` applies a kit
+— it sets all 5 or 6 underlying values (4 colors + font pairing, plus
 Dark Surface Mode when the kit sets `dark_surface`) in one call — which
 also makes it the fastest way to apply a kit to a starter site right
 before importing it (`wp ajnanda site-kit set ubuntu-terminal && wp
