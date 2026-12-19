@@ -875,7 +875,7 @@ body.admin-bar .site-header {
 }
 
 .btn-primary {
-    background: var(--white);
+    background: white;
     color: var(--primary);
     box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
 }
@@ -904,7 +904,7 @@ body.admin-bar .site-header {
 }
 
 .btn-secondary:hover {
-    background: var(--white);
+    background: white;
     color: var(--primary);
 }
 
@@ -2018,7 +2018,7 @@ body.admin-bar .site-header {
 
 .newsletter-form button {
     padding: 1rem 2rem;
-    background: var(--white);
+    background: white;
     color: var(--primary);
     border: none;
     border-radius: 0.75rem;
@@ -2653,7 +2653,7 @@ body.page-client-portal .page-content-section,
 }
 
 :where(.builder-hero-section) .wp-block-button:not(.is-style-outline) .wp-block-button__link {
-    background: var(--white);
+    background: white;
     color: var(--primary);
 }
 
@@ -3667,7 +3667,7 @@ body.page-client-portal .page-content-section,
 }
 
 .home-hero-section .wp-block-button:not(.is-style-outline) .wp-block-button__link {
-    background: var(--white);
+    background: white;
     color: var(--primary);
 }
 
@@ -4065,7 +4065,7 @@ body.page-client-portal .page-content-section,
 }
 
 .home-cta-section .wp-block-button__link {
-    background: var(--white);
+    background: white;
     color: var(--primary);
     border-radius: 0.75rem;
     font-weight: 800;
