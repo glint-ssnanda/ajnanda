@@ -348,3 +348,41 @@ add_action('admin_post_ajnanda_apply_color_scheme', function () {
     exit;
 });
 
+
+
+/**
+ * Print the brand vars on login_head and point WordPress's own login
+ * controls at them. ajnanda_customizer_css() only hooks wp_head, so the
+ * login screen never saw --primary/--primary-dark/--secondary/--accent
+ * and kept WordPress's default blue button/links/focus rings under every
+ * scheme. White's brand colors are white-on-white, so on login they are
+ * printed as ink tones instead (same idea as the Plain/White scoped
+ * tokens in style.css); Gold/Plain print their saved brand colors as-is.
+ */
+function ajnanda_print_login_brand_css() {
+    $colors = ajnanda_get_active_brand_colors();
+    if ('white' === ajnanda_get_active_color_scheme_slug()) {
+        $colors = array(
+            'primary'      => '#111111',
+            'primary_dark' => '#000000',
+            'secondary'    => '#404040',
+            'accent'       => $colors['accent'],
+        );
+    }
+    echo '<style id="ajnanda-login-brand">';
+    echo ajnanda_format_brand_colors_css($colors); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr() inside.
+    echo 'body.login.wp-core-ui .button-primary{background:var(--primary);border-color:var(--secondary);color:#fff;box-shadow:none;text-shadow:none;}'
+        . 'body.login.wp-core-ui .button-primary:hover,body.login.wp-core-ui .button-primary:focus,body.login.wp-core-ui .button-primary:active{background:var(--primary-dark);border-color:var(--secondary);color:#fff;}'
+        . 'body.login.wp-core-ui .button-secondary{color:var(--primary-dark);border-color:var(--primary-dark);}'
+        . 'body.login.wp-core-ui .button-secondary:hover,body.login.wp-core-ui .button-secondary:focus{color:var(--accent);border-color:var(--accent);}'
+        . 'body.login #nav a,body.login #backtoblog a,body.login .privacy-policy-page-link a{color:var(--primary-dark);}'
+        . 'body.login #nav a:hover,body.login #backtoblog a:hover,body.login .privacy-policy-page-link a:hover,body.login a:focus{color:var(--accent);}'
+        . 'body.login form .input:focus,body.login input[type="checkbox"]:focus{border-color:var(--primary-dark);box-shadow:0 0 0 1px var(--primary-dark);outline:2px solid transparent;}'
+        . 'body.login input[type="checkbox"],body.login input[type="radio"]{accent-color:var(--primary-dark);}'
+        . 'body.login .message,body.login .notice{border-left-color:var(--accent);}'
+        . 'body.login .wp-pwd .button{color:var(--primary-dark);}'
+        . 'html[data-theme="dark"] body.login form .input:focus,html[data-theme="dark"] body.login input[type="checkbox"]:focus{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);}'
+        . 'html[data-theme="dark"] body.login.wp-core-ui .button-secondary{color:var(--accent);border-color:var(--accent);}';
+    echo '</style>' . "\n";
+}
+add_action('login_head', 'ajnanda_print_login_brand_css', 20);
