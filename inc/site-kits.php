@@ -2,13 +2,12 @@
 /**
  * AJNanda Site Kits.
  *
- * A "kit" is nothing more than a named pairing of one Color Scheme
- * (inc/color-schemes.php) with one Font Pairing (inc/font-pairings.php) —
- * both systems already exist independently; this file only adds the
- * "apply both together, one click" layer on top, the same way the color
- * presets already quick-fill 4 existing settings rather than introducing
- * a new one. No new design system, no builder — just a curated shortcut
- * through two registries that were already there.
+ * Quick Kits are derived from the single color-scheme registry
+ * (ajnanda_get_color_schemes() in inc/color-schemes.php): 17 schemes
+ * carry a kit_slug/font_pairing/mood, and a kit is that scheme plus
+ * its font pairing, applied together in one click (Publish to save).
+ * The Color Schemes screen previews/applies the same schemes' colors
+ * alone; kit buttons show the scheme name.
  *
  * @package AJNanda
  */
@@ -30,7 +29,7 @@ function ajnanda_get_site_kits() {
             continue;
         }
         $kits[$scheme['kit_slug']] = array(
-            'label'        => $scheme['label'],
+            'label'        => preg_replace('/\s*\(.*\)$/', '', $scheme['label']),
             'color_scheme' => $scheme_slug,
             'font_pairing' => $scheme['font_pairing'],
             'dark_surface' => !empty($scheme['dark_surface']),
