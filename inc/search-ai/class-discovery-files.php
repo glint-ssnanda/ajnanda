@@ -186,7 +186,9 @@ class AJNanda_Search_AI_Discovery_Files {
     }
 
     private static function full_content($post) {
-        $content = strip_shortcodes((string) get_post_field('post_content', $post));
+        $content = (string) get_post_field('post_content', $post);
+        if (function_exists('ajnanda_seo_render_inline_shortcodes')) { $content = ajnanda_seo_render_inline_shortcodes($content); }
+        $content = strip_shortcodes($content);
         $content = preg_replace('/<!--\s*\/?wp:.*?-->/s', '', $content);
         $content = preg_replace('#<(br|/p|/div|/li|/h[1-6]|/blockquote|/tr)>#i', "$0\n", $content);
         $content = html_entity_decode(wp_strip_all_tags($content), ENT_QUOTES | ENT_HTML5, get_bloginfo('charset') ?: 'UTF-8');

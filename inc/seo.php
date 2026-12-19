@@ -502,10 +502,24 @@ function ajnanda_seo_excerpt_fallback($post_id) {
     return trim(preg_replace('/\s+/', ' ', $spaced));
 }
 
+/**
+ * Render inline value shortcodes (a price inside a sentence) to plain text. Call before
+ * strip_shortcodes(), which would otherwise leave a hole in the sentence. Add tags with the
+ * 'ajnanda_seo_inline_shortcodes' filter; every other shortcode is left untouched.
+ */
+function ajnanda_seo_render_inline_shortcodes($content) {
+    $content = (string) $content;
+    $tags = array_filter((array) apply_filters('ajnanda_seo_inline_shortcodes', array('ajcore_price')), 'shortcode_exists');
+    if (! $tags || false === strpos($content, '[')) { return $content; }
+    return preg_replace_callback('/' . get_shortcode_regex($tags) . '/', function ($match) {
+        return wp_strip_all_tags((string) do_shortcode_tag($match));
+    }, $content);
+}
+
 /** Return plain, sentence-like metadata without shortcodes or broken words. */
 function ajnanda_seo_clean_description($description, $limit = 160) {
     $description = html_entity_decode((string) $description, ENT_QUOTES | ENT_HTML5, get_bloginfo('charset') ?: 'UTF-8');
-    $description = strip_shortcodes($description);
+    $description = strip_shortcodes(ajnanda_seo_render_inline_shortcodes($description));
     $description = wp_strip_all_tags($description, true);
     $description = trim(preg_replace('/\s+/u', ' ', $description));
     if (function_exists('mb_strlen') ? mb_strlen($description) <= $limit : strlen($description) <= $limit) { return $description; }
