@@ -5448,6 +5448,44 @@ textarea.error {
     padding: 0 0 3rem;
 }
 
+/* Core's "Post navigation" heading is screen-reader text; keep it hidden
+   even if this patch lands without the global .screen-reader-text rule. */
+.post-navigation .screen-reader-text {
+    border: 0;
+    clip-path: inset(50%);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+    word-wrap: normal !important;
+}
+
+.post-navigation .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.post-navigation :is(.nav-previous, .nav-next) {
+    flex: 1 1 12rem;
+}
+
+.post-navigation .nav-next {
+    text-align: right;
+}
+
+@media (max-width: 640px) {
+    .post-navigation .nav-links {
+        flex-direction: column;
+    }
+
+    .post-navigation .nav-next {
+        text-align: left;
+    }
+}
+
 /* Feature card — icon animates on hover via CSS (not JS) */
 .feature-card:hover .feature-icon { transform: scale(1.1) rotate(5deg); }
 

@@ -32,6 +32,31 @@
   text-align: right;
   white-space: nowrap;
 }
+@media (max-width: 768px) {
+  /* The 36rem min-width made every article table 576px wide on a phone.
+     Keep a smaller scrollable minimum, tighten cells, and pin the first
+     (row-label) column so it stays readable while scrolling sideways. */
+  :is(.ajn-prose, .editor-styles-wrapper) .wp-block-table table {
+    min-width: 30rem;
+    font-size: 0.875rem;
+  }
+  :is(.ajn-prose, .editor-styles-wrapper) .wp-block-table :is(th, td) {
+    padding: 0.5rem 0.6rem;
+    overflow-wrap: anywhere;
+  }
+  :is(.ajn-prose, .editor-styles-wrapper) .wp-block-table :is(th, td):first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--ajn-surface);
+    box-shadow: 1px 0 0 var(--ajn-border);
+  }
+  :is(.ajn-prose, .editor-styles-wrapper) .wp-block-table thead :is(th, td):first-child,
+  :is(.ajn-prose, .editor-styles-wrapper) .wp-block-table tr:first-child th:first-child {
+    background: var(--ajn-heading);
+    color: var(--ajn-background);
+  }
+}
 
 /* Details: FAQ */
 :is(.ajn-prose, .editor-styles-wrapper) .wp-block-details {
