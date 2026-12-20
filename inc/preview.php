@@ -527,9 +527,28 @@ $add_preview_params = function ($url) use ($slug, $site_host, $site_path) {
             $url
         );
     };
-    foreach (array('home_url', 'page_link', 'post_link', 'post_type_link', 'term_link', 'author_link', 'the_permalink') as $link_filter) {
+    foreach (array('page_link', 'post_link', 'post_type_link', 'term_link', 'author_link', 'the_permalink') as $link_filter) {
         add_filter($link_filter, $add_preview_params);
     }
+    // home_url is deliberately NOT in the list above. Core permalink
+    // builders call home_url($path) first and user_trailingslashit()
+    // second (see _get_page_link() and get_permalink() in
+    // wp-includes/link-template.php), and trailingslashit() blindly
+    // appends '/' to the whole string. Adding the preview query inside
+    // home_url therefore produced /about?ajnanda_scheme_preview=gold&
+    // _wpnonce=XXX/ — the slash corrupts the nonce, verification fails,
+    // and the next page renders in the saved scheme. The permalink
+    // filters above run after the trailing slash is settled, so they
+    // produce /about/?ajnanda_scheme_preview=gold&_wpnonce=XXX.
+    // Only the site root is handled here, so logo/home links keep the
+    // preview server-side; hardcoded home_url('/path/') anchors are
+    // covered by the wp_footer script below.
+    add_filter('home_url', function ($url, $path) use ($add_preview_params) {
+        if ('' !== $path && '/' !== $path) {
+            return $url;
+        }
+        return $add_preview_params($url);
+    }, 10, 2);
     add_filter('wp_nav_menu_objects', function ($items) use ($add_preview_params) {
         foreach ($items as $item) {
             if (!empty($item->url)) {
