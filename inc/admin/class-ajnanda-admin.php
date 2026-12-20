@@ -48,6 +48,7 @@ class AJNanda_Admin {
         add_submenu_page('ajnanda', __('Page Library', 'ajnanda'), __('Page Library', 'ajnanda'), self::CAPABILITY, 'ajnanda-page-library', array(__CLASS__, 'render_page_library'));
         add_submenu_page('ajnanda', __('Patterns', 'ajnanda'), __('Patterns', 'ajnanda'), self::CAPABILITY, 'ajnanda-patterns', array(__CLASS__, 'render_patterns'));
         add_submenu_page('ajnanda', __('Color Schemes', 'ajnanda'), __('Color Schemes', 'ajnanda'), self::CAPABILITY, 'ajnanda-color-schemes', array(__CLASS__, 'render_color_schemes'));
+        add_submenu_page('ajnanda', __('Font Pairings', 'ajnanda'), __('Font Pairings', 'ajnanda'), self::CAPABILITY, 'ajnanda-font-pairings', array(__CLASS__, 'render_font_pairings'));
         add_submenu_page('ajnanda', __('Site Kits', 'ajnanda'), __('Site Kits', 'ajnanda'), self::CAPABILITY, 'ajnanda-site-kits', array(__CLASS__, 'render_site_kits'));
         add_submenu_page('ajnanda', __('Theme Settings', 'ajnanda'), __('Theme Settings', 'ajnanda'), self::CAPABILITY, 'ajnanda-settings', array(__CLASS__, 'render_settings'));
     }
@@ -198,6 +199,13 @@ class AJNanda_Admin {
             'schemes'      => function_exists('ajnanda_get_color_schemes') ? ajnanda_get_color_schemes() : array(),
             'active_slug'  => function_exists('ajnanda_get_active_color_scheme_slug') ? ajnanda_get_active_color_scheme_slug() : '',
             'preview_page' => self::PREVIEW_DEFAULT_PAGE_DESIGN,
+        ));
+    }
+
+    public static function render_font_pairings() {
+        self::view('font-pairings', array(
+            'pairings'    => function_exists('ajnanda_get_font_pairings') ? ajnanda_get_font_pairings() : array(),
+            'active_slug' => function_exists('ajnanda_get_active_font_pairing_slug') ? ajnanda_get_active_font_pairing_slug() : '',
         ));
     }
 

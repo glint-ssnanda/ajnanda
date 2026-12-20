@@ -1,9 +1,9 @@
-.aj-reviews { --aj-reviews-columns: 3; --aj-reviews-lines: 4; padding-block: var(--wp--preset--spacing--40, 2rem); font-family: var(--font-body, sans-serif); }
-.aj-reviews__heading { margin: 0 0 .75rem; font-family: var(--font-heading, sans-serif); }
+.aj-reviews { --aj-reviews-columns: 3; --aj-reviews-lines: 4; padding-block: var(--wp--preset--spacing--40, 2rem); font-family: var(--ajn-font-body, var(--font-body, sans-serif)); }
+.aj-reviews__heading { margin: 0 0 .75rem; font-family: var(--ajn-font-heading, var(--font-heading, sans-serif)); }
 .aj-reviews__intro { max-width: 65ch; }
 .aj-reviews__disclosure { font-size: .9em; margin-block: 1rem; }
 .aj-reviews__summary { display: flex; gap: .75rem 1.5rem; flex-wrap: wrap; align-items: center; margin-block: 1.5rem; }
-.aj-reviews__google { display: inline-block; flex-shrink: 0; font-family: Roboto, Arial, sans-serif; font-size: 1rem; font-style: normal; font-weight: 400; line-height: 1.5; letter-spacing: normal; white-space: nowrap; color: #1f1f1f; background: #fff; padding: .125rem .35rem; border-radius: .15rem; }
+.aj-reviews__google { display: inline-block; flex-shrink: 0; font-family: var(--ajn-font-body, Roboto, Arial, sans-serif); font-size: 1rem; font-style: normal; font-weight: 400; line-height: 1.5; letter-spacing: normal; white-space: nowrap; color: #1f1f1f; background: #fff; padding: .125rem .35rem; border-radius: .15rem; }
 .aj-reviews__items { display: grid; grid-template-columns: repeat(var(--aj-reviews-columns), minmax(0, 1fr)); gap: 1.25rem; }
 .aj-reviews--list .aj-reviews__items, .aj-reviews--featured .aj-reviews__items { grid-template-columns: minmax(0, 1fr); }
 .aj-reviews--featured .aj-review { padding: clamp(1.5rem, 4vw, 3rem); font-size: 1.15em; }

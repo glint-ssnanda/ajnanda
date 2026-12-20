@@ -2581,25 +2581,25 @@ function ajnanda_header_color_scheme_labels() {
 function ajnanda_header_color_scheme_values() {
     return array(
         'A' => array('colors' => array('#111827','#60A5FA','#1F2937','#0F172A','#F1F5F9','#93C5FD','#1E3A8A'), 'font' => array('#F9FAFB','inherit','1rem','normal')),
-        'B' => array('colors' => array('#E0E7FF','#4F46E5','#C7D2FE','#FFFFFF','#111827','#4F46E5','#EEF2FF'), 'font' => array('#111827','Inter','1rem','bold')),
+        'B' => array('colors' => array('#E0E7FF','#4F46E5','#C7D2FE','#FFFFFF','#111827','#4F46E5','#EEF2FF'), 'font' => array('#111827','inherit','1rem','bold')),
         'C' => array('colors' => array('#EFF6FF','#1D4ED8','#DBEAFE','#FFFFFF','#0F172A','#1D4ED8','#F0F9FF'), 'font' => array('#0F172A','system-ui','1rem','normal')),
-        'D' => array('colors' => array('#F3E8FF','#7C3AED','#E9D5FF','#FFFFFF','#111827','#7C3AED','#FAF5FF'), 'font' => array('#111827','Poppins','1rem','bold')),
-        'E' => array('colors' => array('#EEF2FF','#4338CA','#E0E7FF','#F8FAFC','#0F172A','#4338CA','#EEF2FF'), 'font' => array('#0F172A','Inter','1rem','normal')),
-        'F' => array('colors' => array('#EFF6FF','#F59E0B','#DBEAFE','#FFFFFF','#0F172A','#F59E0B','#FEF3C7'), 'font' => array('#0F172A','Poppins','1rem','bold')),
-        'G' => array('colors' => array('#F8FAFC','#2563EB','#E2E8F0','#FFFFFF','#0F172A','#2563EB','#EFF6FF'), 'font' => array('#0F172A','Inter','1rem','normal')),
-        'H' => array('colors' => array('#0F172A','#93C5FD','#1E293B','#F8FAFC','#93C5FD','#93C5FD','#1E3A8A'), 'font' => array('#F8FAFC','Inter','1rem','bold')),
+        'D' => array('colors' => array('#F3E8FF','#7C3AED','#E9D5FF','#FFFFFF','#111827','#7C3AED','#FAF5FF'), 'font' => array('#111827','inherit','1rem','bold')),
+        'E' => array('colors' => array('#EEF2FF','#4338CA','#E0E7FF','#F8FAFC','#0F172A','#4338CA','#EEF2FF'), 'font' => array('#0F172A','inherit','1rem','normal')),
+        'F' => array('colors' => array('#EFF6FF','#F59E0B','#DBEAFE','#FFFFFF','#0F172A','#F59E0B','#FEF3C7'), 'font' => array('#0F172A','inherit','1rem','bold')),
+        'G' => array('colors' => array('#F8FAFC','#2563EB','#E2E8F0','#FFFFFF','#0F172A','#2563EB','#EFF6FF'), 'font' => array('#0F172A','inherit','1rem','normal')),
+        'H' => array('colors' => array('#0F172A','#93C5FD','#1E293B','#F8FAFC','#93C5FD','#93C5FD','#1E3A8A'), 'font' => array('#F8FAFC','inherit','1rem','bold')),
         'I' => array('colors' => array('#111827','#22D3EE','#164E63','#0F172A','#E5E7EB','#67E8F9','#083344'), 'font' => array('#F9FAFB','system-ui','1rem','normal')),
-        'J' => array('colors' => array('#052E16','#86EFAC','#14532D','#ECFDF5','#BBF7D0','#BBF7D0','#166534'), 'font' => array('#F0FDF4','Inter','1rem','bold')),
+        'J' => array('colors' => array('#052E16','#86EFAC','#14532D','#ECFDF5','#BBF7D0','#BBF7D0','#166534'), 'font' => array('#F0FDF4','inherit','1rem','bold')),
         'K' => array('colors' => array('#030712','#FACC15','#27272A','#FAFAFA','#FDE047','#FDE047','#3F3F46'), 'font' => array('#FAFAFA','Georgia','1.02rem','normal')),
         'L' => array('colors' => array('#FFFBEB','#B45309','#FEF3C7','#FFFFFF','#1F2937','#92400E','#FDE68A'), 'font' => array('#1F2937','Georgia','1.02rem','normal')),
-        'M' => array('colors' => array('#FFF1F2','#BE123C','#FFE4E6','#FFFFFF','#111827','#BE123C','#FFE4E6'), 'font' => array('#111827','Poppins','1rem','bold')),
+        'M' => array('colors' => array('#FFF1F2','#BE123C','#FFE4E6','#FFFFFF','#111827','#BE123C','#FFE4E6'), 'font' => array('#111827','inherit','1rem','bold')),
         'N' => array('colors' => array('#000000','#FFFFFF','#1F2937','#FFFFFF','#FACC15','#FACC15','#111827'), 'font' => array('#FFFFFF','Arial','1rem','bold-underline')),
-        'O' => array('colors' => array('#F0FDFA','#0D9488','#CCFBF1','#FFFFFF','#134E4A','#0F766E','#F0FDFA'), 'font' => array('#134E4A','Inter','1rem','normal')),
-        'P' => array('colors' => array('#F0F9FF','#0284C7','#E0F2FE','#FFFFFF','#0C4A6E','#0369A1','#F0F9FF'), 'font' => array('#0C4A6E','Inter','1rem','normal')),
-        'Q' => array('colors' => array('#ECFDF5','#059669','#D1FAE5','#FFFFFF','#065F46','#047857','#D1FAE5'), 'font' => array('#065F46','Inter','1rem','normal')),
-        'R' => array('colors' => array('#F0FDF4','#16A34A','#DCFCE7','#FFFFFF','#14532D','#15803D','#DCFCE7'), 'font' => array('#14532D','Inter','1rem','normal')),
-        'S' => array('colors' => array('#1D4ED8','#FBBF24','#1E40AF','#FFFFFF','#1D4ED8','#1E40AF','#EFF6FF'), 'font' => array('#FFFFFF','Inter','1rem','bold')),
-        'T' => array('colors' => array('#374151','#60A5FA','#4B5563','#FFFFFF','#374151','#2563EB','#EFF6FF'), 'font' => array('#F9FAFB','Inter','1rem','normal')),
+        'O' => array('colors' => array('#F0FDFA','#0D9488','#CCFBF1','#FFFFFF','#134E4A','#0F766E','#F0FDFA'), 'font' => array('#134E4A','inherit','1rem','normal')),
+        'P' => array('colors' => array('#F0F9FF','#0284C7','#E0F2FE','#FFFFFF','#0C4A6E','#0369A1','#F0F9FF'), 'font' => array('#0C4A6E','inherit','1rem','normal')),
+        'Q' => array('colors' => array('#ECFDF5','#059669','#D1FAE5','#FFFFFF','#065F46','#047857','#D1FAE5'), 'font' => array('#065F46','inherit','1rem','normal')),
+        'R' => array('colors' => array('#F0FDF4','#16A34A','#DCFCE7','#FFFFFF','#14532D','#15803D','#DCFCE7'), 'font' => array('#14532D','inherit','1rem','normal')),
+        'S' => array('colors' => array('#1D4ED8','#FBBF24','#1E40AF','#FFFFFF','#1D4ED8','#1E40AF','#EFF6FF'), 'font' => array('#FFFFFF','inherit','1rem','bold')),
+        'T' => array('colors' => array('#374151','#60A5FA','#4B5563','#FFFFFF','#374151','#2563EB','#EFF6FF'), 'font' => array('#F9FAFB','inherit','1rem','normal')),
     );
 }
 
@@ -2655,8 +2655,6 @@ function ajnanda_customize_register($wp_customize) {
                         <span><?php esc_html_e('Font', 'ajnanda'); ?></span>
                         <select data-customize-setting-link="header_font_family">
                             <option value="inherit" <?php selected($family_setting->value(), 'inherit'); ?>><?php esc_html_e('Theme Default', 'ajnanda'); ?></option>
-                            <option value="Inter" <?php selected($family_setting->value(), 'Inter'); ?>><?php esc_html_e('Inter', 'ajnanda'); ?></option>
-                            <option value="Poppins" <?php selected($family_setting->value(), 'Poppins'); ?>><?php esc_html_e('Poppins', 'ajnanda'); ?></option>
                             <option value="Arial" <?php selected($family_setting->value(), 'Arial'); ?>><?php esc_html_e('Arial', 'ajnanda'); ?></option>
                             <option value="Georgia" <?php selected($family_setting->value(), 'Georgia'); ?>><?php esc_html_e('Georgia', 'ajnanda'); ?></option>
                             <option value="system-ui" <?php selected($family_setting->value(), 'system-ui'); ?>><?php esc_html_e('System UI', 'ajnanda'); ?></option>
@@ -2767,8 +2765,6 @@ function ajnanda_customize_register($wp_customize) {
                         <span><?php esc_html_e('Font', 'ajnanda'); ?></span>
                         <select data-customize-setting-link="footer_font_family">
                             <option value="inherit" <?php selected($family_setting->value(), 'inherit'); ?>><?php esc_html_e('Theme Default', 'ajnanda'); ?></option>
-                            <option value="Inter" <?php selected($family_setting->value(), 'Inter'); ?>><?php esc_html_e('Inter', 'ajnanda'); ?></option>
-                            <option value="Poppins" <?php selected($family_setting->value(), 'Poppins'); ?>><?php esc_html_e('Poppins', 'ajnanda'); ?></option>
                             <option value="Arial" <?php selected($family_setting->value(), 'Arial'); ?>><?php esc_html_e('Arial', 'ajnanda'); ?></option>
                             <option value="Georgia" <?php selected($family_setting->value(), 'Georgia'); ?>><?php esc_html_e('Georgia', 'ajnanda'); ?></option>
                             <option value="system-ui" <?php selected($family_setting->value(), 'system-ui'); ?>><?php esc_html_e('System UI', 'ajnanda'); ?></option>
@@ -2928,8 +2924,6 @@ function ajnanda_customize_register($wp_customize) {
             'sanitize' => 'ajnanda_sanitize_font_family',
             'choices'  => array(
                 'inherit'   => __('Theme Default', 'ajnanda'),
-                'Inter'     => __('Inter', 'ajnanda'),
-                'Poppins'   => __('Poppins', 'ajnanda'),
                 'Arial'     => __('Arial', 'ajnanda'),
                 'Georgia'   => __('Georgia', 'ajnanda'),
                 'system-ui' => __('System UI', 'ajnanda'),
@@ -3463,8 +3457,6 @@ function ajnanda_customize_register($wp_customize) {
             'sanitize' => 'ajnanda_sanitize_font_family',
             'choices'  => array(
                 'inherit'   => __('Theme Default', 'ajnanda'),
-                'Inter'     => __('Inter', 'ajnanda'),
-                'Poppins'   => __('Poppins', 'ajnanda'),
                 'Arial'     => __('Arial', 'ajnanda'),
                 'Georgia'   => __('Georgia', 'ajnanda'),
                 'system-ui' => __('System UI', 'ajnanda'),
@@ -5305,7 +5297,7 @@ $ajn_mod_saved  = static function ($mod) use ($ajn_saved_mods) {
             --ajn-header-submenu-text-color: <?php echo esc_attr($header_submenu_text_color); ?>;
             <?php if ($ajn_mod_saved('header_submenu_hover_color')) : ?>--ajn-header-submenu-hover-color: <?php echo esc_attr($header_submenu_hover_color); ?>;<?php endif; ?>
             --ajn-header-submenu-hover-background: <?php echo esc_attr($header_submenu_hover_background); ?>;
-            --ajn-header-font-family: <?php echo esc_attr($header_font_family); ?>;
+            --ajn-header-font-family: <?php echo esc_attr(in_array($header_font_family, array('inherit', 'Inter', 'Poppins'), true) ? 'var(--ajn-font-body, inherit)' : $header_font_family); ?>;
             --ajn-header-font-size: <?php echo esc_attr($header_font_size); ?>;
             --ajn-header-font-weight: <?php echo esc_attr($header_font_weight); ?>;
             --ajn-header-font-style: <?php echo esc_attr($header_font_style); ?>;
@@ -5322,7 +5314,7 @@ $ajn_mod_saved  = static function ($mod) use ($ajn_saved_mods) {
             --ajn-footer-submenu-text-color: <?php echo esc_attr($footer_submenu_text_color); ?>;
             <?php if ($ajn_mod_saved('footer_submenu_hover_color')) : ?>--ajn-footer-submenu-hover-color: <?php echo esc_attr($footer_submenu_hover_color); ?>;<?php endif; ?>
             --ajn-footer-submenu-hover-background: <?php echo esc_attr($footer_submenu_hover_background); ?>;
-            --ajn-footer-font-family: <?php echo esc_attr($footer_font_family); ?>;
+            --ajn-footer-font-family: <?php echo esc_attr(in_array($footer_font_family, array('inherit', 'Inter', 'Poppins'), true) ? 'var(--ajn-font-body, inherit)' : $footer_font_family); ?>;
             --ajn-footer-font-size: <?php echo esc_attr($footer_font_size); ?>;
             --ajn-footer-font-weight: <?php echo esc_attr($footer_font_weight); ?>;
             --ajn-footer-font-style: <?php echo esc_attr($footer_font_style); ?>;

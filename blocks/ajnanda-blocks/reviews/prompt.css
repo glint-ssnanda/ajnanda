@@ -11,7 +11,7 @@
    (hide until scrolled) and the collapse handle.
    ============================================================================ */
 
-.aj-review-prompt-bar { position: relative; z-index: 1001; background: var(--primary, #2563eb); color: var(--white, #fff); font-family: var(--font-body, sans-serif); }
+.aj-review-prompt-bar { position: relative; z-index: 1001; background: var(--primary, #2563eb); color: var(--white, #fff); font-family: var(--ajn-font-body, var(--font-body, sans-serif)); }
 /* The open mobile menu owns the screen (main.js marks it with body.menu-open);
    the bar sits above the header's stacking context, so hide it outright rather
    than letting it float over the menu. */
