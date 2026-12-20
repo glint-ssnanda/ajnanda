@@ -631,6 +631,28 @@ function ajnanda_get_font_preview_url($slug) {
     );
 }
 
+function ajnanda_get_site_kit_preview_url($slug) {
+    return add_query_arg(
+        array(
+            'ajnanda_kit_preview' => $slug,
+            '_wpnonce'            => wp_create_nonce('ajnanda_kit_preview_' . $slug),
+        ),
+        home_url('/')
+    );
+}
+
+function ajnanda_site_kit_preview_slug() {
+    if (is_admin() || empty($_GET['ajnanda_kit_preview']) || !function_exists('ajnanda_get_site_kits') || !current_user_can('edit_theme_options')) {
+        return '';
+    }
+    $slug = sanitize_key(wp_unslash($_GET['ajnanda_kit_preview']));
+    if (empty($_GET['_wpnonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'])), 'ajnanda_kit_preview_' . $slug)) {
+        return '';
+    }
+    $kits = ajnanda_get_site_kits();
+    return isset($kits[$slug]) ? $slug : '';
+}
+
 function ajnanda_font_preview_slug() {
     if (is_admin() || empty($_GET['ajnanda_font_preview']) || !function_exists('ajnanda_get_font_pairings') || !current_user_can('edit_theme_options')) {
         return '';
@@ -644,16 +666,39 @@ function ajnanda_font_preview_slug() {
 }
 
 add_action('after_setup_theme', function () {
-    $slug = ajnanda_font_preview_slug();
+    // One engine, two entries: font pairing alone, or a full Site Kit
+    // (color + font + layout + dark surface). Kit wins if both present.
+    $kit_slug = ajnanda_site_kit_preview_slug();
+    $kit = $kit_slug ? ajnanda_get_site_kits()[$kit_slug] : null;
+    $slug = $kit ? $kit['font_pairing'] : ajnanda_font_preview_slug();
     if (!$slug) {
         return;
     }
     $pairing = ajnanda_get_font_pairings()[$slug];
+    $param = $kit ? 'ajnanda_kit_preview' : 'ajnanda_font_preview';
+    $preview_slug = $kit ? $kit_slug : $slug;
     // Single theme_mod drives header.php's Google Fonts link and the
     // wp_head CSS vars, so filtering it previews fonts everywhere.
     add_filter('theme_mod_theme_font_pairing', function () use ($slug) {
         return $slug;
     });
+    if ($kit) {
+        $scheme = ajnanda_get_color_schemes()[$kit['color_scheme']];
+        foreach (array('theme_primary_color' => 'primary', 'theme_primary_dark_color' => 'primary_dark', 'theme_secondary_color' => 'secondary', 'theme_accent_color' => 'accent') as $mod => $role) {
+            $value = $scheme[$role];
+            add_filter('theme_mod_' . $mod, function () use ($value) { return $value; });
+        }
+        $dark = !empty($kit['dark_surface']);
+        add_filter('theme_mod_ajnanda_dark_surface_mode', function () use ($dark) { return $dark; });
+        $layout_slug = $kit['layout'];
+        add_filter('theme_mod_ajnanda_site_kit_layout', function () use ($layout_slug) { return $layout_slug; });
+        if (in_array($kit['color_scheme'], array('plain', 'white'), true)) {
+            $scheme_slug = $kit['color_scheme'];
+            add_filter('body_class', function ($classes) use ($scheme_slug) {
+                return ajnanda_set_scheme_body_class($classes, $scheme_slug);
+            });
+        }
+    }
 
     // Resolve host/path before registering filters; callbacks must
     // never call home_url() themselves (recursion via home_url filter).
@@ -663,8 +708,8 @@ add_action('after_setup_theme', function () {
     $site_path = $site_path ? '/' . trim($site_path, '/') . '/' : '/';
     $site_path = '//' === $site_path ? '/' : $site_path;
 
-    $add_font_params = function ($url) use ($slug, $site_host, $site_path) {
-        if (!is_string($url) || '' === $url || false !== strpos($url, 'ajnanda_font_preview=')) {
+    $add_font_params = function ($url) use ($param, $preview_slug, $site_host, $site_path) {
+        if (!is_string($url) || '' === $url || false !== strpos($url, $param . '=')) {
             return $url;
         }
         $host = wp_parse_url($url, PHP_URL_HOST);
@@ -695,8 +740,8 @@ add_action('after_setup_theme', function () {
         }
         return add_query_arg(
             array(
-                'ajnanda_font_preview' => $slug,
-                '_wpnonce'             => wp_create_nonce('ajnanda_font_preview_' . $slug),
+                $param     => $preview_slug,
+                '_wpnonce' => wp_create_nonce($param . '_' . $preview_slug),
             ),
             $url
         );
@@ -724,10 +769,11 @@ add_action('after_setup_theme', function () {
         return $items;
     });
 
-    add_action('wp_footer', function () use ($slug, $site_host, $site_path) {
+    add_action('wp_footer', function () use ($param, $preview_slug, $site_host, $site_path) {
         $config = wp_json_encode(array(
-            'slug'     => $slug,
-            'nonce'    => wp_create_nonce('ajnanda_font_preview_' . $slug),
+            'param'    => $param,
+            'slug'     => $preview_slug,
+            'nonce'    => wp_create_nonce($param . '_' . $preview_slug),
             'host'     => $site_host,
             'basePath' => $site_path,
         ));
@@ -742,7 +788,7 @@ if (!raw || raw.charAt(0) === '#') { return; }
 var url;
 try { url = new URL(link.href, window.location.href); } catch (e) { return; }
 if ((url.protocol !== 'http:' && url.protocol !== 'https:') || url.hostname.toLowerCase() !== String(config.host).toLowerCase()) { return; }
-if (url.searchParams.has('ajnanda_font_preview') || url.searchParams.has('_wpnonce') || url.searchParams.has('action')) { return; }
+if (url.searchParams.has(config.param) || url.searchParams.has('_wpnonce') || url.searchParams.has('action')) { return; }
 var basePath = config.basePath || '/';
 var relativePath = url.pathname;
 if (basePath !== '/' && relativePath.indexOf(basePath) === 0) {
@@ -751,7 +797,7 @@ relativePath = '/' + relativePath.slice(basePath.length);
 var segments = relativePath.split('/').filter(function (segment) { return segment.length > 0; });
 var basename = segments.length ? segments[segments.length - 1] : '';
 if (segments[0] === 'wp-admin' || basename === 'wp-login.php' || basename === 'admin-post.php' || basename === 'admin-ajax.php') { return; }
-url.searchParams.set('ajnanda_font_preview', config.slug);
+url.searchParams.set(config.param, config.slug);
 url.searchParams.set('_wpnonce', config.nonce);
 link.href = url.toString();
 });
@@ -760,16 +806,16 @@ link.href = url.toString();
         <?php
     });
 
-    add_action('wp_body_open', function () use ($pairing) {
-        $back_url = admin_url('admin.php?page=ajnanda-font-pairings');
-        $exit_url = remove_query_arg(array('ajnanda_font_preview', '_wpnonce'));
+    add_action('wp_body_open', function () use ($pairing, $kit, $param) {
+        $back_url = admin_url('admin.php?page=' . ($kit ? 'ajnanda-site-kits' : 'ajnanda-font-pairings'));
+        $exit_url = remove_query_arg(array($param, '_wpnonce'));
         ?>
         <div style="position:sticky;top:0;z-index:99999;background:#111827;color:#fff;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
             <div style="padding:10px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
-                <span><?php esc_html_e('AJNanda Preview', 'ajnanda'); ?> - <?php echo esc_html($pairing['label']); ?> <?php esc_html_e('fonts on your real site - nothing here is saved', 'ajnanda'); ?></span>
+                <span><?php esc_html_e('AJNanda Preview', 'ajnanda'); ?> - <?php echo esc_html($kit ? $kit['label'] . ' ' . __('site kit', 'ajnanda') : $pairing['label'] . ' ' . __('fonts', 'ajnanda')); ?> <?php esc_html_e('on your real site - nothing here is saved', 'ajnanda'); ?></span>
                 <span style="display:flex;gap:16px;">
                     <a data-ajnanda-preview-exit href="<?php echo esc_url($exit_url); ?>" style="color:#fff;"><?php esc_html_e('Exit preview', 'ajnanda'); ?></a>
-                    <a data-ajnanda-preview-exit href="<?php echo esc_url($back_url); ?>" style="color:#fff;"><?php esc_html_e('Back to Font Pairings', 'ajnanda'); ?></a>
+                    <a data-ajnanda-preview-exit href="<?php echo esc_url($back_url); ?>" style="color:#fff;"><?php echo $kit ? esc_html__('Back to Site Kits', 'ajnanda') : esc_html__('Back to Font Pairings', 'ajnanda'); ?></a>
                 </span>
             </div>
         </div>

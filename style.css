@@ -30,6 +30,8 @@ Text Domain: ajnanda
     --white: #ffffff;
     --success: #059669;
     /* Semantic surface tokens: what components paint on. */
+    --ajn-kit-radius: 1.5rem;
+    --ajn-kit-section-spacing: 5rem;
     --ajn-background: #ffffff;
     --ajn-surface: var(--gray-50);
     --ajn-text: var(--gray-800);
@@ -1223,7 +1225,7 @@ body.admin-bar .site-header {
 .feature-card {
     background: var(--white, #ffffff);
     padding: 2rem;
-    border-radius: 1.5rem;
+    border-radius: var(--ajn-kit-radius, 1.5rem);
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
     transition: var(--transition);
     border: 1px solid var(--gray-100);
@@ -2185,7 +2187,7 @@ body.admin-bar .site-header {
 .pricing-card {
     background: var(--white, #ffffff);
     padding: 2.5rem 2rem;
-    border-radius: 1.5rem;
+    border-radius: var(--ajn-kit-radius, 1.5rem);
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
     transition: all 0.3s ease;
     border: 2px solid var(--gray-200);
@@ -2952,7 +2954,7 @@ body.page-client-portal .page-content-section,
 }
 
 .builder-section {
-    padding: 5rem 1.5rem;
+    padding: var(--ajn-kit-section-spacing, 5rem) 1.5rem;
     /* Token-based (was a hardcoded `white`) — every Section Pattern wraps
        its content in .builder-section, so this one rule is what lets
        Dark Surface Mode (inc/dark-surface-mode.php) recolor page sections
