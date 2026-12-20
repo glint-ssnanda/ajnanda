@@ -34,7 +34,7 @@ html.ajn-a11y-highlight-links a:not([class*="button"]):not(.wp-element-button) {
 
 /* ---- Readable font ------------------------------------------------------ */
 html.ajn-a11y-readable-font body {
-    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif !important;
+    font-family: var(--ajn-font-body, Arial, "Helvetica Neue", Helvetica, sans-serif) !important;
     letter-spacing: 0.012em;
     word-spacing: 0.05em;
     line-height: 1.7;
@@ -58,12 +58,12 @@ html.ajn-a11y-readable-font body select,
 html.ajn-a11y-readable-font body button,
 html.ajn-a11y-readable-font body td,
 html.ajn-a11y-readable-font body th {
-    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif !important;
+    font-family: var(--ajn-font-body, Arial, "Helvetica Neue", Helvetica, sans-serif) !important;
 }
 /* The toolbar keeps its own system font and default spacing regardless. */
 .ajn-a11y,
 .ajn-a11y * {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+    font-family: var(--ajn-font-body, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif) !important;
     letter-spacing: normal !important;
     word-spacing: normal !important;
 }
@@ -85,7 +85,7 @@ html.ajn-a11y-readable-font body th {
     position: fixed;
     z-index: 1999;
     display: flex;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: var(--ajn-font-body, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
     line-height: 1.3;
 }
 .ajn-a11y--top-left,

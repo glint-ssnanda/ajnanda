@@ -112,7 +112,7 @@ function ajnanda_format_font_pairing_css(array $pairing) {
     // needed here — same reasoning WP core applies to its own hardcoded
     // theme.json-derived CSS output.
     return sprintf(
-        ':root{--font-heading:%1$s;--font-body:%2$s;}',
+        ':root{--font-heading:%1$s;--font-body:%2$s;--ajn-font-heading:%1$s;--ajn-font-body:%2$s;}',
         $pairing['heading_stack'],
         $pairing['body_stack']
     );
@@ -246,65 +246,53 @@ function ajnanda_sanitize_font_pairing_slug($slug) {
     return isset($pairings[$slug]) ? $slug : 'classic';
 }
 
-function ajnanda_register_font_pairing_control($wp_customize) {
-    // WP_Customize_Control/Manager only exist on customize.php requests —
-    // same guard as ajnanda_register_color_preset_control().
-    if (!class_exists('WP_Customize_Control')) {
-        return;
+/**
+ * Apply a font pairing: write theme_font_pairing and clear legacy
+ * header/footer font-family pins (Inter/Poppins saved by old header
+ * color-scheme presets) so header/footer follow the pairing too.
+ * Used by the Apply button on the Font Pairings admin page, the single
+ * place for site fonts. The Customizer Typography control was removed
+ * for the same reason Quick Kits were: one preview-and-apply place.
+ */
+function ajnanda_apply_font_pairing($slug) {
+    $pairings = ajnanda_get_font_pairings();
+    if (!isset($pairings[$slug])) {
+        return false;
     }
-
-    $wp_customize->add_section('ajnanda_typography', array(
-        'title'    => __('Typography', 'ajnanda'),
-        'priority' => 35, // near the native Colors section.
-    ));
-
-    $wp_customize->add_setting('theme_font_pairing', array(
-        'default'           => 'classic',
-        'sanitize_callback' => 'ajnanda_sanitize_font_pairing_slug',
-        'transport'         => 'refresh',
-    ));
-
-    if (!class_exists('AJNanda_Font_Pairing_Control')) {
-        class AJNanda_Font_Pairing_Control extends WP_Customize_Control {
-            public $type = 'ajnanda_font_pairing';
-
-            public function render_content() {
-                $value = $this->value();
-                ?>
-                <span class="customize-control-title"><?php esc_html_e('Font Pairing', 'ajnanda'); ?></span>
-                <p class="description"><?php esc_html_e('Sets the site-wide heading and body fonts. Every registered font is also available per-block in the editor\'s Typography panel.', 'ajnanda'); ?></p>
-                <div class="ajnanda-font-pairing-options">
-                    <?php foreach (ajnanda_get_font_pairings() as $slug => $pairing) : ?>
-                        <label class="ajnanda-font-pairing-option">
-                            <input type="radio" <?php $this->link(); ?> value="<?php echo esc_attr($slug); ?>" <?php checked($value, $slug); ?>>
-                            <span class="ajnanda-font-pairing-preview" style="font-family:<?php echo esc_attr($pairing['heading_stack']); ?>;">
-                                <?php echo esc_html($pairing['label']); ?>
-                            </span>
-                            <span class="description"><?php echo esc_html($pairing['mood']); ?></span>
-                        </label>
-                    <?php endforeach; ?>
-                </div>
-                <?php
-            }
+    set_theme_mod('theme_font_pairing', $slug);
+    foreach (array('header_font_family', 'footer_font_family') as $mod) {
+        if (in_array(get_theme_mod($mod, 'inherit'), array('Inter', 'Poppins'), true)) {
+            set_theme_mod($mod, 'inherit');
         }
     }
-
-    $wp_customize->add_control(new AJNanda_Font_Pairing_Control(
-        $wp_customize,
-        'theme_font_pairing',
-        array('section' => 'ajnanda_typography')
-    ));
+    return true;
 }
-add_action('customize_register', 'ajnanda_register_font_pairing_control');
 
-function ajnanda_font_pairing_control_assets() {
-    wp_add_inline_style('customize-controls', '
-        .ajnanda-font-pairing-options { display: flex; flex-direction: column; gap: 10px; margin: 10px 0; }
-        .ajnanda-font-pairing-option { display: block; padding: 10px 12px; border: 1px solid #dcdcde; border-radius: 8px; cursor: pointer; }
-        .ajnanda-font-pairing-option:hover, .ajnanda-font-pairing-option:has(input:checked) { border-color: #2563eb; background: #eff6ff; }
-        .ajnanda-font-pairing-option input { margin-right: 8px; }
-        .ajnanda-font-pairing-preview { font-size: 15px; font-weight: 600; }
-        .ajnanda-font-pairing-option .description { display: block; margin: 2px 0 0 22px; font-size: 12px; }
-    ');
+add_action('admin_post_ajnanda_apply_font_pairing', function () {
+    if (!current_user_can('edit_theme_options')) {
+        wp_die(esc_html__('You do not have permission to apply a font pairing.', 'ajnanda'));
+    }
+    $slug = isset($_POST['pairing']) ? sanitize_key(wp_unslash($_POST['pairing'])) : '';
+    check_admin_referer('ajnanda_apply_font_pairing_' . $slug);
+    $applied = ajnanda_apply_font_pairing($slug);
+    $redirect = add_query_arg(
+        $applied ? array('page' => 'ajnanda-font-pairings', 'ajnanda_font_applied' => $slug) : array('page' => 'ajnanda-font-pairings', 'ajnanda_font_error' => '1'),
+        admin_url('admin.php')
+    );
+    wp_safe_redirect($redirect);
+    exit;
+});
+
+/**
+ * Login screen: style.css and header.php's Google Fonts link never load
+ * there, so print the active pairing's vars + font file on login_head
+ * (same gap ajnanda_print_login_brand_css() closes for color).
+ */
+function ajnanda_print_login_font_css() {
+    echo '<link rel="stylesheet" href="' . esc_url(ajnanda_get_active_font_pairing_google_fonts_url()) . '">' . "\n";
+    echo '<style id="ajnanda-login-fonts">' . ajnanda_get_active_font_pairing_css()
+        . 'body.login{font-family:var(--ajn-font-body,system-ui,sans-serif);}'
+        . 'body.login h1 a,body.login .message,body.login .notice{font-family:var(--ajn-font-heading,var(--ajn-font-body,system-ui,sans-serif));}'
+        . '</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- fixed registry values.
 }
-add_action('customize_controls_enqueue_scripts', 'ajnanda_font_pairing_control_assets');
+add_action('login_head', 'ajnanda_print_login_font_css', 20);

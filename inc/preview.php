@@ -611,3 +611,168 @@ add_action('wp_body_open', function () use ($scheme) {
     });
 });
 
+
+/**
+ * Font-pairing preview on the real site, mirroring the color-scheme
+ * preview above but with the link handling the color preview needed a
+ * follow-up fix for: permalink filters only (they run after core's
+ * trailing slash is settled, so the nonce is never corrupted by a
+ * slash appended after it), home_url handled for the site root only,
+ * and the banner exit links marked data-ajnanda-preview-exit so the
+ * client-side rewriter skips them.
+ */
+function ajnanda_get_font_preview_url($slug) {
+    return add_query_arg(
+        array(
+            'ajnanda_font_preview' => $slug,
+            '_wpnonce'             => wp_create_nonce('ajnanda_font_preview_' . $slug),
+        ),
+        home_url('/')
+    );
+}
+
+function ajnanda_font_preview_slug() {
+    if (is_admin() || empty($_GET['ajnanda_font_preview']) || !function_exists('ajnanda_get_font_pairings') || !current_user_can('edit_theme_options')) {
+        return '';
+    }
+    $slug = sanitize_key(wp_unslash($_GET['ajnanda_font_preview']));
+    if (empty($_GET['_wpnonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'])), 'ajnanda_font_preview_' . $slug)) {
+        return '';
+    }
+    $pairings = ajnanda_get_font_pairings();
+    return isset($pairings[$slug]) ? $slug : '';
+}
+
+add_action('after_setup_theme', function () {
+    $slug = ajnanda_font_preview_slug();
+    if (!$slug) {
+        return;
+    }
+    $pairing = ajnanda_get_font_pairings()[$slug];
+    // Single theme_mod drives header.php's Google Fonts link and the
+    // wp_head CSS vars, so filtering it previews fonts everywhere.
+    add_filter('theme_mod_theme_font_pairing', function () use ($slug) {
+        return $slug;
+    });
+
+    // Resolve host/path before registering filters; callbacks must
+    // never call home_url() themselves (recursion via home_url filter).
+    $site_url  = home_url();
+    $site_host = wp_parse_url($site_url, PHP_URL_HOST);
+    $site_path = wp_parse_url($site_url, PHP_URL_PATH);
+    $site_path = $site_path ? '/' . trim($site_path, '/') . '/' : '/';
+    $site_path = '//' === $site_path ? '/' : $site_path;
+
+    $add_font_params = function ($url) use ($slug, $site_host, $site_path) {
+        if (!is_string($url) || '' === $url || false !== strpos($url, 'ajnanda_font_preview=')) {
+            return $url;
+        }
+        $host = wp_parse_url($url, PHP_URL_HOST);
+        if ($host && $site_host && strtolower($host) !== strtolower($site_host)) {
+            return $url;
+        }
+        $url_scheme = wp_parse_url($url, PHP_URL_SCHEME);
+        if (0 === strpos($url, '#') || ($url_scheme && !in_array(strtolower($url_scheme), array('http', 'https'), true))) {
+            return $url;
+        }
+        $query_string = wp_parse_url($url, PHP_URL_QUERY);
+        if ($query_string) {
+            parse_str($query_string, $query_args);
+            if (isset($query_args['_wpnonce']) || isset($query_args['action'])) {
+                return $url;
+            }
+        }
+        $path          = wp_parse_url($url, PHP_URL_PATH);
+        $path          = $path ? '/' . ltrim($path, '/') : '/';
+        $relative_path = $path;
+        if ('/' !== $site_path && 0 === strpos($path, $site_path)) {
+            $relative_path = '/' . substr($path, strlen($site_path));
+        }
+        $segments = array_values(array_filter(explode('/', $relative_path), 'strlen'));
+        $basename = $segments ? end($segments) : '';
+        if ((isset($segments[0]) && 'wp-admin' === $segments[0]) || in_array($basename, array('wp-login.php', 'admin-post.php', 'admin-ajax.php'), true)) {
+            return $url;
+        }
+        return add_query_arg(
+            array(
+                'ajnanda_font_preview' => $slug,
+                '_wpnonce'             => wp_create_nonce('ajnanda_font_preview_' . $slug),
+            ),
+            $url
+        );
+    };
+
+    // Permalink filters run after user_trailingslashit(), unlike
+    // home_url which core calls before appending the slash — adding
+    // the query there produced /about?...&_wpnonce=XXX/ and broke
+    // verification. Root-only home_url keeps logo/home links previewed.
+    foreach (array('page_link', 'post_link', 'post_type_link', 'term_link', 'author_link', 'the_permalink') as $link_filter) {
+        add_filter($link_filter, $add_font_params);
+    }
+    add_filter('home_url', function ($url, $path) use ($add_font_params) {
+        if ('' !== $path && '/' !== $path) {
+            return $url;
+        }
+        return $add_font_params($url);
+    }, 10, 2);
+    add_filter('wp_nav_menu_objects', function ($items) use ($add_font_params) {
+        foreach ($items as $item) {
+            if (!empty($item->url)) {
+                $item->url = $add_font_params($item->url);
+            }
+        }
+        return $items;
+    });
+
+    add_action('wp_footer', function () use ($slug, $site_host, $site_path) {
+        $config = wp_json_encode(array(
+            'slug'     => $slug,
+            'nonce'    => wp_create_nonce('ajnanda_font_preview_' . $slug),
+            'host'     => $site_host,
+            'basePath' => $site_path,
+        ));
+        ?>
+<script>
+(function () {
+var config = <?php echo $config; ?>;
+if (!config || !config.host) { return; }
+document.querySelectorAll('a[href]:not([data-ajnanda-preview-exit])').forEach(function (link) {
+var raw = link.getAttribute('href');
+if (!raw || raw.charAt(0) === '#') { return; }
+var url;
+try { url = new URL(link.href, window.location.href); } catch (e) { return; }
+if ((url.protocol !== 'http:' && url.protocol !== 'https:') || url.hostname.toLowerCase() !== String(config.host).toLowerCase()) { return; }
+if (url.searchParams.has('ajnanda_font_preview') || url.searchParams.has('_wpnonce') || url.searchParams.has('action')) { return; }
+var basePath = config.basePath || '/';
+var relativePath = url.pathname;
+if (basePath !== '/' && relativePath.indexOf(basePath) === 0) {
+relativePath = '/' + relativePath.slice(basePath.length);
+}
+var segments = relativePath.split('/').filter(function (segment) { return segment.length > 0; });
+var basename = segments.length ? segments[segments.length - 1] : '';
+if (segments[0] === 'wp-admin' || basename === 'wp-login.php' || basename === 'admin-post.php' || basename === 'admin-ajax.php') { return; }
+url.searchParams.set('ajnanda_font_preview', config.slug);
+url.searchParams.set('_wpnonce', config.nonce);
+link.href = url.toString();
+});
+})();
+</script>
+        <?php
+    });
+
+    add_action('wp_body_open', function () use ($pairing) {
+        $back_url = admin_url('admin.php?page=ajnanda-font-pairings');
+        $exit_url = remove_query_arg(array('ajnanda_font_preview', '_wpnonce'));
+        ?>
+        <div style="position:sticky;top:0;z-index:99999;background:#111827;color:#fff;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+            <div style="padding:10px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+                <span><?php esc_html_e('AJNanda Preview', 'ajnanda'); ?> - <?php echo esc_html($pairing['label']); ?> <?php esc_html_e('fonts on your real site - nothing here is saved', 'ajnanda'); ?></span>
+                <span style="display:flex;gap:16px;">
+                    <a data-ajnanda-preview-exit href="<?php echo esc_url($exit_url); ?>" style="color:#fff;"><?php esc_html_e('Exit preview', 'ajnanda'); ?></a>
+                    <a data-ajnanda-preview-exit href="<?php echo esc_url($back_url); ?>" style="color:#fff;"><?php esc_html_e('Back to Font Pairings', 'ajnanda'); ?></a>
+                </span>
+            </div>
+        </div>
+        <?php
+    });
+});
