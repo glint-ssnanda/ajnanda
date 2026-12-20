@@ -358,10 +358,15 @@ add_action('admin_post_ajnanda_apply_color_scheme', function () {
  * scheme. White's brand colors are white-on-white, so on login they are
  * printed as ink tones instead (same idea as the Plain/White scoped
  * tokens in style.css); Gold/Plain print their saved brand colors as-is.
+ * Login link/text/surface/border/button colors go through the same
+ * --ajn-* semantic tokens as the frontend: light values on body.login,
+ * dark values under html[data-theme="dark"] (Plain/White near-white
+ * links, other schemes a color-mix() lightened brand link).
  */
 function ajnanda_print_login_brand_css() {
+    $scheme = ajnanda_get_active_color_scheme_slug();
     $colors = ajnanda_get_active_brand_colors();
-    if ('white' === ajnanda_get_active_color_scheme_slug()) {
+    if ('white' === $scheme) {
         $colors = array(
             'primary'      => '#111111',
             'primary_dark' => '#000000',
@@ -371,18 +376,28 @@ function ajnanda_print_login_brand_css() {
     }
     echo '<style id="ajnanda-login-brand">';
     echo ajnanda_format_brand_colors_css($colors); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr() inside.
-    echo 'body.login.wp-core-ui .button-primary{background:var(--primary);border-color:var(--secondary);color:#fff;box-shadow:none;text-shadow:none;}'
-        . 'body.login.wp-core-ui .button-primary:hover,body.login.wp-core-ui .button-primary:focus,body.login.wp-core-ui .button-primary:active{background:var(--primary-dark);border-color:var(--secondary);color:#fff;}'
-        . 'body.login.wp-core-ui .button-secondary{color:var(--primary-dark);border-color:var(--primary-dark);}'
-        . 'body.login.wp-core-ui .button-secondary:hover,body.login.wp-core-ui .button-secondary:focus{color:var(--accent);border-color:var(--accent);}'
-        . 'body.login #nav a,body.login #backtoblog a,body.login .privacy-policy-page-link a{color:var(--primary-dark);}'
-        . 'body.login #nav a:hover,body.login #backtoblog a:hover,body.login .privacy-policy-page-link a:hover,body.login a:focus{color:var(--accent);}'
-        . 'body.login form .input:focus,body.login input[type="checkbox"]:focus{border-color:var(--primary-dark);box-shadow:0 0 0 1px var(--primary-dark);outline:2px solid transparent;}'
-        . 'body.login input[type="checkbox"],body.login input[type="radio"]{accent-color:var(--primary-dark);}'
+    echo 'body.login{--ajn-link:var(--primary);--ajn-link-hover:var(--primary-dark);--ajn-text:#1f2937;--ajn-surface:#ffffff;--ajn-border:#e5e7eb;--ajn-button-bg:var(--primary);--ajn-button-bg-hover:var(--primary-dark);--ajn-button-text:#ffffff;--ajn-button-border:var(--secondary);background:var(--ajn-surface);color:var(--ajn-text);}'
+        . 'body.login form{background:var(--ajn-surface);border-color:var(--ajn-border);color:var(--ajn-text);}'
+        . 'body.login form .input{background:var(--ajn-surface);border-color:var(--ajn-border);color:var(--ajn-text);}'
+        . 'body.login.wp-core-ui .button-primary{background:var(--ajn-button-bg);border-color:var(--ajn-button-border);color:var(--ajn-button-text);box-shadow:none;text-shadow:none;}'
+        . 'body.login.wp-core-ui .button-primary:hover,body.login.wp-core-ui .button-primary:focus,body.login.wp-core-ui .button-primary:active{background:var(--ajn-button-bg-hover);border-color:var(--ajn-button-border);color:var(--ajn-button-text);}'
+        . 'body.login.wp-core-ui .button-secondary{color:var(--ajn-link);border-color:var(--ajn-link);}'
+        . 'body.login.wp-core-ui .button-secondary:hover,body.login.wp-core-ui .button-secondary:focus{color:var(--ajn-link-hover);border-color:var(--ajn-link-hover);}'
+        . 'body.login #nav a,body.login #backtoblog a,body.login .privacy-policy-page-link a{color:var(--ajn-link);}'
+        . 'body.login #nav a:hover,body.login #backtoblog a:hover,body.login .privacy-policy-page-link a:hover,body.login a:focus{color:var(--ajn-link-hover);}'
+        . 'body.login form .input:focus,body.login input[type="checkbox"]:focus{border-color:var(--ajn-link);box-shadow:0 0 0 1px var(--ajn-link);outline:2px solid transparent;}'
+        . 'body.login input[type="checkbox"],body.login input[type="radio"]{accent-color:var(--ajn-link);}'
         . 'body.login .message,body.login .notice{border-left-color:var(--accent);}'
-        . 'body.login .wp-pwd .button{color:var(--primary-dark);}'
-        . 'html[data-theme="dark"] body.login form .input:focus,html[data-theme="dark"] body.login input[type="checkbox"]:focus{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);}'
-        . 'html[data-theme="dark"] body.login.wp-core-ui .button-secondary{color:var(--accent);border-color:var(--accent);}';
+        . 'body.login .wp-pwd .button{color:var(--ajn-link);}'
+        . 'html[data-theme="dark"] body.login{--ajn-link:color-mix(in srgb, var(--primary) 55%, #ffffff);--ajn-link-hover:color-mix(in srgb, var(--primary) 35%, #ffffff);--ajn-text:#e4e7eb;--ajn-surface:#1a1d24;--ajn-border:#2d323b;}'
+        . 'html[data-theme="dark"] body.login form .input:focus,html[data-theme="dark"] body.login input[type="checkbox"]:focus{border-color:var(--ajn-link);box-shadow:0 0 0 1px var(--ajn-link);}'
+        . 'html[data-theme="dark"] body.login.wp-core-ui .button-secondary{color:var(--ajn-link);border-color:var(--ajn-link);}';
+    if ('plain' === $scheme) {
+        echo 'html[data-theme="dark"] body.login{--ajn-link:#fafafa;--ajn-link-hover:#d4d4d4;--ajn-text:#e4e7eb;--ajn-surface:#1a1d24;--ajn-border:#2d323b;--ajn-button-bg:#fafafa;--ajn-button-bg-hover:#d4d4d4;--ajn-button-text:#171717;--ajn-button-border:#fafafa;}';
+    } elseif ('white' === $scheme) {
+        echo 'html[data-theme="dark"] body.login{--ajn-link:#fafafa;--ajn-link-hover:#d4d4d4;--ajn-text:#e4e7eb;--ajn-surface:#1a1d24;--ajn-border:#2d323b;--ajn-button-bg:#171717;--ajn-button-bg-hover:#262626;--ajn-button-text:#fafafa;--ajn-button-border:#fafafa;}';
+    }
     echo '</style>' . "\n";
 }
 add_action('login_head', 'ajnanda_print_login_brand_css', 20);
+    
