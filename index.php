@@ -78,7 +78,7 @@ $blog_index_has_page_content = $posts_page_id && '' !== trim((string) $page_cont
                         <article id="post-<?php the_ID(); ?>" <?php post_class('blog-card animate-on-scroll'); ?>>
                             <?php if (has_post_thumbnail()) : ?>
                                 <a class="blog-card-image" href="<?php the_permalink(); ?>" aria-label="<?php the_title_attribute(); ?>">
-                                    <?php the_post_thumbnail('ajnanda-thumbnail'); ?>
+                                    <?php the_post_thumbnail('ajnanda-thumbnail', array('alt' => the_title_attribute(array('echo' => false)))); ?>
                                 </a>
                             <?php endif; ?>
 
