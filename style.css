@@ -3299,6 +3299,42 @@ body.page-client-portal .page-content-section,
     font-size: 0.95rem;
 }
 
+/* Plain paragraph/list landing content: readable list rhythm and heading
+   spacing so unstyled sections do not run together. Checklist styles and
+   hero/section bands keep their own rules. */
+:is(.entry-content, .builder-canvas-content) .wp-block-list:not(.is-style-ajnanda-checklist):not(.is-style-ajnanda-checklist-inline) {
+    padding-left: 1.35rem;
+    margin-block: 0 1.5rem;
+    line-height: 1.65;
+}
+
+:is(.entry-content, .builder-canvas-content) .wp-block-list:not(.is-style-ajnanda-checklist):not(.is-style-ajnanda-checklist-inline) > li {
+    margin-block: 0.4rem;
+}
+
+:is(.entry-content, .builder-canvas-content) .wp-block-list :is(ul, ol) {
+    margin-block: 0.4rem 0.2rem;
+}
+
+.page-builder-content > :is(h2, h3),
+.page-builder-content > .wp-block-group:not(.alignfull):not(.builder-hero-section) > :is(h2, h3) {
+    margin-block: 2.25rem 0.75rem;
+    line-height: 1.25;
+}
+
+.page-builder-content > :is(h2, h3):first-child {
+    margin-top: 0;
+}
+
+@media (max-width: 768px) {
+    /* Long words in narrow table columns wrap instead of forcing the
+       table wider than the phone. */
+    .entry-content .wp-block-table :is(th, td) {
+        overflow-wrap: anywhere;
+        hyphens: auto;
+    }
+}
+
 .ajnanda-stat-container {
     padding: 2rem;
     border-radius: 1rem;
