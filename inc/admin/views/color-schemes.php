@@ -1,12 +1,13 @@
 <?php
 /**
- * AJNanda admin: Color Schemes screen — visual reference for the presets
+ * AJNanda admin: Color Schemes screen — visual reference for the schemes
  * in ajnanda_get_color_schemes() (inc/color-schemes.php), with a
  * non-destructive live preview link for each (inc/preview.php).
  *
- * This screen doesn't set anything — to actually apply a scheme site-wide,
- * use the "Quick presets" swatches in Appearance → Customize → Colors; to
- * use one on a single page, use the color picker on the Page Library screen.
+ * Preview opens the real homepage recolored per request; Apply writes
+ * the scheme's four brand theme_mods. This is the single place for
+ * scheme colors.
+ *
  *
  * @package AJNanda
  * @var array<string,array> $schemes
@@ -19,6 +20,12 @@ if (!defined('ABSPATH')) {
 }
 ?>
 <div class="wrap ajnanda-admin-wrap">
+    <?php if (!empty($_GET['ajnanda_scheme_applied']) && isset($schemes[sanitize_key(wp_unslash($_GET['ajnanda_scheme_applied']))])) : ?>
+        <div class="notice notice-success is-dismissible"><p><?php echo esc_html(sprintf(__('Applied the %s color scheme. Your site colors have been updated.', 'ajnanda'), $schemes[sanitize_key(wp_unslash($_GET['ajnanda_scheme_applied']))]['label'])); ?></p></div>
+    <?php elseif (!empty($_GET['ajnanda_scheme_error'])) : ?>
+        <div class="notice notice-error is-dismissible"><p><?php esc_html_e('That color scheme could not be applied.', 'ajnanda'); ?></p></div>
+    <?php endif; ?>
+    <p><?php esc_html_e('Preview or apply a color scheme here — this is the single place for scheme colors.', 'ajnanda'); ?></p>
     <?php if (class_exists('AJNanda_Color_Validator')) : ?>
         <section class="ajnanda-admin-card ajnanda-cv" id="ajnanda-cv">
             <h2><?php esc_html_e('Color Scheme Validator', 'ajnanda'); ?></h2>
@@ -67,12 +74,17 @@ if (!defined('ABSPATH')) {
                 </div>
 
                 <div class="ajnanda-admin-actions">
-                    <a
-                        class="button button-primary ajnanda-preview-link"
-                        target="_blank"
-                        rel="noopener"
-                        href="<?php echo esc_url(ajnanda_get_preview_url($preview_page, $slug)); ?>"
-                    ><?php esc_html_e('Preview', 'ajnanda'); ?> ↗</a>
+                    <a class="button button-secondary" href="<?php echo esc_url(ajnanda_get_scheme_preview_url($slug)); ?>" target="_blank" rel="noopener"><?php esc_html_e('Preview', 'ajnanda'); ?></a>
+                <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" style="display:inline;">
+                    <input type="hidden" name="action" value="ajnanda_apply_color_scheme">
+                    <input type="hidden" name="scheme" value="<?php echo esc_attr($slug); ?>">
+                    <?php wp_nonce_field('ajnanda_apply_color_scheme_' . $slug); ?>
+                    <?php if ($slug === $active_slug) : ?>
+                        <button type="submit" class="button button-primary" disabled><?php esc_html_e('Applied', 'ajnanda'); ?></button>
+                    <?php else : ?>
+                        <button type="submit" class="button button-primary"><?php esc_html_e('Apply', 'ajnanda'); ?></button>
+                    <?php endif; ?>
+                </form>
                 </div>
             </div>
         <?php endforeach; ?>

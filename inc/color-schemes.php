@@ -18,11 +18,7 @@
  *     "Choose a pattern" modal still previewed default blue, because those
  *     previews render inside the iframed editor, which the frontend-only
  *     hook never reaches.
- *  2. Adds one-click preset swatches (Blue/Purple/Gold/Dark/Amber) inside
- *     that same native Colors panel — clicking one just fills in the 4
- *     existing color pickers via the Customizer JS API, it does not
- *     introduce a new stored setting of its own.
- *  3. Lets a single page in the Page Library use a different preset than
+ *   2. Lets a single page in the Page Library use a different preset than
  *     the site-wide one, by wrapping that page's content in a matching
  *     .ajnanda-scheme-{slug} class (see style.css) — scoped to one page,
  *     with a warning that it won't match the rest of the site.
@@ -46,7 +42,7 @@ if (!defined('ABSPATH')) {
  */
 function ajnanda_get_color_schemes() {
     return array(
-        'blue' => array(
+        'blue' => array('kit_slug' => 'corporate-blue', 'font_pairing' => 'classic', 'mood' => __('Blue and purple with an amber accent, and classic serif headings over a clean sans body.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('Blue (Default)', 'ajnanda'), 'swatch' => '#2563eb',
             'primary' => '#2563eb', 'primary_dark' => '#1e40af', 'secondary' => '#7c3aed', 'accent' => '#f59e0b',
         ),
@@ -54,15 +50,15 @@ function ajnanda_get_color_schemes() {
             'label' => __('Purple', 'ajnanda'), 'swatch' => '#7c3aed',
             'primary' => '#7c3aed', 'primary_dark' => '#6d28d9', 'secondary' => '#2563eb', 'accent' => '#f59e0b',
         ),
-        'gold' => array(
+        'gold' => array('kit_slug' => 'elegant-gold', 'font_pairing' => 'elegant-serif', 'mood' => __('Gold on near-black ink with a warm brown hover and serif headings.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('Gold', 'ajnanda'), 'swatch' => '#f59e0b',
-            'primary' => '#f59e0b', 'primary_dark' => '#b45309', 'secondary' => '#111827', 'accent' => '#2563eb',
+            'primary' => '#f59e0b', 'primary_dark' => '#b45309', 'secondary' => '#111827', 'accent' => '#92400e',
         ),
-        'dark' => array(
+        'dark' => array('kit_slug' => 'dark-premium', 'font_pairing' => 'elegant-serif', 'mood' => __('Near-black ink with a gold accent and elegant serif headings.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('Dark', 'ajnanda'), 'swatch' => '#111827',
             'primary' => '#111827', 'primary_dark' => '#000000', 'secondary' => '#f59e0b', 'accent' => '#f59e0b',
         ),
-        'amber' => array(
+        'amber' => array('kit_slug' => 'family-warmth', 'font_pairing' => 'elegant-serif', 'mood' => __('Warm amber on deep brown with a blue accent and serif headings.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('Amber', 'ajnanda'), 'swatch' => '#b45309',
             'primary' => '#b45309', 'primary_dark' => '#92400e', 'secondary' => '#111827', 'accent' => '#f59e0b',
         ),
@@ -70,7 +66,7 @@ function ajnanda_get_color_schemes() {
             'label' => __('Teal', 'ajnanda'), 'swatch' => '#0d9488',
             'primary' => '#0d9488', 'primary_dark' => '#0f766e', 'secondary' => '#111827', 'accent' => '#f59e0b',
         ),
-        'emerald' => array(
+        'emerald' => array('kit_slug' => 'kinetic-clinic', 'font_pairing' => 'bold-display', 'mood' => __('Emerald green with an amber accent and heavy display headings.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('Emerald', 'ajnanda'), 'swatch' => '#059669',
             'primary' => '#059669', 'primary_dark' => '#047857', 'secondary' => '#111827', 'accent' => '#f59e0b',
         ),
@@ -86,15 +82,15 @@ function ajnanda_get_color_schemes() {
             'label' => __('Pink', 'ajnanda'), 'swatch' => '#db2777',
             'primary' => '#db2777', 'primary_dark' => '#be185d', 'secondary' => '#111827', 'accent' => '#f59e0b',
         ),
-        'orange' => array(
+        'orange' => array('kit_slug' => 'bold-startup', 'font_pairing' => 'bold-display', 'mood' => __('Bright orange with a blue accent and heavy display headings.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('Orange', 'ajnanda'), 'swatch' => '#ea580c',
             'primary' => '#ea580c', 'primary_dark' => '#c2410c', 'secondary' => '#111827', 'accent' => '#2563eb',
         ),
-        'indigo' => array(
+        'indigo' => array('kit_slug' => 'modern-tech', 'font_pairing' => 'modern-sans', 'mood' => __('Indigo with a gold accent and a modern all-sans pairing.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('Indigo', 'ajnanda'), 'swatch' => '#4f46e5',
             'primary' => '#4f46e5', 'primary_dark' => '#4338ca', 'secondary' => '#7c3aed', 'accent' => '#f59e0b',
         ),
-        'sky' => array(
+        'sky' => array('kit_slug' => 'developer-portfolio', 'font_pairing' => 'developer-mono', 'mood' => __('Deep blue with an amber accent and a mono, code-editor feel.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('Sky', 'ajnanda'), 'swatch' => '#0284c7',
             'primary' => '#0284c7', 'primary_dark' => '#0369a1', 'secondary' => '#111827', 'accent' => '#f59e0b',
         ),
@@ -102,11 +98,11 @@ function ajnanda_get_color_schemes() {
             'label' => __('Cyan', 'ajnanda'), 'swatch' => '#0891b2',
             'primary' => '#0891b2', 'primary_dark' => '#0e7490', 'secondary' => '#111827', 'accent' => '#f59e0b',
         ),
-        'violet' => array(
+        'violet' => array('kit_slug' => 'deep-space', 'font_pairing' => 'elegant-serif', 'mood' => __('Violet on deep space-blue with an amber accent and serif headings, on a dark surface.', 'ajnanda'), 'dark_surface' => true,
             'label' => __('Violet', 'ajnanda'), 'swatch' => '#6d28d9',
             'primary' => '#6d28d9', 'primary_dark' => '#5b21b6', 'secondary' => '#2563eb', 'accent' => '#f59e0b',
         ),
-        'fuchsia' => array(
+        'fuchsia' => array('kit_slug' => 'lab-fluoro', 'font_pairing' => 'modern-sans', 'mood' => __('Fuchsia and lime on deep magenta with a modern all-sans pairing, on a dark surface.', 'ajnanda'), 'dark_surface' => true,
             'label' => __('Fuchsia', 'ajnanda'), 'swatch' => '#c026d3',
             'primary' => '#c026d3', 'primary_dark' => '#a21caf', 'secondary' => '#111827', 'accent' => '#f59e0b',
         ),
@@ -114,7 +110,7 @@ function ajnanda_get_color_schemes() {
             'label' => __('Lime', 'ajnanda'), 'swatch' => '#65a30d',
             'primary' => '#65a30d', 'primary_dark' => '#4d7c0f', 'secondary' => '#111827', 'accent' => '#f59e0b',
         ),
-        'slate' => array(
+        'slate' => array('kit_slug' => 'minimal-slate', 'font_pairing' => 'modern-sans', 'mood' => __('Slate with an amber accent and a minimal all-sans pairing.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('Slate', 'ajnanda'), 'swatch' => '#334155',
             'primary' => '#334155', 'primary_dark' => '#1e293b', 'secondary' => '#64748b', 'accent' => '#f59e0b',
         ),
@@ -126,27 +122,27 @@ function ajnanda_get_color_schemes() {
             'label' => __('Crimson', 'ajnanda'), 'swatch' => '#991b1b',
             'primary' => '#991b1b', 'primary_dark' => '#7f1d1d', 'secondary' => '#111827', 'accent' => '#f59e0b',
         ),
-        'neon-funk' => array(
+        'neon-funk' => array('kit_slug' => 'neon-night', 'font_pairing' => 'bold-display', 'mood' => __('Hot pink on near-black with a mint accent and heavy display headings.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('Neon Funk', 'ajnanda'), 'swatch' => '#d946ef',
             'primary' => '#d946ef', 'primary_dark' => '#a21caf', 'secondary' => '#22d3ee', 'accent' => '#facc15',
         ),
-        'bubblegum' => array(
+        'bubblegum' => array('kit_slug' => 'bubblegum-pop', 'font_pairing' => 'playful-rounded', 'mood' => __('Pink on deep rose with a mint accent and rounded, friendly type.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('Bubblegum', 'ajnanda'), 'swatch' => '#f472b6',
             'primary' => '#f472b6', 'primary_dark' => '#db2777', 'secondary' => '#a78bfa', 'accent' => '#fbbf24',
         ),
-        'nursery' => array(
+        'nursery' => array('kit_slug' => 'little-one', 'font_pairing' => 'playful-rounded', 'mood' => __('Soft pastel pink and blue with a gold accent and rounded, friendly type.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('Nursery', 'ajnanda'), 'swatch' => '#a5b4fc',
             'primary' => '#a5b4fc', 'primary_dark' => '#818cf8', 'secondary' => '#86efac', 'accent' => '#fde047',
         ),
-        'aubergine' => array(
+        'aubergine' => array('kit_slug' => 'ubuntu-terminal', 'font_pairing' => 'developer-mono', 'mood' => __('Ubuntu aubergine with orange highlights and mono type, on a dark surface.', 'ajnanda'), 'dark_surface' => true,
             'label' => __('Aubergine', 'ajnanda'), 'swatch' => '#e9541d',
             'primary' => '#e9541d', 'primary_dark' => '#c2410c', 'secondary' => '#3b0764', 'accent' => '#f59e0b',
         ),
-        'plain' => array(
+        'plain' => array('kit_slug' => 'plain', 'font_pairing' => 'classic', 'mood' => __('Plain black on white, no color at all.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('Plain (Monochrome)', 'ajnanda'), 'swatch' => '#171717',
             'primary' => '#171717', 'primary_dark' => '#000000', 'secondary' => '#404040', 'accent' => '#737373',
         ),
-        'white' => array(
+        'white' => array('kit_slug' => 'white', 'font_pairing' => 'classic', 'mood' => __('White on white, barely-there and minimal.', 'ajnanda'), 'dark_surface' => false,
             'label' => __('White', 'ajnanda'), 'swatch' => '#ffffff',
             'primary' => '#ffffff', 'primary_dark' => '#f3f4f6', 'secondary' => '#ffffff', 'accent' => '#737373',
         ),
@@ -319,88 +315,74 @@ function ajnanda_add_color_scheme_to_iframed_editor($settings) {
 }
 add_filter('block_editor_settings_all', 'ajnanda_add_color_scheme_to_iframed_editor');
 
-/* -----------------------------------------------------------------------
- * One-click preset swatches inside the native Colors panel — set the 4
- * real, already-registered color settings via the Customizer JS API.
- * Introduces no new stored setting.
- * ------------------------------------------------------------------- */
-
-function ajnanda_register_color_preset_control($wp_customize) {
-    // WP_Customize_Control only exists on customize.php requests. This hook
-    // only ever fires there too, but the class must still be declared
-    // inside it (not at file scope, which loads on every request including
-    // WP-CLI/frontend/REST) — same pattern the theme's own Customizer code
-    // already uses for its other custom control subclasses.
-    if (!class_exists('WP_Customize_Control')) {
-        return;
+/**
+ * Apply a color scheme: write its four brand colors to theme_mods.
+ * Used by the Apply button on the Color Schemes admin page, the single place for scheme colors.
+ *
+ */
+function ajnanda_apply_color_scheme($slug) {
+    $schemes = ajnanda_get_color_schemes();
+    if (!isset($schemes[$slug])) {
+        return false;
     }
+    $scheme = $schemes[$slug];
+    set_theme_mod('theme_primary_color', $scheme['primary']);
+    set_theme_mod('theme_primary_dark_color', $scheme['primary_dark']);
+    set_theme_mod('theme_secondary_color', $scheme['secondary']);
+    set_theme_mod('theme_accent_color', $scheme['accent']);
+    return true;
+}
 
-    if (!class_exists('AJNanda_Color_Preset_Control')) {
-        class AJNanda_Color_Preset_Control extends WP_Customize_Control {
-            public $type = 'ajnanda_color_presets';
-
-            public function render_content() {
-                ?>
-                <span class="customize-control-title"><?php esc_html_e('Quick presets', 'ajnanda'); ?></span>
-                <p class="description"><?php esc_html_e('Fills in the 4 color pickers below. You can still fine-tune or pick any custom color afterward.', 'ajnanda'); ?></p>
-                <div class="ajnanda-preset-swatches">
-                    <?php foreach (ajnanda_get_color_schemes() as $slug => $scheme) : ?>
-                        <button
-                            type="button"
-                            class="ajnanda-preset-swatch"
-                            style="background:<?php echo esc_attr($scheme['swatch']); ?>"
-                            data-primary="<?php echo esc_attr($scheme['primary']); ?>"
-                            data-primary-dark="<?php echo esc_attr($scheme['primary_dark']); ?>"
-                            data-secondary="<?php echo esc_attr($scheme['secondary']); ?>"
-                            data-accent="<?php echo esc_attr($scheme['accent']); ?>"
-                            title="<?php echo esc_attr($scheme['label']); ?>"
-                        ><span class="screen-reader-text"><?php echo esc_html($scheme['label']); ?></span></button>
-                    <?php endforeach; ?>
-                </div>
-                <?php
-            }
-        }
+add_action('admin_post_ajnanda_apply_color_scheme', function () {
+    if (!current_user_can('edit_theme_options')) {
+        wp_die(esc_html__('You do not have permission to apply a color scheme.', 'ajnanda'));
     }
+    $slug = isset($_POST['scheme']) ? sanitize_key(wp_unslash($_POST['scheme'])) : '';
+    check_admin_referer('ajnanda_apply_color_scheme_' . $slug);
+    $applied = ajnanda_apply_color_scheme($slug);
+    $redirect = add_query_arg(
+        $applied ? array('page' => 'ajnanda-color-schemes', 'ajnanda_scheme_applied' => $slug) : array('page' => 'ajnanda-color-schemes', 'ajnanda_scheme_error' => '1'),
+        admin_url('admin.php')
+    );
+    wp_safe_redirect($redirect);
+    exit;
+});
 
-    $wp_customize->add_setting('ajnanda_color_presets_noop', array(
-        'sanitize_callback' => '__return_empty_string',
-    ));
 
-    $wp_customize->add_control(new AJNanda_Color_Preset_Control(
-        $wp_customize,
-        'ajnanda_color_presets_noop',
-        array(
-            'section'  => 'colors',
-            'priority' => 0, // above the 4 real color pickers.
-        )
-    ));
+
+/**
+ * Print the brand vars on login_head and point WordPress's own login
+ * controls at them. ajnanda_customizer_css() only hooks wp_head, so the
+ * login screen never saw --primary/--primary-dark/--secondary/--accent
+ * and kept WordPress's default blue button/links/focus rings under every
+ * scheme. White's brand colors are white-on-white, so on login they are
+ * printed as ink tones instead (same idea as the Plain/White scoped
+ * tokens in style.css); Gold/Plain print their saved brand colors as-is.
+ */
+function ajnanda_print_login_brand_css() {
+    $colors = ajnanda_get_active_brand_colors();
+    if ('white' === ajnanda_get_active_color_scheme_slug()) {
+        $colors = array(
+            'primary'      => '#111111',
+            'primary_dark' => '#000000',
+            'secondary'    => '#404040',
+            'accent'       => $colors['accent'],
+        );
+    }
+    echo '<style id="ajnanda-login-brand">';
+    echo ajnanda_format_brand_colors_css($colors); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr() inside.
+    echo 'body.login.wp-core-ui .button-primary{background:var(--primary);border-color:var(--secondary);color:#fff;box-shadow:none;text-shadow:none;}'
+        . 'body.login.wp-core-ui .button-primary:hover,body.login.wp-core-ui .button-primary:focus,body.login.wp-core-ui .button-primary:active{background:var(--primary-dark);border-color:var(--secondary);color:#fff;}'
+        . 'body.login.wp-core-ui .button-secondary{color:var(--primary-dark);border-color:var(--primary-dark);}'
+        . 'body.login.wp-core-ui .button-secondary:hover,body.login.wp-core-ui .button-secondary:focus{color:var(--accent);border-color:var(--accent);}'
+        . 'body.login #nav a,body.login #backtoblog a,body.login .privacy-policy-page-link a{color:var(--primary-dark);}'
+        . 'body.login #nav a:hover,body.login #backtoblog a:hover,body.login .privacy-policy-page-link a:hover,body.login a:focus{color:var(--accent);}'
+        . 'body.login form .input:focus,body.login input[type="checkbox"]:focus{border-color:var(--primary-dark);box-shadow:0 0 0 1px var(--primary-dark);outline:2px solid transparent;}'
+        . 'body.login input[type="checkbox"],body.login input[type="radio"]{accent-color:var(--primary-dark);}'
+        . 'body.login .message,body.login .notice{border-left-color:var(--accent);}'
+        . 'body.login .wp-pwd .button{color:var(--primary-dark);}'
+        . 'html[data-theme="dark"] body.login form .input:focus,html[data-theme="dark"] body.login input[type="checkbox"]:focus{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);}'
+        . 'html[data-theme="dark"] body.login.wp-core-ui .button-secondary{color:var(--accent);border-color:var(--accent);}';
+    echo '</style>' . "\n";
 }
-add_action('customize_register', 'ajnanda_register_color_preset_control');
-
-function ajnanda_color_preset_control_assets() {
-    wp_add_inline_style('customize-controls', '
-        .ajnanda-preset-swatches { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
-        .ajnanda-preset-swatch { width: 32px; height: 32px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #dcdcde; cursor: pointer; padding: 0; }
-        .ajnanda-preset-swatch:hover, .ajnanda-preset-swatch:focus { box-shadow: 0 0 0 2px #2563eb; outline: none; }
-    ');
-
-    $handle = 'ajnanda-color-preset-controls';
-    wp_register_script($handle, false, array('customize-controls', 'jquery'), false, true);
-    wp_enqueue_script($handle);
-    wp_add_inline_script($handle, "
-        (function ($) {
-            $(document).on('click', '.ajnanda-preset-swatch', function () {
-                var btn = this;
-                ['primary', 'primary-dark', 'secondary', 'accent'].forEach(function (role) {
-                    var settingId = 'theme_' + (role === 'primary-dark' ? 'primary_dark' : role) + '_color';
-                    var value = btn.getAttribute('data-' + role);
-                    var setting = wp.customize(settingId);
-                    if (setting && value) {
-                        setting.set(value);
-                    }
-                });
-            });
-        })(jQuery);
-    ");
-}
-add_action('customize_controls_enqueue_scripts', 'ajnanda_color_preset_control_assets');
+add_action('login_head', 'ajnanda_print_login_brand_css', 20);

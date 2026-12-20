@@ -89,7 +89,7 @@ Text Domain: ajnanda
     --ast-global-color-1: var(--primary-dark);
     --ast-global-color-2: var(--secondary);
     --ast-global-color-3: #111827;
-    --ast-global-color-4: #eef6ff;
+    --ast-global-color-4: var(--ajn-primary-soft);
     --ast-global-color-5: #ffffff;
     --ast-global-color-6: #f7fafc;
     --ast-global-color-7: var(--accent);
@@ -138,7 +138,7 @@ Text Domain: ajnanda
     --primary: #f59e0b;
     --primary-dark: #b45309;
     --secondary: #111827;
-    --accent: #2563eb;
+    --accent: #92400e;
 }
 
 .ajnanda-scheme-dark {
@@ -501,6 +501,7 @@ body.ajnanda-scheme-white, .wp-block-group.ajnanda-scheme-white {
     --ast-global-color-0: var(--primary);
     --ast-global-color-1: var(--primary-dark);
     --ast-global-color-2: var(--secondary);
+    --ast-global-color-4: var(--ajn-primary-soft);
     --ast-global-color-7: var(--accent);
     --wp--preset--color--primary-blue: var(--primary);
     --wp--preset--color--deep-blue: var(--primary-dark);
@@ -2325,9 +2326,9 @@ body.admin-bar .site-header {
     padding: 9rem 1.5rem 5rem;
     text-align: center;
     background:
-        radial-gradient(circle at 18% 20%, rgba(251, 191, 36, 0.10), transparent 28%),
-        radial-gradient(circle at 82% 18%, rgba(96, 165, 250, 0.28), transparent 30%),
-        linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        radial-gradient(circle at 18% 20%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 28%),
+        radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--primary) 28%, transparent), transparent 30%),
+        var(--ajn-hero-background);
 }
 
 .page-hero::before {
@@ -2375,8 +2376,8 @@ body.admin-bar .site-header {
 .page-content-section {
     padding: 3rem 1.5rem 5rem;
     background:
-        linear-gradient(180deg, #f8fbff 0%, #ffffff 45%),
-        var(--gray-50);
+        linear-gradient(180deg, var(--ajn-primary-soft) 0%, var(--ajn-background) 45%),
+        var(--ajn-surface);
 }
 
 /* The AJCore client portal manages its own vertical rhythm and reads as an app
@@ -2555,9 +2556,9 @@ body.page-client-portal .page-content-section,
     align-items: center;
     padding: 1rem 1.5rem;
     background:
-        radial-gradient(circle at 16% 18%, rgba(251, 191, 36, 0.32), transparent 28%),
-        radial-gradient(circle at 84% 78%, rgba(96, 165, 250, 0.22), transparent 30%),
-        linear-gradient(135deg, var(--primary), var(--secondary));
+        radial-gradient(circle at 16% 18%, color-mix(in srgb, var(--accent) 32%, transparent), transparent 28%),
+        radial-gradient(circle at 84% 78%, color-mix(in srgb, var(--primary) 22%, transparent), transparent 30%),
+        var(--ajn-hero-background);
     color: white;
     text-align: center;
 }
@@ -3429,7 +3430,7 @@ body.page-client-portal .page-content-section,
     align-items: center;
     justify-content: center;
     border-radius: 999px;
-    background: #eef6ff;
+    background: var(--ajn-primary-soft);
 }
 
 .page-content-panel .uagb-ifb-icon-wrap svg,
@@ -4119,9 +4120,12 @@ body.page-client-portal .page-content-section,
 }
 
 .home-features-section,
-.home-reviews-section,
 .home-knowledge-section {
-    background: var(--gray-50);
+    background: var(--ajn-primary-soft);
+}
+
+.home-reviews-section {
+    background: var(--ajn-surface);
 }
 
 .home-card-grid {
@@ -4156,8 +4160,8 @@ body.page-client-portal .page-content-section,
 
 .home-stats-section {
     padding: 5rem 1.5rem;
-    background: linear-gradient(135deg, var(--gray-900), var(--gray-800));
-    color: white;
+    background: var(--ajn-hero-background);
+    color: var(--ajn-hero-text-color);
 }
 
 .home-stats-section .wp-block-column {
@@ -4172,9 +4176,9 @@ body.page-client-portal .page-content-section,
 
 .home-stats-section h3 {
     margin-bottom: 0.5rem;
-    background: linear-gradient(135deg, var(--ajn-gradient-text-from), var(--ajn-gradient-text-to));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    background: none;
+    color: var(--ajn-accent-soft);
+    -webkit-text-fill-color: currentColor;
     /* 17cqw keeps the longest stat word ("Secure", ~3.55x its font-size wide in this bold
        typeface) at roughly 60% of the column's width -- comfortable headroom against the
        ~2.25rem/3.5rem-viewport-wide behavior. The old clamp(3rem,5vw,5rem) computed to 72px at
@@ -4185,7 +4189,7 @@ body.page-client-portal .page-content-section,
 }
 
 .home-stats-section p {
-    color: #d1d5db;
+    color: color-mix(in srgb, var(--ajn-hero-text-color) 82%, transparent);
     font-weight: 600;
     letter-spacing: 0.05em;
     text-transform: uppercase;
@@ -4942,9 +4946,9 @@ body .site-main .page-hero.blog-hero {
     padding-bottom: var(--ajn-padding-bottom-desktop, var(--ajn-hero-padding-bottom-desktop, 1rem)) !important;
     padding-left: var(--ajn-padding-left-desktop, 1.5rem) !important;
     background:
-        radial-gradient(circle at 16% 18%, rgba(251, 191, 36, 0.32), transparent 28%),
-        radial-gradient(circle at 84% 78%, rgba(96, 165, 250, 0.22), transparent 30%),
-        linear-gradient(135deg, var(--ajn-hero-bg-1, var(--primary)), var(--ajn-hero-bg-2, var(--secondary))) !important;
+        radial-gradient(circle at 16% 18%, color-mix(in srgb, var(--accent) 32%, transparent), transparent 28%),
+        radial-gradient(circle at 84% 78%, color-mix(in srgb, var(--primary) 22%, transparent), transparent 30%),
+        var(--ajn-hero-background) !important;
     color: #fff !important;
 }
 
