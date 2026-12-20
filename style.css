@@ -3659,28 +3659,31 @@ body.page-client-portal .page-content-section,
 }
 
 /* Native editable About page sections */
-.page-content-panel .about-intro-section {
+:is(.page-content-panel, .builder-canvas-content) .about-intro-section {
     padding: 4rem 2rem 7rem;
     background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 4%, var(--white)) 0%, var(--white) 100%);
     text-align: center;
     border-radius: 1.25rem;
 }
 
-.page-content-panel .about-intro-section h1 {
+:is(.page-content-panel, .builder-canvas-content) .about-intro-section h1 {
     font-size: clamp(2rem, 5vw, 3.5rem);
     max-width: 900px;
     margin: 0 auto 1.25rem;
 }
 
-.page-content-panel .about-intro-section p {
+:is(.page-content-panel, .builder-canvas-content) .about-intro-section p {
     max-width: 850px;
     margin: 0 auto;
+    /* Long intro copy reads left-aligned, matching the body below it;
+       only the section heading stays centred. */
+    text-align: left;
     color: var(--gray-600);
     font-size: 1.125rem;
     line-height: 1.8;
 }
 
-.page-content-panel .about-stats-row {
+:is(.page-content-panel, .builder-canvas-content) .about-stats-row {
     max-width: 900px;
     margin: -4rem auto 4rem;
     padding: 2rem;
@@ -3689,33 +3692,33 @@ body.page-client-portal .page-content-section,
     box-shadow: 0 18px 45px rgba(15,23,42,0.08);
 }
 
-.page-content-panel .about-stats-row h3 {
+:is(.page-content-panel, .builder-canvas-content) .about-stats-row h3 {
     color: var(--primary);
-    font-size: clamp(2rem, 5vw, 3rem);
+    font-size: clamp(1.375rem, 4vw, 1.75rem);
     margin-bottom: 0.5rem;
 }
 
-.page-content-panel .about-stats-row p {
+:is(.page-content-panel, .builder-canvas-content) .about-stats-row p {
     color: var(--gray-600);
     margin: 0;
 }
 
-.page-content-panel .about-values-section {
+:is(.page-content-panel, .builder-canvas-content) .about-values-section {
     padding: 4rem 2rem;
     background: radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--primary) 8%, var(--white)) 0%, var(--white) 60%);
     border-radius: 1.25rem;
 }
 
-.page-content-panel .about-values-section > .wp-block-columns {
+:is(.page-content-panel, .builder-canvas-content) .about-values-section > .wp-block-columns {
     gap: 3rem;
 }
 
-.page-content-panel .about-values-section p {
+:is(.page-content-panel, .builder-canvas-content) .about-values-section p {
     color: var(--gray-600);
     line-height: 1.7;
 }
 
-.page-content-panel .about-value-card {
+:is(.page-content-panel, .builder-canvas-content) .about-value-card {
     margin-bottom: 1.25rem;
     padding: 1.5rem;
     background: var(--white);
@@ -3724,36 +3727,63 @@ body.page-client-portal .page-content-section,
     box-shadow: 0 12px 30px rgba(15,23,42,0.08);
 }
 
-.page-content-panel .about-value-card h3 {
+:is(.page-content-panel, .builder-canvas-content) .about-value-card h3 {
     margin-bottom: 0.5rem;
 }
 
-.page-content-panel .about-value-card p {
+:is(.page-content-panel, .builder-canvas-content) .about-value-card p {
     margin: 0;
 }
 
-.page-content-panel .about-quote-section {
+/* "What we provide" style sections: plain heading + list content gets the
+   same readable rhythm as the card sections above it. */
+:is(.page-content-panel, .builder-canvas-content) .about-services-section h3 {
+    margin: 1.75rem 0 0.75rem;
+}
+
+:is(.page-content-panel, .builder-canvas-content) .about-services-section :is(ul, ol) {
+    padding-left: 1.35rem;
+    margin-block: 0 1.5rem;
+    line-height: 1.65;
+}
+
+:is(.page-content-panel, .builder-canvas-content) .about-services-section li {
+    margin-block: 0.4rem;
+}
+
+@media (max-width: 768px) {
+    :is(.page-content-panel, .builder-canvas-content) .about-intro-section {
+        padding-top: 2.5rem;
+        padding-bottom: 5rem;
+    }
+
+    :is(.page-content-panel, .builder-canvas-content) .about-values-section > .wp-block-columns {
+        gap: 1.5rem;
+    }
+}
+
+:is(.page-content-panel, .builder-canvas-content) .about-quote-section {
     padding: 4rem 2rem;
     background: linear-gradient(135deg, var(--gray-900), var(--secondary));
     color: white;
     border-radius: 1.25rem;
 }
 
-.page-content-panel .about-quote-section blockquote {
+:is(.page-content-panel, .builder-canvas-content) .about-quote-section blockquote {
     max-width: 980px;
     margin: 0 auto;
     border-left: 4px solid var(--accent);
     padding-left: 1.5rem;
 }
 
-.page-content-panel .about-quote-section p {
+:is(.page-content-panel, .builder-canvas-content) .about-quote-section p {
     color: white;
     font-size: clamp(1.35rem, 3vw, 2rem);
     font-weight: 700;
     line-height: 1.4;
 }
 
-.page-content-panel .about-quote-section cite {
+:is(.page-content-panel, .builder-canvas-content) .about-quote-section cite {
     display: block;
     margin-top: 1rem;
     color: rgba(255,255,255,0.86);
@@ -4705,13 +4735,13 @@ body.page-client-portal .page-content-section,
     .page-content-panel .uagb-infobox-icon-left {
         flex-direction: column;
     }
-    .page-content-panel .about-intro-section,
-    .page-content-panel .about-values-section,
-    .page-content-panel .about-quote-section {
+    :is(.page-content-panel, .builder-canvas-content) .about-intro-section,
+    :is(.page-content-panel, .builder-canvas-content) .about-values-section,
+    :is(.page-content-panel, .builder-canvas-content) .about-quote-section {
         padding-left: 1rem;
         padding-right: 1rem;
     }
-    .page-content-panel .about-stats-row {
+    :is(.page-content-panel, .builder-canvas-content) .about-stats-row {
         margin-top: -3rem;
         padding: 1.25rem;
     }
