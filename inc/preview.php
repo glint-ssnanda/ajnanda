@@ -404,7 +404,7 @@ function ajnanda_handle_preview_request() {
                     <?php endif; ?>
                     — <?php esc_html_e('nothing here is saved', 'ajnanda'); ?>
                 </span>
-                <a href="<?php echo esc_url($back_url); ?>" style="color:#fff;">← <?php esc_html_e('Back to AJNanda', 'ajnanda'); ?></a>
+                <a data-ajnanda-preview-exit href="<?php echo esc_url($back_url); ?>" style="color:#fff;">← <?php esc_html_e('Back to AJNanda', 'ajnanda'); ?></a>
             </div>
             <?php if (!empty($starter_nav)) : ?>
                 <div style="padding:6px 20px 10px;display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid rgba(255,255,255,0.15);">
@@ -552,7 +552,7 @@ $config = wp_json_encode(array(
 (function () {
 var config = <?php echo $config; ?>;
 if (!config || !config.host) { return; }
-document.querySelectorAll('a[href]').forEach(function (link) {
+document.querySelectorAll('a[href]:not([data-ajnanda-preview-exit])').forEach(function (link) {
 var raw = link.getAttribute('href');
 if (!raw || raw.charAt(0) === '#') { return; }
 var url;
@@ -583,8 +583,8 @@ add_action('wp_body_open', function () use ($scheme) {
             <div style="padding:10px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
                 <span><?php esc_html_e('AJNanda Preview', 'ajnanda'); ?> - <?php echo esc_html($scheme['label']); ?> <?php esc_html_e('color scheme on your real site - nothing here is saved', 'ajnanda'); ?></span>
                 <span style="display:flex;gap:16px;">
-                    <a href="<?php echo esc_url($exit_url); ?>" style="color:#fff;"><?php esc_html_e('Exit preview', 'ajnanda'); ?></a>
-                    <a href="<?php echo esc_url($back_url); ?>" style="color:#fff;"><?php esc_html_e('Back to Color Schemes', 'ajnanda'); ?></a>
+                    <a data-ajnanda-preview-exit href="<?php echo esc_url($exit_url); ?>" style="color:#fff;"><?php esc_html_e('Exit preview', 'ajnanda'); ?></a>
+                    <a data-ajnanda-preview-exit href="<?php echo esc_url($back_url); ?>" style="color:#fff;"><?php esc_html_e('Back to Color Schemes', 'ajnanda'); ?></a>
                 </span>
             </div>
         </div>
