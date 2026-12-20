@@ -64,11 +64,11 @@ function ajnanda_get_color_schemes() {
         ),
         'teal' => array(
             'label' => __('Teal', 'ajnanda'), 'swatch' => '#0d9488',
-            'primary' => '#0d9488', 'primary_dark' => '#0f766e', 'secondary' => '#111827', 'accent' => '#f59e0b',
+            'primary' => '#0d9488', 'primary_dark' => '#0f766e', 'secondary' => '#134e4a', 'accent' => '#f59e0b',
         ),
         'emerald' => array('kit_slug' => 'kinetic-clinic', 'font_pairing' => 'bold-display', 'mood' => __('Emerald green with an amber accent and heavy display headings.', 'ajnanda'), 'dark_surface' => false,
-            'label' => __('Emerald', 'ajnanda'), 'swatch' => '#059669',
-            'primary' => '#059669', 'primary_dark' => '#047857', 'secondary' => '#111827', 'accent' => '#f59e0b',
+            'label' => __('Emerald', 'ajnanda'), 'swatch' => '#15803d',
+            'primary' => '#15803d', 'primary_dark' => '#166534', 'secondary' => '#14532d', 'accent' => '#f59e0b',
         ),
         'red' => array(
             'label' => __('Red', 'ajnanda'), 'swatch' => '#dc2626',
