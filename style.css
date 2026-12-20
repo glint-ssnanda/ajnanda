@@ -2542,6 +2542,63 @@ body.page-client-portal .page-content-section,
     margin-right: auto;
 }
 
+/* Mobile/tablet gutter for Builder Canvas content. The max-width rules above
+   centre blocks on desktop, but once the viewport is narrower than the
+   content size the block is exactly viewport-wide, so text sat flush
+   against both screen edges (About / Services / Guide Me on phones).
+   Cap the width at viewport-minus-gutter instead. Same for children of
+   full-width constrained groups that are not theme sections: core centres
+   them at contentSize with no side padding, and only .builder-section /
+   .builder-hero-section supply their own padding, so a hand-built
+   alignfull group (e.g. an "about-intro-section") ran edge to edge.
+   Desktop widths are untouched: above 1024px none of this applies. */
+@media (max-width: 1024px) {
+    :where(.builder-canvas-content > :not(.alignwide):not(.alignfull)) {
+        max-width: min(var(--wp--style--global--content-size, 950px), calc(100% - 3rem));
+    }
+
+    :where(.builder-canvas-content > .alignwide) {
+        max-width: min(var(--wp--style--global--wide-size, 1280px), calc(100% - 3rem));
+    }
+
+    .builder-canvas-content .wp-block-group.alignfull.is-layout-constrained:not(.builder-section):not(.builder-hero-section) > :where(:not(.alignleft):not(.alignright):not(.alignfull)),
+    .builder-canvas-content .wp-block-group.alignwide.is-layout-constrained:not(.builder-section):not(.builder-hero-section) > :where(:not(.alignleft):not(.alignright):not(.alignfull)) {
+        max-width: min(var(--wp--style--global--content-size, 950px), calc(100% - 3rem));
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Vertical rhythm between stacked canvas blocks: the canvas zeroes
+       sibling margins (sections supply their own padding), which left
+       plain blocks after a hero/section touching it on phones. Only
+       non-full-width blocks get the gap, so full-bleed section bands
+       still stack flush. */
+    .builder-canvas-content > * + :where(:not(.alignfull)) {
+        margin-block-start: 2rem;
+    }
+
+    /* Hand-built full-width sections without theme section padding get
+       breathing room above/below their content on phones. */
+    .builder-canvas-content .wp-block-group.alignfull.is-layout-constrained:not(.builder-section):not(.builder-hero-section) {
+        padding-block: 2rem;
+    }
+
+    /* Hero benefit chips: long labels were nowrap and wider than the
+       phone viewport, clipping both ends. Let them wrap. Extra class:
+       the base .home-hero-benefits rules sit later in this file, so
+       equal specificity would lose to them. */
+    .home-hero-section .home-hero-benefits {
+        max-width: 100%;
+    }
+
+    .home-hero-section .home-hero-benefits li {
+        white-space: normal;
+        max-width: 100%;
+        text-align: center;
+    }
+}
 :where(.builder-hero-section) {
     position: relative;
     overflow: hidden;
