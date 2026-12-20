@@ -128,7 +128,7 @@ function ajnanda_blocks_render_posts($attrs) {
             <article class="aj-post-card">
                 <?php if (!empty($attrs['showImage']) && has_post_thumbnail()) : ?>
                     <a class="aj-post-card__image" href="<?php the_permalink(); ?>">
-                        <?php the_post_thumbnail('medium_large'); ?>
+                        <?php the_post_thumbnail('medium_large', array('alt' => the_title_attribute(array('echo' => false)))); ?>
                     </a>
                 <?php endif; ?>
                 <div class="aj-post-card__body">
@@ -176,7 +176,7 @@ function ajnanda_blocks_render_posts_variant($attrs, $variant = 'grid') {
             <?php endif; ?>
             <?php if (!empty($attrs['showImage']) && has_post_thumbnail()) : ?>
                 <a class="aj-post-card__image" href="<?php the_permalink(); ?>">
-                    <?php the_post_thumbnail('medium_large'); ?>
+                    <?php the_post_thumbnail('medium_large', array('alt' => the_title_attribute(array('echo' => false)))); ?>
                 </a>
             <?php endif; ?>
             <div class="aj-post-card__body">
