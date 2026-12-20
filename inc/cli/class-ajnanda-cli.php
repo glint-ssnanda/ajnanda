@@ -429,7 +429,7 @@ class AJNanda_CLI_SiteKit_Command {
 
     /**
      * Apply a site kit: sets the 4 color settings and the font pairing
-     * together. Equivalent to clicking its "Quick Kits" swatch in the
+     * together. Equivalent to clicking Apply on the Site Kits admin page (the
      * Customizer.
      *
      * ## OPTIONS

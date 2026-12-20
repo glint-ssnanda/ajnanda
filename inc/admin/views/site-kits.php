@@ -1,13 +1,10 @@
 <?php
 /**
- * AJNanda admin: Site Kits screen — visual reference for the presets in
- * ajnanda_get_site_kits() (inc/site-kits.php: a color scheme + a font
- * pairing, bundled), plus a standalone reference for font pairings alone
- * (inc/font-pairings.php) for when only the fonts should change.
- *
- * Read-only, same as Color Schemes — to actually apply a kit or a
- * pairing, use the "Quick Kits" / "Font Pairing" controls in
- * Appearance → Customize.
+ * AJNanda admin: Site Kits screen — the single preview-and-apply place
+ * for kits (inc/site-kits.php: color scheme + font pairing + layout
+ * profile, style only, content untouched). Preview opens the real
+ * homepage in the kit; Apply writes the style theme_mods. Fonts alone
+ * live on Font Pairings, colors alone on Color Schemes.
  *
  * @package AJNanda
  * @var array<string,array> $kits
@@ -22,6 +19,12 @@ if (!defined('ABSPATH')) {
 }
 ?>
 <div class="wrap ajnanda-admin-wrap">
+    <?php if (!empty($_GET['ajnanda_kit_applied']) && isset($kits[sanitize_key(wp_unslash($_GET['ajnanda_kit_applied']))])) : ?>
+        <div class="notice notice-success is-dismissible"><p><?php echo esc_html(sprintf(__('Applied the %s site kit. Colors, fonts and layout updated; content unchanged.', 'ajnanda'), $kits[sanitize_key(wp_unslash($_GET['ajnanda_kit_applied']))]['label'])); ?></p></div>
+    <?php elseif (!empty($_GET['ajnanda_kit_error'])) : ?>
+        <div class="notice notice-error is-dismissible"><p><?php esc_html_e('That site kit could not be applied.', 'ajnanda'); ?></p></div>
+    <?php endif; ?>
+    <p><?php esc_html_e('Preview or apply a site kit here — colors, fonts and layout in one click. Your content, menus and homepage do not change.', 'ajnanda'); ?></p>
     <div class="ajnanda-admin-grid">
         <?php foreach ($kits as $slug => $kit) :
             $color_schemes = function_exists('ajnanda_get_color_schemes') ? ajnanda_get_color_schemes() : array();
@@ -52,54 +55,28 @@ if (!defined('ABSPATH')) {
                         ></span>
                     <?php endforeach; ?>
                 </div>
-                <p class="description"><?php echo esc_html($scheme['label']); ?> + <?php echo esc_html($pairing['label']); ?></p>
+                <p class="description"><?php echo esc_html($scheme['label']); ?> + <?php echo esc_html($pairing['label']); ?> + <?php echo esc_html(ajnanda_get_site_kit_layouts()[$kit['layout']]['label']); ?> <?php esc_html_e('layout', 'ajnanda'); ?><?php echo !empty($kit['dark_surface']) ? ' + ' . esc_html__('dark surface', 'ajnanda') : ''; ?></p>
 
                 <div class="ajnanda-admin-actions">
                     <a
                         class="button button-primary ajnanda-preview-link"
                         target="_blank"
                         rel="noopener"
-                        href="<?php echo esc_url(ajnanda_get_preview_url($preview_page, $kit['color_scheme'], $kit['font_pairing'])); ?>"
+                        href="<?php echo esc_url(ajnanda_get_site_kit_preview_url($slug)); ?>"
                     ><?php esc_html_e('Preview', 'ajnanda'); ?> ↗</a>
+                    <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" style="display:inline;">
+                        <input type="hidden" name="action" value="ajnanda_apply_site_kit">
+                        <input type="hidden" name="kit" value="<?php echo esc_attr($slug); ?>">
+                        <?php wp_nonce_field('ajnanda_apply_site_kit_' . $slug); ?>
+                        <?php if ($slug === $active_kit) : ?>
+                            <button type="submit" class="button button-primary" disabled><?php esc_html_e('Applied', 'ajnanda'); ?></button>
+                        <?php else : ?>
+                            <button type="submit" class="button button-primary"><?php esc_html_e('Apply', 'ajnanda'); ?></button>
+                        <?php endif; ?>
+                    </form>
                 </div>
             </div>
         <?php endforeach; ?>
     </div>
 
-    <div class="ajnanda-admin-section">
-        <h2><?php esc_html_e('Font pairings on their own', 'ajnanda'); ?></h2>
-        <p class="description"><?php esc_html_e('Want to keep your current colors and only change the fonts? These are the same pairings used above, previewable without a color change. Apply one from the "Font Pairing" control under Appearance → Customize → Typography.', 'ajnanda'); ?></p>
-        <table class="widefat striped">
-            <thead>
-                <tr>
-                    <th><?php esc_html_e('Pairing', 'ajnanda'); ?></th>
-                    <th><?php esc_html_e('Heading / Body', 'ajnanda'); ?></th>
-                    <th><?php esc_html_e('Mood', 'ajnanda'); ?></th>
-                    <th></th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($pairings as $slug => $pairing) : ?>
-                    <tr>
-                        <td style="font-family:<?php echo esc_attr($pairing['heading_stack']); ?>;font-size:16px;font-weight:700;">
-                            <?php echo esc_html($pairing['label']); ?>
-                            <?php if ($slug === $active_font) : ?>
-                                <span class="ajnanda-admin-pill is-success"><?php esc_html_e('Active now', 'ajnanda'); ?></span>
-                            <?php endif; ?>
-                        </td>
-                        <td><?php echo esc_html($pairing['heading_font']); ?> / <?php echo esc_html($pairing['body_font']); ?></td>
-                        <td class="description"><?php echo esc_html($pairing['mood']); ?></td>
-                        <td>
-                            <a
-                                class="button button-small ajnanda-preview-link"
-                                target="_blank"
-                                rel="noopener"
-                                href="<?php echo esc_url(ajnanda_get_preview_url($preview_page, '', $slug)); ?>"
-                            ><?php esc_html_e('Preview', 'ajnanda'); ?> ↗</a>
-                        </td>
-                    </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
-    </div>
 </div>
