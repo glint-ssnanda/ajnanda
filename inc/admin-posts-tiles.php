@@ -308,8 +308,8 @@ function ajnanda_tiles_column_styles() {
         return;
     }
     echo '<style>
-        .column-ajn_id{width:72px}
-        .ajn-id{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;padding:4px 8px;border:1px solid #dcdcde;border-radius:999px;background:#f6f7f7;color:#3c434a;cursor:pointer}
+        .column-ajn_id{width:128px}
+        .ajn-id{white-space:nowrap;font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;padding:4px 8px;border:1px solid #dcdcde;border-radius:999px;background:#f6f7f7;color:#3c434a;cursor:pointer}
         .ajn-id:hover{border-color:#2271b1;color:#2271b1;background:#fff}
         .ajn-id.is-copied{background:#16a34a;border-color:#16a34a;color:#fff}
         .column-ajn_thumb{width:104px}.ajn-col-thumb{display:block;width:96px;height:54px;object-fit:cover;border-radius:4px}
