@@ -1269,15 +1269,16 @@ body.admin-bar .site-header {
 }
 
 .stat-number {
-    font-size: clamp(3rem, 5vw, 5rem);
+    /* Below section-heading size: stats support the heading, not outrank it. */
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
     font-weight: 900;
     background: linear-gradient(135deg, var(--ajn-gradient-text-from), var(--ajn-gradient-text-to));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     margin-bottom: 0.5rem;
     line-height: 1;
-    overflow-wrap: normal;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
+    white-space: normal;
 }
 
 .stat-label {
@@ -3290,7 +3291,7 @@ body.page-client-portal .page-content-section,
 /* Statistics row */
 .ajnanda-stat-value {
     margin-bottom: 0.25rem;
-    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-size: clamp(1.75rem, 3.5vw, 2.25rem);
     line-height: 1.1;
 }
 
@@ -3884,6 +3885,9 @@ body.page-client-portal .page-content-section,
 .home-hero-badge {
     display: inline-block;
     width: auto;
+    max-width: 100%;
+    text-align: center;
+    overflow-wrap: anywhere;
     padding: 0.5rem 1.5rem;
     margin: 0 auto 1.5rem;
     border-radius: 999px;
@@ -3928,7 +3932,13 @@ body.page-client-portal .page-content-section,
     color: var(--ajn-hero-badge-text-color, var(--ajn-hero-badge-text, var(--ajn-hero-text-color, #fff)));
     font-weight: 600;
     font-size: 0.95rem;
-    white-space: nowrap;
+    /* Long benefit labels wrap inside the chip instead of clipping at
+       both viewport edges on phones. */
+    white-space: normal;
+    max-width: 100%;
+    justify-content: center;
+    text-align: center;
+    overflow-wrap: anywhere;
 }
 
 .home-hero-benefits li span {
@@ -4175,11 +4185,11 @@ body.page-client-portal .page-content-section,
     background: none;
     color: var(--ajn-accent-soft);
     -webkit-text-fill-color: currentColor;
-    /* 17cqw keeps the longest stat word ("Secure", ~3.55x its font-size wide in this bold
+    /* 11cqw keeps the longest stat word ("Secure", ~3.55x its font-size wide in this bold
        typeface) at roughly 60% of the column's width -- comfortable headroom against the
        ~2.25rem/3.5rem-viewport-wide behavior. The old clamp(3rem,5vw,5rem) computed to 72px at
        1440px, wide enough on its own to force "Secure" to wrap mid-word into "Secu"/"re". */
-    font-size: clamp(1.5rem, 17cqw, 3.25rem);
+    font-size: clamp(1.25rem, 11cqw, 1.75rem);
     line-height: 1;
     white-space: nowrap;
 }

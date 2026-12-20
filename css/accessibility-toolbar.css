@@ -213,7 +213,10 @@ html.ajn-a11y-readable-font body th {
     .admin-bar .ajn-a11y--top-left,
     .admin-bar .ajn-a11y--top-right { top: 58px; }
     .ajn-a11y--bottom-left,
-    .ajn-a11y--bottom-right { bottom: 12px; }
+    .ajn-a11y--bottom-right { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+    /* Smaller toggle on phones so the fixed button covers less of the
+       content it floats over (still a 44px touch target). */
+    .ajn-a11y__toggle { width: 44px; height: 44px; }
     .ajn-a11y__panel { max-height: calc(100vh - 90px); }
     .ajn-a11y--bottom-center .ajn-a11y__panel { max-height: calc(100vh - 78px); }
 }
