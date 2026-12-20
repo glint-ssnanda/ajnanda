@@ -48,15 +48,19 @@ function ajnanda_register_post_block_styles() {
 add_action('init', 'ajnanda_register_post_block_styles');
 
 function ajnanda_enqueue_post_block_styles() {
-    if (is_singular('post')) {
+    // The block styles registered above (info card, callout, CTA band, FAQ)
+    // are offered in the editor for pages too, so the stylesheet must load
+    // on singular pages as well as posts — otherwise a page using e.g. the
+    // info-card column style renders with no card styling at all.
+    if (is_singular(array('post', 'page'))) {
         wp_enqueue_style('ajnanda-post-blocks', get_template_directory_uri() . '/css/post-blocks.css', array(), ajnanda_asset_version('css/post-blocks.css'));
     }
 }
 add_action('wp_enqueue_scripts', 'ajnanda_enqueue_post_block_styles', 20);
 
-/** Editor: post type "post" only, injected into the (iframed) canvas. */
+/** Editor: posts and pages, injected into the (iframed) canvas. */
 function ajnanda_post_editor_styles($settings, $context) {
-    if (empty($context->post) || 'post' !== $context->post->post_type) {
+    if (empty($context->post) || !in_array($context->post->post_type, array('post', 'page'), true)) {
         return $settings;
     }
     foreach (array('css/post-blocks.css', 'css/editor-post.css') as $file) {

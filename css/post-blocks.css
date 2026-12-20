@@ -105,6 +105,24 @@
   border-radius: 0.75rem;
   padding: var(--wp--preset--spacing--m, 1.5rem);
   background: var(--ajn-surface);
+  /* Equal-height cards with their buttons pinned to one baseline. */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+}
+.wp-block-column.is-style-ajn-info-card .wp-block-buttons {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+/* Uniform button widths inside a card instead of label-length widths. */
+.wp-block-column.is-style-ajn-info-card .wp-block-button {
+  flex: 1 1 10rem;
+}
+.wp-block-column.is-style-ajn-info-card .wp-block-button__link {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
 }
 .wp-block-details.is-style-ajn-faq {
   border: 0;
